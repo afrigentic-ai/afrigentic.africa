@@ -3,7 +3,7 @@ import { ArrowRight, Phone } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { SplineScene } from '@/components/ui/splite'
 import { Spotlight } from '@/components/ui/spotlight'
-import { Card } from '@/components/ui/card'
+import { Card } from '@/components/ui/Card'
 import { CONTACT_PHONE } from '../../../config/contacts'
 
 const Hero = () => {
@@ -33,9 +33,8 @@ const Hero = () => {
 
         {/* Main flex layout */}
         <div
-          className={`relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 py-20 flex flex-col md:flex-row items-center gap-10 transition-all duration-700 ${
-            visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
+          className={`relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 py-20 flex flex-col md:flex-row items-center gap-10 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
         >
           {/* ── LEFT: branding + copy + CTAs ── */}
           <div className="flex-1 flex flex-col justify-center space-y-8">
