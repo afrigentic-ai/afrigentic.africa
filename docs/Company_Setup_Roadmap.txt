@@ -1,0 +1,329 @@
+
+Company Setup Roadmap
+What to do after registering a Private Limited Company in Kenya
+A phased plan for first-time founders
+How to use this document
+This is a working plan, not a legal document. Read it together as a founding team, assign an owner to each item, and tick the checklist boxes as you complete them. The phases are ordered roughly by urgency — do Phase 1 first.
+Important caveat — read this first
+This roadmap is general guidance, not legal or tax advice. Specific fees, tax rates, and registration thresholds in Kenya change over time. Before acting on anything involving money, contracts, or statutory filings, confirm the current details with a qualified Kenyan accountant and a commercial lawyer. Treat the structure here as your map; let professionals confirm the exact figures.
+The phases at a glance
+Phase
+Focus
+When
+Phase 1
+Legal &amp; statutory foundation
+Next 2–4 weeks
+Phase 2
+Banking &amp; financial setup
+Weeks 2–6
+Phase 3
+Founder governance &amp; protection
+Weeks 2–8 (don&apos;t skip)
+Phase 4
+Tax &amp; compliance system
+Ongoing from month 1
+Phase 5
+People &amp; employment
+Before / as you hire
+Phase 6
+Commercial &amp; client readiness
+Before signing clients
+Phase 7
+Operations &amp; infrastructure
+Weeks 1–8, then ongoing
+Phase 8
+Growth &amp; strategy foundation
+Quarter 1 onward
+Phase 1 — Legal &amp; Statutory Foundation
+Goal: turn the registered company into an entity that can legally trade, invoice, and bank. The certificate of incorporation alone does not make you operational — these steps do.
+1.1 Confirm and organise your incorporation documents
+Download every document the registration produced and keep them in one secure, shared folder. Your team and outside parties (banks, clients, KRA) will ask for these constantly.
+Certificate of Incorporation — proof the company legally exists.
+CR12 — official record of directors and shareholders. Banks and clients doing due diligence ask for a recent one; you can request a fresh copy when needed.
+Memorandum &amp; Articles of Association — your company&apos;s constitution and objectives.
+CR1, CR2, CR8 and Statement of Nominal Capital — the forms lodged at registration.
+Beneficial ownership details — keep these accurate; they are increasingly requested.
+Verify the CR12 matches your real agreement
+Check that the shareholding split and the list of directors on the CR12 exactly match what the three of you actually agreed. Registration agents sometimes allocate shares differently than intended. Fixing this now is simple; fixing it after a dispute is not.
+1.2 Confirm the company KRA PIN and tax obligations
+A company PIN is often issued automatically with registration. Having the PIN is not the same as having the right tax obligations switched on. Log into the company iTax account and check which obligations are active.
+Corporation tax — should be active by default. Charged on company profit.
+VAT — add this obligation when you cross the registration threshold, or earlier if you choose to register voluntarily (see Phase 4).
+PAYE — add this when you put people on payroll (see Phase 5).
+eTIMS — KRA&apos;s electronic invoicing system. As a business that invoices other businesses, you will need this to issue valid invoices. Onboard early (see Phase 4).
+1.3 Apply for the county business permit
+A county business permit (in Nairobi, the Single Business Permit) is required before you legally trade. The cost is modest for a software and services company, but the permit must exist. Apply through the county government for the activity category that matches your business.
+1.4 Assess data protection registration
+Kenya&apos;s Data Protection Act requires data controllers and processors to register with the Office of the Data Protection Commissioner (ODPC) above certain thresholds. Because building agents for enterprises means handling other parties&apos; data — possibly personal data — you should assess early whether you must register. Enterprise clients in regulated sectors will ask about your data protection posture during procurement.
+Phase 1 checklist
+Done
+Task
+Who owns it
+☐
+Collect all incorporation documents into one shared, secure folder
+CEO
+☐
+Verify CR12 shareholding and directors match the founders&apos; agreement
+All founders
+☐
+Log into company iTax and confirm active tax obligations
+CEO / Accountant
+☐
+Apply for the Nairobi Single Business Permit
+Ops owner
+☐
+Assess whether ODPC data protection registration is required
+CEO / Lawyer
+Phase 2 — Banking &amp; Financial Setup
+Goal: give the company its own financial identity, fully separate from the founders&apos; personal money.
+2.1 Open a corporate bank account
+Choose a bank and open an account in the company&apos;s name. Typical documents required:
+Certificate of Incorporation and CR12.
+Company KRA PIN.
+Memorandum &amp; Articles of Association.
+A board resolution authorising the account opening and naming the signatories.
+IDs and KRA PINs of the directors and signatories.
+Beneficial ownership / KYC information — prepare this in advance, it is often requested.
+2.2 Decide signatory rules
+Decide deliberately how the account is operated. With three founders, requiring two signatories for payments above a set amount is a sensible default — it protects everyone and builds discipline. Record this decision in the board resolution.
+The most common first-company mistake
+Never mix company money with personal money. Every expense paid from a personal account, and every client payment received personally, creates tax problems, weakens the company&apos;s limited-liability protection, and makes your accounts impossible to audit. From day one: company income goes into the company account, company expenses come out of it.
+2.3 Set up bookkeeping from day one
+Pick an accounting tool (such as QuickBooks or Xero) and start recording every transaction immediately. Reconstructing a year of finances retroactively is painful and error-prone. Clean books make tax filing easy and make the company investable later.
+Phase 2 checklist
+Done
+Task
+Who owns it
+☐
+Pass a board resolution to open the bank account and name signatories
+All founders
+☐
+Open the corporate bank account
+CEO
+☐
+Agree and document signatory thresholds (e.g. two-to-sign over a limit)
+All founders
+☐
+Set up an accounting / bookkeeping tool
+Finance owner
+☐
+Establish the rule: no mixing of personal and company funds
+All founders
+Phase 3 — Founder Governance &amp; Protection
+Goal: protect the company and each founder from the predictable problems that break early teams. This is the phase first-time founders most often skip and most often regret.
+3.1 Sign a shareholders&apos; agreement
+Your Memorandum &amp; Articles cover the legal basics. A separate shareholders&apos; agreement among the three of you covers what happens between people. It should address, at minimum:
+Equity split — the exact ownership percentages and why.
+Vesting — founders earn their shares over time (commonly over four years). This means a founder who leaves after a few months does not keep a full share of the company while the others carry it for years.
+Leaver terms — what happens to the shares of a founder who exits, voluntarily or not.
+Decision-making — which decisions need unanimous agreement, which need a majority.
+Deadlock resolution — a tiebreaker mechanism, since three founders can split two-against-one with no natural resolution.
+Roles and commitment — what each founder is responsible for and expected to contribute.
+Dispute resolution — how disagreements get settled without going to court.
+Why vesting matters even when you all trust each other
+Vesting is not a sign of distrust — it is a sign of fairness. It protects the founders who stay. The time to put it in place is now, while all three of you are aligned and optimistic. Retrofitting it after a disagreement is far harder, because the person it affects most has every reason to refuse.
+3.2 Assign all intellectual property to the company
+For a company that builds agents, the code, models, prompts, and know-how ARE the company&apos;s value. Every founder, employee, and contractor must sign an agreement assigning the IP they create to the company. Without this, an individual — or a contractor — may legally own core parts of your product. Put IP assignment language in every contract you ever sign with a person who builds something.
+3.3 Maintain statutory records
+A Kenyan limited company must keep proper records. Start now while it is easy:
+Register of members (shareholders) and register of directors.
+Minutes of board meetings and major decisions — opening the bank account, issuing shares, signing major contracts, hiring.
+A simple decisions log — even an informal one — so significant choices are written down and dated.
+3.4 Clarify roles and authority
+Decide and write down who holds which role (CEO, CTO, and so on), who is authorised to sign contracts and bind the company, and who operates the bank account. Ambiguity about who can decide and sign causes real problems the moment money or a dispute is involved. Record the appointments in a board resolution.
+Phase 3 checklist
+Done
+Task
+Who owns it
+☐
+Engage a commercial lawyer to draft a shareholders&apos; agreement
+CEO
+☐
+Agree vesting terms for all three founders
+All founders
+☐
+Sign IP assignment agreements for every founder
+All founders
+☐
+Set up statutory registers and a decisions log
+Ops owner
+☐
+Pass a board resolution recording roles and signing authority
+All founders
+Phase 4 — Tax &amp; Compliance System
+Goal: build the habit of staying compliant, so penalties never accumulate. Compliance is cheap when routine and expensive when neglected.
+4.1 Understand your main tax obligations
+Corporation tax — charged on company profit. Filed annually.
+VAT — charged on taxable sales once you register; registration becomes mandatory above an annual turnover threshold, and can be done voluntarily earlier. Filed monthly. Many B2B companies register early because enterprise clients expect a VAT invoice.
+PAYE — income tax withheld from employees&apos; pay and remitted monthly (see Phase 5).
+Withholding tax — may apply to certain payments; your accountant will advise where.
+Confirm the current rates and thresholds with your accountant — they change, and getting the treatment right from month one avoids expensive corrections later.
+4.2 Onboard onto eTIMS
+eTIMS is KRA&apos;s electronic invoicing system. As a company that invoices other businesses, you will almost certainly need to issue eTIMS-compliant invoices — your clients need them to claim their own expenses, and expenses without valid invoices can be disallowed. Set this up before your first invoice is due.
+4.3 Calendar every filing deadline
+Put every recurring statutory deadline on a shared calendar with a reminder a week ahead: VAT (monthly, if registered), PAYE (monthly, if you have staff), statutory deductions, annual company return to the Business Registration Service, and the annual corporation tax return.
+Penalties compound — treat deadlines as fixed
+Late filing of company returns triggers monthly penalties that accumulate quietly until they are a serious sum. The discipline to file on time — even nil returns — is far cheaper than the penalties. Build the habit now, while the company is small and the filings are simple.
+4.4 Engage an accountant
+Engage an accountant or bookkeeper early, even part-time. They keep your iTax filings clean, handle VAT and PAYE, prepare year-end accounts, and tell you the current rates and thresholds. For a first-time founding team this is cheap insurance against costly mistakes.
+Phase 4 checklist
+Done
+Task
+Who owns it
+☐
+Confirm all applicable tax obligations and current rates with an accountant
+Finance owner
+☐
+Onboard the company onto eTIMS
+Finance owner
+☐
+Decide whether to register for VAT now or at the threshold
+CEO / Accountant
+☐
+Put all filing deadlines on a shared calendar with reminders
+Ops owner
+☐
+Engage an accountant or bookkeeper
+CEO
+Phase 5 — People &amp; Employment
+Goal: when you bring on anyone beyond the founders, do it compliantly from the first hire.
+5.1 Register as an employer
+Once you have employees, register with and remit to:
+NSSF (National Social Security Fund) — employer registration and contributions.
+SHA / SHIF (Social Health Authority) — employer registration and contributions.
+PAYE — withhold employees&apos; income tax and remit monthly via iTax.
+Housing Levy — a statutory deduction; confirm the current rate when setting up payroll.
+5.2 Use proper employment contracts
+Every employee needs a written contract compliant with the Employment Act, covering role, pay, hours, leave, notice, confidentiality, and — critically for your business — IP assignment. Founders should have clear agreements too.
+5.3 Be careful with the employee vs contractor line
+Using contractors early keeps you lean and avoids some employer obligations. But a genuine employee labelled as a contractor can be reclassified by the authorities, with back-taxes owed. If someone works set hours under your direction over a long period, they are likely an employee. Every contractor agreement must still include IP assignment and confidentiality clauses.
+5.4 Run payroll properly
+Use payroll software or your accountant to calculate gross-to-net correctly: PAYE, NSSF, SHIF, and Housing Levy all come out of the right place. Pay statutory deductions on time — these carry penalties too.
+Phase 5 checklist
+Done
+Task
+Who owns it
+☐
+Register as an employer with NSSF and SHA/SHIF
+Finance owner
+☐
+Add the PAYE obligation on iTax
+Finance owner
+☐
+Prepare a compliant written employment contract template
+CEO / Lawyer
+☐
+Ensure every contractor agreement has IP and confidentiality clauses
+CEO / Lawyer
+☐
+Set up payroll software or hand payroll to the accountant
+Finance owner
+Phase 6 — Commercial &amp; Client Readiness
+Goal: be ready to take on clients in a way that protects the company. This phase is specific to a business that builds AI agents for enterprises.
+6.1 Build your contract templates
+Have a commercial lawyer help you create reusable templates — a Master Services Agreement and a Statement of Work. You will reuse them for years. Key clauses for an agent-building business:
+Scope and acceptance criteria — exactly what is being delivered and when it counts as done.
+IP ownership — does the client own the delivered agent, or license it from you? Be explicit, and keep your reusable components and your own products owned by you.
+Data handling and confidentiality — how client data is stored, used, and protected.
+Limitation of liability — a cap on what the company is exposed to if something goes wrong.
+Responsibility for AI errors — what happens when an agent makes a mistake, and who carries that risk.
+Payment terms — amounts, timing, currency, and consequences of late payment.
+Termination — how either side ends the engagement and what happens to work and data.
+Read every contract before signing — especially the IP clause
+When a contract is drafted by the other side, it is written for their interests. Always have a lawyer review a contract before you sign, and read it against any earlier emails or proposals to catch terms that have quietly drifted. The single most expensive mistake is signing a broad IP-assignment clause that hands away rights to work or products you intended to keep. Silence and vagueness in a draft are negotiable — but only before you sign.
+6.2 Plan around customer concentration
+A company whose income comes from a single client is fragile, not stable — if that client leaves, revenue goes to zero. Treat any large single relationship as a reason to (a) get that contract airtight, and (b) actively build other clients and your own products so no single party controls your survival.
+6.3 Get professional indemnity insurance when clients require it
+Professional indemnity (errors &amp; omissions) insurance becomes relevant once you have real enterprise contracts — many enterprises require their vendors to carry it. Not urgent pre-revenue, but expect it as a procurement requirement and budget for it.
+6.4 Present the company professionally
+Register a domain and use professional email on it — not a free personal address. It signals legitimacy to enterprise buyers.
+Prepare a simple company profile or one-pager: what you do, who the team is, and how to reach you.
+Keep a recent CR12 and tax compliance certificate ready — enterprise procurement and tenders ask for them.
+Phase 6 checklist
+Done
+Task
+Who owns it
+☐
+Have a lawyer draft reusable MSA and SOW templates
+CEO
+☐
+Define your standard IP position for client work
+All founders
+☐
+Make it a rule: every client contract is lawyer-reviewed before signing
+CEO
+☐
+Plan how to diversify beyond any single large client
+All founders
+☐
+Set up a domain, professional email, and a company one-pager
+Ops owner
+Phase 7 — Operations &amp; Infrastructure
+Goal: the everyday systems that let a small team work without friction.
+7.1 Tools and subscriptions under the company
+Put all software, cloud, and API subscriptions on the company account and billed to the company — so they are properly recorded as deductible business expenses, and so access does not depend on one founder&apos;s personal account.
+7.2 Centralise company knowledge
+A shared drive with a clear folder structure: legal, finance, contracts, clients, technical.
+A password manager so credentials are shared securely and survive a founder leaving.
+Project and task tracking so work is visible across the team.
+7.3 Basic security hygiene
+Two-factor authentication on email, banking, and critical accounts.
+Code in version control with backups; no single point of failure.
+A clear rule for how client data and credentials are handled and who can access them.
+7.4 Decide on office or remote
+Decide whether you need physical space now or can stay remote / co-working. A registered office address is required for the company; that can be an address even if the team works remotely. Keep fixed costs low while revenue is young.
+Phase 7 checklist
+Done
+Task
+Who owns it
+☐
+Move all subscriptions to company billing
+Finance owner
+☐
+Set up a shared drive with an agreed folder structure
+Ops owner
+☐
+Set up a password manager for the team
+Ops owner
+☐
+Enable 2FA on all critical accounts
+All founders
+☐
+Decide the office vs remote question and confirm the registered office
+CEO
+Phase 8 — Growth &amp; Strategy Foundation
+Goal: with the company legally and operationally sound, build the habits that turn it into a real, durable business.
+8.1 Write a simple business plan
+It does not need to be long. One clear document covering: what you sell, who buys it, how you price it, who your competitors are, and what the next 12 months look like. Writing it forces the three of you to agree on the same picture.
+8.2 Build a basic financial model
+A simple spreadsheet: expected income, fixed and variable costs, and — most importantly — runway (how many months the company can operate at current cash). Update it monthly. Knowing your runway is the single most important number for a young company.
+8.3 Hold a regular founders&apos; meeting
+A short, regular meeting (weekly or fortnightly) with a written agenda and decisions recorded. This keeps three founders aligned and creates the paper trail your statutory records need anyway.
+8.4 Define how you measure progress
+Pick a few simple metrics that tell you whether the business is healthy — revenue, number of clients, cash in the bank, project delivery on time. Review them at the founders&apos; meeting.
+8.5 Revisit this roadmap quarterly
+Once a quarter, come back to this document as a team. Tick what is done, re-prioritise what is not, and add new items as the company grows. A plan is only useful if it stays alive.
+Phase 8 checklist
+Done
+Task
+Who owns it
+☐
+Write a one-document business plan
+All founders
+☐
+Build and start updating a financial model with runway
+Finance owner
+☐
+Set a recurring founders&apos; meeting with written minutes
+CEO
+☐
+Agree the handful of metrics you will track
+All founders
+☐
+Schedule a quarterly review of this roadmap
+CEO
+Final word
+You are three first-time founders, and the volume of this can feel heavy — that is normal. You do not have to do everything at once. Work through the phases in order, give every item an owner, and treat the checklists as your shared progress tracker.
+If you only act on three things first: get the company KRA PIN and obligations confirmed, open the corporate bank account, and get a lawyer to draft your shareholders&apos; agreement. Those three protect your ability to operate, your money, and your relationship as founders — the rest builds out from there.
+A reminder on professional advice
+This roadmap is a guide written for first-time founders. It is not legal or tax advice, and Kenyan fees, rates, and thresholds change. For the shareholders&apos; agreement, client contracts, data protection assessment, and tax setup specifically, a few hours with a qualified Kenyan lawyer and accountant is the best money a young company can spend.
