@@ -1,142 +1,94 @@
-﻿import { useRef } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, A11y } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
+import { Link } from 'react-router-dom';
 
 interface CaseStudy {
+  category: string;
   title: string;
-  problem: string;
-  solution: string;
-  impact?: string;
-  valueCreated?: string;
+  challenge: string;
+  built: string;
   videoUrl: string;
 }
 
 const caseStudies: CaseStudy[] = [
   {
-    title: "DrinkSwig & Organic Bistro",
-    problem: "Collecting event feedback and reconciling M-Pesa payments was inconsistent.",
-    solution: "Afrigentic's automation used QR payments, automated bookkeeping, and WhatsApp feedback collection.",
-    impact: "Higher engagement and returning customers after events.",
-    videoUrl: "https://www.youtube.com/embed/97GJDgRGgiA",
+    category: 'Events · Hospitality',
+    title: 'DrinkSwig & Organic Bistro',
+    challenge: 'Event feedback and M-Pesa reconciliation were inconsistent and manual.',
+    built: 'QR payments, automated bookkeeping, and WhatsApp feedback collection working together.',
+    videoUrl: 'https://www.youtube.com/embed/97GJDgRGgiA',
   },
   {
-    title: "LinkedIn Automations",
-    problem: "Many professionals struggled to consistently post or represent their personal brands on LinkedIn.",
-    solution: "This video shows a LinkedIn automation created for a business in ICT. It searches curated sources for relevant developments in the space, validates the truthfulness, and posts on LinkedIn in a pre-approved format.",
-    valueCreated: "The business is able to reinforce its image as a reputable brand in the ICT space.",
-    videoUrl: "https://www.youtube.com/embed/xHG2vmN_SX8",
+    category: 'ICT · Personal Brand',
+    title: 'LinkedIn Automation',
+    challenge: 'A firm struggled to post consistently and represent its brand on LinkedIn.',
+    built: 'An agent that curates industry developments, validates them, and posts in a pre-approved format.',
+    videoUrl: 'https://www.youtube.com/embed/xHG2vmN_SX8',
   },
   {
-    title: "GHR Garage",
-    problem: "Managing customer appointments, service records, and follow-ups manually led to missed opportunities.",
-    solution: "Afrigentic created an automated system for appointment scheduling, service reminders, and customer communication.",
-    impact: "Improved customer retention, streamlined operations, and increased repeat business.",
-    videoUrl: "https://www.youtube.com/embed/kl6PJn4B6Po",
-  },
-  {
-    title: "Noist Apparel, Odamo Wear & Satin Revolution",
-    problem: "Daily transactions for materials, tailors, and clients were manually recorded in notebooks.",
-    solution: "Afrigentic created a voice-based system where entrepreneurs describe transactions via WhatsApp, which are logged automatically into Google Sheets.",
-    impact: "Simplified bookkeeping through voice automation and real-time financial organization.",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-  },
-  {
-    title: "Tinlip Autocare",
-    problem: "Manual WhatsApp reminders for policy renewals and payment tracking were tedious.",
-    solution: "Afrigentic developed an automation that reminds users, tracks payments, and schedules future reminders automatically.",
-    impact: "Eliminated repetitive admin tasks and improved customer experience.",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    category: 'Automotive · Service',
+    title: 'GHR Garage',
+    challenge: 'Appointments, service records, and follow-ups were managed by hand, and opportunities slipped.',
+    built: 'Automated scheduling, service reminders, and customer communication.',
+    videoUrl: 'https://www.youtube.com/embed/kl6PJn4B6Po',
   },
 ];
 
 const CaseStudies = () => {
-  const swiperRef = useRef<any>(null);
-
   return (
-    <section className="py-24 bg-[#1A1210] border-t border-[#2D2018] w-full">
-      <style>{`
-        .swiper-button-next,
-        .swiper-button-prev {
-          color: #E8722A;
-          background: rgba(26, 18, 16, 0.9);
-          border: 1px solid rgba(232, 114, 42, 0.3);
-          width: 46px;
-          height: 46px;
-          border-radius: 50%;
-          transition: all 0.25s ease-in-out;
-        }
-        .swiper-button-next:hover,
-        .swiper-button-prev:hover {
-          background: #E8722A;
-          color: #F5EDE8;
-          border-color: #E8722A;
-          transform: scale(1.1);
-        }
-        .swiper-button-next::after,
-        .swiper-button-prev::after {
-          font-size: 16px;
-          font-weight: bold;
-        }
-        .swiper-pagination-bullet {
-          background: #5C4A3C;
-          opacity: 1;
-        }
-        .swiper-pagination-bullet-active {
-          background: #E8722A;
-        }
-        @media (max-width: 768px) {
-          .swiper-button-next, .swiper-button-prev { width: 36px; height: 36px; }
-        }
-      `}</style>
+    <section id="work" className="bg-[#1A1210] border-b border-[#2D2018]">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 py-24">
+        <div className="text-center max-w-[640px] mx-auto mb-14">
+          <p className="font-mono text-[11px] tracking-[3px] uppercase text-[#E8722A] mb-4">
+            Proof of Work
+          </p>
+          <h2 className="text-[clamp(2rem,3.4vw,2.9rem)] font-bold tracking-tight leading-[1.1] mb-4 text-[#F5EDE8]">
+            Real businesses, real automations.
+          </h2>
+          <p className="text-[1.05rem] leading-relaxed text-[#A08070]">
+            A few of the systems we&apos;ve shipped for businesses across East Africa.
+          </p>
+        </div>
 
-      <div className="text-center mb-12 px-4">
-        <p className="font-mono text-xs tracking-[3px] uppercase text-[#E8722A] mb-4">Proof of Work</p>
-        <h2 className="text-4xl font-bold text-[#F5EDE8] mb-4 tracking-tight">Case Studies</h2>
-        <p className="text-[#A08070] max-w-2xl mx-auto text-lg">
-          Real businesses, real transformations — powered by Afrigentic.
-        </p>
-      </div>
-
-      <div className="max-w-6xl mx-auto px-4">
-        <Swiper
-          modules={[Navigation, Pagination, A11y]}
-          spaceBetween={40}
-          slidesPerView={1}
-          navigation
-          pagination={{ clickable: true }}
-          onSwiper={(swiper) => (swiperRef.current = swiper)}
-          className="rounded-2xl"
-        >
-          {caseStudies.map((study, index) => (
-            <SwiperSlide key={index}>
-              <div className="flex flex-col md:flex-row items-center gap-8 p-8 rounded-2xl bg-[#2D2018] border border-[#2D2018]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {caseStudies.map((study) => (
+            <div
+              key={study.title}
+              className="bg-[#160F0C] border border-[#2D2018] rounded-[18px] overflow-hidden"
+            >
+              <div className="aspect-video bg-[#0E0A08]">
                 <iframe
                   src={study.videoUrl}
                   title={study.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
-                  className="rounded-xl w-full md:w-1/2 h-[300px] border border-[#2D2018]"
+                  className="w-full h-full border-0 block"
                 />
-                <div className="text-left w-full md:w-1/2 space-y-3">
-                  <h3 className="text-2xl font-semibold text-[#F5EDE8]">{study.title}</h3>
-                  <p className="text-[#A08070] text-sm">
-                    <span className="text-[#E8722A] font-semibold">Problem: </span>{study.problem}
-                  </p>
-                  <p className="text-[#A08070] text-sm">
-                    <span className="text-[#E8722A] font-semibold">Solution: </span>{study.solution}
-                  </p>
-                  <p className="text-[#A08070] text-sm">
-                    <span className="text-[#E8722A] font-semibold">Value Created: </span>
-                    {study.impact || study.valueCreated}
-                  </p>
-                </div>
               </div>
-            </SwiperSlide>
+              <div className="p-6">
+                <div className="font-mono text-[10.5px] tracking-[1.5px] uppercase text-[#E8722A] mb-2.5">
+                  {study.category}
+                </div>
+                <h3 className="text-[1.2rem] font-bold text-[#F5EDE8] mb-3">{study.title}</h3>
+                <p className="text-[13.5px] leading-relaxed text-[#8A7060] mb-2">
+                  <span className="text-[#C9B4A6] font-semibold">Challenge — </span>
+                  {study.challenge}
+                </p>
+                <p className="text-[13.5px] leading-relaxed text-[#8A7060]">
+                  <span className="text-[#C9B4A6] font-semibold">What we built — </span>
+                  {study.built}
+                </p>
+              </div>
+            </div>
           ))}
-        </Swiper>
+        </div>
+
+        <div className="text-center mt-11">
+          <Link
+            to="/case-studies"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#E8722A]/40 text-[#E8722A] font-semibold text-[14.5px] hover:bg-[#E8722A] hover:text-[#F5EDE8] transition-all duration-200"
+          >
+            View all case studies →
+          </Link>
+        </div>
       </div>
     </section>
   );

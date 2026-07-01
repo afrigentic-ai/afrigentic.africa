@@ -1,43 +1,28 @@
-import { useState } from 'react';
-
 // Import segmented components
 import Hero from '@/components/layouts/home/Hero';
-import Hatch from '@/components/layouts/home/Hatch';
-import Events from '@/components/layouts/home/Events';
-import CallToAction from '@/components/layouts/home/CallToAction';
-import PartnersAndStats from '@/components/layouts/home/PartnersAndStats';
+import LuaBand from '@/components/layouts/home/LuaBand';
+import Products from '@/components/layouts/home/Products';
+import Services from '@/components/layouts/home/Services';
+import WhyUs from '@/components/layouts/home/WhyUs';
+import CaseStudies from '@/components/layouts/home/CaseStudies';
+import Story from '@/components/layouts/home/Story';
 import CalculatorTeaser from '@/components/layouts/home/CalculatorTeaser';
-import CaseStudies from "@/components/layouts/home/CaseStudies";
-
+import Collaborators from '@/components/layouts/home/Collaborators';
+import CallToAction from '@/components/layouts/home/CallToAction';
 
 const HomePage = () => {
-  const [activeSection, setActiveSection] = useState('hero');
-
-  // Handle section changes for smooth scrolling and transitions
-  const handleSectionChange = (section: string) => {
-    setActiveSection(section);
-    const element = document.getElementById(section);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <div className="min-h-screen pt-0">
-      <Hero
-        />
-      <CaseStudies
-      />
-      <Events
-        />
-      <PartnersAndStats
-        />
+      <Hero />
+      <LuaBand />
+      <Products />
+      <Services />
+      <WhyUs />
+      <CaseStudies />
+      <Story />
       <CalculatorTeaser />
-      <Hatch
-        />
-           
-      <CallToAction
-        />
+      <Collaborators />
+      <CallToAction />
     </div>
   );
 };
