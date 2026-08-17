@@ -3,6 +3,8 @@ node_modules
 /.pnp
 .pnp.js
 
+Claude_Memory
+
 # Build outputs
 /dist
 /dist-ssr

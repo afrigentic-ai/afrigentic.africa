@@ -30,9 +30,9 @@ const TermsAndConditions = () => {
         <section className="mb-10">
           <SectionTitle>1. Introduction</SectionTitle>
           <Para>
-            These Terms govern your use of the Afrigentic website at this domain and any engagement with Afrigentic Ltd
-            ("Afrigentic", "we", "us", "our"), a private limited company registered in Kenya. By using the site or
-            engaging us for services you accept these Terms.
+            These Terms govern your use of the Afrigentic website at this domain and any engagement with Digital
+            Autonomous Teams and Employees, trading as Afrigentic ("Afrigentic", "we", "us", "our"), a private limited
+            company registered in Kenya. By using the site or engaging us for services you accept these Terms.
           </Para>
           <Para>
             Specific engagements are governed by a separate Master Services Agreement (MSA) and Statement of Work
@@ -168,7 +168,8 @@ const TermsAndConditions = () => {
             </a>
           </p>
           <p className="text-sm text-[#A08070]">
-            Afrigentic Ltd<br />
+            Digital Autonomous Teams and Employees<br />
+            trading as Afrigentic<br />
             Nairobi, Kenya
           </p>
         </section>

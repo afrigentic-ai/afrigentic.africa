@@ -93,7 +93,7 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-[#2D2018] pt-7 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-[#5C4A3C] tracking-wide">
-          <p>© {currentYear} Afrigentic. All rights reserved.</p>
+          <p>© {currentYear} Digital Autonomous Teams and Employees (trading as Afrigentic). All rights reserved.</p>
           <div className="flex gap-8">
             <Link to="/policy" className="text-[#A08070] hover:text-[#F5EDE8] transition-colors duration-200">
               Privacy Policy
