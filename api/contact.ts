@@ -78,7 +78,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       from: process.env.SMTP_FROM || process.env.SMTP_USER,
       to: process.env.CONTACT_TO || "afrigentic@gmail.com",
       replyTo: senderEmail,
-      subject: `[Tatua Contact] ${subject}`,
+      subject: `[Afrigentic Contact] ${subject}`,
       text: `Sender: ${senderEmail}\n\n${message}`,
       html: `<p><strong>Sender:</strong> ${senderEmail}</p><p>${message.replace(/\n/g, "<br />")}</p>`,
       attachments,
