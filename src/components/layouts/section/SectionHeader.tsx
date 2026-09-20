@@ -45,11 +45,11 @@ const SectionHeader = ({
             )}
           >
             {Icon ? (
-              <Icon className="w-3.5 h-3.5 text-primary" />
+              <Icon className="w-3.5 h-3.5 text-primary-strong" />
             ) : (
               <span className="w-1.5 h-1.5 rounded-full bg-primary" />
             )}
-            <span className="font-mono text-[11px] tracking-[2px] uppercase text-primary">
+            <span className="font-mono text-[11px] tracking-[2px] uppercase text-primary-strong">
               {eyebrow}
             </span>
           </div>

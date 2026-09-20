@@ -17,7 +17,7 @@ const Spinner: React.FC<SpinnerProps> = ({ size = 'md', color = 'brand-orange', 
   return (
     <div className={`flex items-center justify-center ${className}`}>
       <LoaderCircle
-        className={`animate-spin text-primary ${sizeMap[size]}`}
+        className={`animate-spin text-primary-strong ${sizeMap[size]}`}
         role="status"
         aria-label={`loading ${color}`}
       />

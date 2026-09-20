@@ -137,7 +137,7 @@ const SocialMediaCalculator = ({ onTalkToUs }: SocialMediaCalculatorProps) => {
 
         <button
           onClick={onTalkToUs}
-          className="mt-4 inline-block text-primary font-medium hover:underline"
+          className="mt-4 inline-block text-primary-strong font-medium hover:underline"
         >
           Talk to us about this &rarr;
         </button>

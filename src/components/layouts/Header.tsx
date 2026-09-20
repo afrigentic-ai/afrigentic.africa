@@ -8,7 +8,7 @@ const NAV = [
   { to: "/industries", label: "Industries" },
   { to: "/case-studies", label: "Case Studies" },
   { to: "/about", label: "About" },
-  { to: "/tools", label: "Tools" },
+  // { to: "/tools", label: "Tools" },
 ];
 
 const Header = () => {
@@ -62,7 +62,7 @@ const Header = () => {
           </button>
           <Link
             to="/book-call"
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/60 text-primary text-sm font-semibold hover:bg-primary hover:text-foreground hover:border-primary hover:shadow-[0_0_20px_rgba(252,106,59,0.4)] transition-all duration-300"
+            className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/60 text-primary-strong text-sm font-semibold hover:bg-primary hover:text-foreground hover:border-primary hover:shadow-[0_0_20px_rgba(252,106,59,0.4)] transition-all duration-300"
           >
             <Phone size={13} />
             Book a Call
@@ -99,7 +99,7 @@ const Header = () => {
             ))}
             <Link
               to="/book-call"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-primary/60 text-primary text-sm font-semibold w-fit hover:bg-primary hover:text-foreground transition-all duration-300"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-primary/60 text-primary-strong text-sm font-semibold w-fit hover:bg-primary hover:text-foreground transition-all duration-300"
             >
               <Phone size={13} />
               Book a Call
@@ -124,7 +124,7 @@ const NavLink = ({ to, children }: NavLinkProps) => {
     <Link
       to={to}
       className={`relative text-sm font-medium tracking-wide transition-colors duration-200 ${
-        isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
+        isActive ? "text-primary-strong" : "text-muted-foreground hover:text-foreground"
       }`}
     >
       {children}
@@ -143,7 +143,7 @@ const MobileNavLink = ({ to, children }: NavLinkProps) => {
     <Link
       to={to}
       className={`text-sm font-medium tracking-wide transition-colors duration-200 ${
-        isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
+        isActive ? "text-primary-strong" : "text-muted-foreground hover:text-foreground"
       }`}
     >
       {children}

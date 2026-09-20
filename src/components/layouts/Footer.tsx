@@ -54,7 +54,7 @@ const Footer = () => {
               <FooterLink to="/services">Bookkeeping</FooterLink>
               <FooterLink to="/services">Customer Agents</FooterLink>
               <FooterLink to="/services">Workflow Automation</FooterLink>
-              <FooterLink to="/tools">ROI Calculator</FooterLink>
+              {/* <FooterLink to="/tools">ROI Calculator</FooterLink> */}
             </ul>
           </div>
 

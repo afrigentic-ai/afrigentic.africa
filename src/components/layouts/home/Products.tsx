@@ -123,7 +123,7 @@ const Products = () => {
                   <h3 className="text-[1.6rem] font-bold text-foreground tracking-tight mb-2">
                     {p.name}
                   </h3>
-                  <p className="text-[15px] font-semibold text-primary mb-3 font-montserrat">
+                  <p className="text-[15px] font-semibold text-primary-strong mb-3 font-montserrat">
                     {p.tagline}
                   </p>
                   <p className="text-[14.5px] leading-relaxed text-muted-foreground font-montserrat">

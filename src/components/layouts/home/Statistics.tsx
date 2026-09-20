@@ -7,10 +7,10 @@ interface StatisticsProps {
 
 const Statistics: React.FC<StatisticsProps> = ({ onSectionChange }) => {
   const stats = [
-    { value: "40%", label: "Time Saved on Repetitive Tasks", icon: <TimerIcon className="text-primary" size={24} /> },
-    { value: "100%", label: "Seamless Automation Integration", icon: <BrainCircuitIcon className="text-primary" size={24} /> },
-    { value: "Exec", label: "Executive-Grade AI Solutions", icon: <GaugeIcon className="text-primary" size={24} /> },
-    { value: "X2", label: "Accelerated Business Growth", icon: <LineChartIcon className="text-primary" size={24} /> },
+    { value: "40%", label: "Time Saved on Repetitive Tasks", icon: <TimerIcon className="text-primary-strong" size={24} /> },
+    { value: "100%", label: "Seamless Automation Integration", icon: <BrainCircuitIcon className="text-primary-strong" size={24} /> },
+    { value: "Exec", label: "Executive-Grade AI Solutions", icon: <GaugeIcon className="text-primary-strong" size={24} /> },
+    { value: "X2", label: "Accelerated Business Growth", icon: <LineChartIcon className="text-primary-strong" size={24} /> },
   ];
 
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -30,7 +30,7 @@ const Statistics: React.FC<StatisticsProps> = ({ onSectionChange }) => {
   return (
     <section ref={sectionRef} className="py-24 bg-card border-t border-border">
       <div className="max-w-[1200px] mx-auto px-4 text-center">
-        <p className="font-mono text-xs tracking-[3px] uppercase text-primary mb-4">Impact & Value</p>
+        <p className="font-mono text-xs tracking-[3px] uppercase text-primary-strong mb-4">Impact & Value</p>
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground tracking-tight">
           Results That Speak
         </h2>
@@ -49,7 +49,7 @@ const Statistics: React.FC<StatisticsProps> = ({ onSectionChange }) => {
                   {stat.icon}
                 </div>
                 <span className="text-5xl md:text-6xl font-bold text-foreground mb-4">{stat.value}</span>
-                <div className="font-mono text-xs tracking-wide text-primary uppercase text-center">{stat.label}</div>
+                <div className="font-mono text-xs tracking-wide text-primary-strong uppercase text-center">{stat.label}</div>
               </div>
             </div>
           ))}

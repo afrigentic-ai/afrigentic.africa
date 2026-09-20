@@ -14,7 +14,7 @@ const CallToAction = () => {
 
       <div className="relative z-10 max-w-3xl mx-auto px-6 md:px-8 text-center">
         <Reveal>
-          <p className="font-mono text-[11px] tracking-[3px] uppercase text-primary mb-5">
+          <p className="font-mono text-[11px] tracking-[3px] uppercase text-primary-strong mb-5">
             Get Started
           </p>
         </Reveal>
@@ -53,7 +53,7 @@ const CallToAction = () => {
             30 minutes · free · no obligation, or call{' '}
             <a
               href={`tel:${CONTACT_PHONE}`}
-              className="text-primary hover:text-brand-orange-light transition-colors"
+              className="text-primary-strong hover:text-brand-orange-light transition-colors"
             >
               {CONTACT_PHONE_DISPLAY}
             </a>

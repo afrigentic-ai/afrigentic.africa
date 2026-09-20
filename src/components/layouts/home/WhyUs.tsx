@@ -41,7 +41,7 @@ const WhyUs = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-16">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="font-mono text-[11px] tracking-[3px] uppercase text-primary mb-4">
+            <p className="font-mono text-[11px] tracking-[3px] uppercase text-primary-strong mb-4">
               Why Afrigentic
             </p>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-[1.1] text-foreground">
@@ -54,7 +54,7 @@ const WhyUs = () => {
           {reasons.map((r, i) => (
             <Reveal key={r.tag} delay={i * 100}>
               <div className="h-full px-0 lg:px-7 py-5 lg:py-0">
-                <div className="font-mono text-[11px] tracking-[2px] uppercase text-primary mb-3">
+                <div className="font-mono text-[11px] tracking-[2px] uppercase text-primary-strong mb-3">
                   {r.tag}
                 </div>
                 <h3 className="text-[1.05rem] font-bold text-foreground mb-2 leading-tight">

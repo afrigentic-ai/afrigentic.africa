@@ -57,7 +57,7 @@ const Hero = () => {
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-primary/30 bg-primary/[0.06] mb-7">
               <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-              <span className="font-mono text-[11px] tracking-[2px] uppercase text-primary">
+              <span className="font-mono text-[11px] tracking-[2px] uppercase text-primary-strong">
                 East Africa Partner · Lua AI
               </span>
             </div>
@@ -78,7 +78,7 @@ const Hero = () => {
 
             <p className="font-mono text-[12.5px] leading-[1.7] text-muted-foreground max-w-[430px] mb-9">
               Human-in-the-loop by design. Agents draft and act,
-              <span className="text-primary"> oversight stays with your team.</span>
+              <span className="text-primary-strong"> oversight stays with your team.</span>
             </p>
 
             <div className="flex flex-wrap gap-3.5">
@@ -98,11 +98,11 @@ const Hero = () => {
 
             {/* Risk reversal, says what the call actually is, before they click. */}
             <p className="mt-4 flex items-center gap-2 font-mono text-[11.5px] text-muted-foreground">
-              <Phone className="w-3.5 h-3.5 text-primary" />
+              <Phone className="w-3.5 h-3.5 text-primary-strong" />
               30 minutes · free · no obligation, or call{' '}
               <a
                 href={`tel:${CONTACT_PHONE}`}
-                className="text-primary hover:text-brand-orange-light transition-colors"
+                className="text-primary-strong hover:text-brand-orange-light transition-colors"
               >
                 {CONTACT_PHONE_DISPLAY}
               </a>

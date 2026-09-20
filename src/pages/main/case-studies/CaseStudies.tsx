@@ -112,7 +112,7 @@ const CaseStudies = () => {
               {/* Text Section */}
               <div className="w-full md:w-1/2">
                 <h2 className="text-3xl font-bold mb-2">{study.title}</h2>
-                <p className="font-mono text-[10.5px] tracking-[1.5px] uppercase text-primary mb-4">
+                <p className="font-mono text-[10.5px] tracking-[1.5px] uppercase text-primary-strong mb-4">
                   {study.industry}
                 </p>
 

@@ -25,7 +25,7 @@ const PrivacyPolicy = () => {
   return (
     <div className="min-h-screen bg-muted text-foreground font-sans">
       <div className="max-w-3xl mx-auto px-6 py-20">
-        <Link to="/" className="font-mono text-xs tracking-[3px] uppercase text-primary hover:text-brand-orange-light transition-colors">
+        <Link to="/" className="font-mono text-xs tracking-[3px] uppercase text-primary-strong hover:text-brand-orange-light transition-colors">
           ← Afrigentic
         </Link>
         <h1 className="text-4xl font-extrabold mt-6 mb-2 tracking-tight">Privacy Policy</h1>
@@ -188,7 +188,7 @@ const PrivacyPolicy = () => {
           </Para>
           <p className="mb-2 text-sm text-foreground">
             Email:{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:text-brand-orange-light underline">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary-strong hover:text-brand-orange-light underline">
               {CONTACT_EMAIL}
             </a>
           </p>

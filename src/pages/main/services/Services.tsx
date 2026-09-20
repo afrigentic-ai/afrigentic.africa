@@ -7,52 +7,52 @@ const Services = () => {
     {
       title: "Automation & Workflow Design",
       description: "We help organizations eliminate repetitive manual work by building intelligent workflows that connect their apps and tools, from CRMs to payment systems, for real-time, error-free operations.",
-      icon: <Workflow className="w-8 h-8 text-primary" />,
+      icon: <Workflow className="w-8 h-8 text-primary-strong" />,
     },
     {
       title: "AI Chatbots & Virtual Assistants",
       description: "We design conversational AI systems that engage customers naturally, whether through WhatsApp, Telegram, or websites, enabling businesses to provide instant, round-the-clock support and sales automation.",
-      icon: <Bot className="w-8 h-8 text-primary" />,
+      icon: <Bot className="w-8 h-8 text-primary-strong" />,
     },
     {
       title: "Predictive Analytics & Decision Intelligence",
       description: "We build data models that turn your company data into foresight, from sales forecasting to customer behavior insights, empowering leadership with actionable intelligence to make faster, smarter decisions.",
-      icon: <LineChart className="w-8 h-8 text-primary" />,
+      icon: <LineChart className="w-8 h-8 text-primary-strong" />,
     },
     {
       title: "Custom AI Integrations",
       description: "We integrate AI tools directly into your existing systems, CRMs, accounting software, ERPs, or marketing platforms, so that automation feels seamless, not disruptive.",
-      icon: <Zap className="w-8 h-8 text-primary" />,
+      icon: <Zap className="w-8 h-8 text-primary-strong" />,
     },
     {
       title: "Data Infrastructure & Optimization",
       description: "We help businesses structure, clean, and centralize their data, creating reliable foundations for automation, analytics, and machine learning models.",
-      icon: <Database className="w-8 h-8 text-primary" />,
+      icon: <Database className="w-8 h-8 text-primary-strong" />,
     },
     {
       title: "AI Strategy & Consultation",
       description: "For organizations beginning their AI journey, we offer strategy sessions to identify where automation delivers the highest ROI, helping you adopt AI with clarity and measurable impact.",
-      icon: <Brain className="w-8 h-8 text-primary" />,
+      icon: <Brain className="w-8 h-8 text-primary-strong" />,
     },
     {
       title: "M-Pesa & Mobile Money Automation",
       description: "Auto-reconciliation of M-Pesa transactions, statement generation, and accountant-ready exports, so your team stops spending hours on mobile banking records.",
-      icon: <Banknote className="w-8 h-8 text-primary" />,
+      icon: <Banknote className="w-8 h-8 text-primary-strong" />,
     },
     {
       title: "Smart Surveillance & Computer Vision",
       description: "AI analysis of CCTV and video feeds, vehicle counting, crowd monitoring, and anomaly detection, turning passive cameras into active business intelligence.",
-      icon: <Eye className="w-8 h-8 text-primary" />,
+      icon: <Eye className="w-8 h-8 text-primary-strong" />,
     },
     {
       title: "Dead Leads Reactivation",
       description: "AI-timed WhatsApp and email sequences that re-engage cold prospects at the right moment, turning a dormant pipeline into closed deals.",
-      icon: <RefreshCw className="w-8 h-8 text-primary" />,
+      icon: <RefreshCw className="w-8 h-8 text-primary-strong" />,
     },
     {
       title: "Social Media Content Automation",
       description: "AI drafts and schedules posts from a brief, tracks engagement, and surfaces insights, so your brand stays active without manual effort.",
-      icon: <Share2 className="w-8 h-8 text-primary" />,
+      icon: <Share2 className="w-8 h-8 text-primary-strong" />,
     },
   ];
 
@@ -64,7 +64,7 @@ const Services = () => {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary opacity-[0.05] blur-[100px] rounded-full" />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-6">
-          <p className="font-mono text-xs tracking-[3px] uppercase text-primary mb-4">What We Do</p>
+          <p className="font-mono text-xs tracking-[3px] uppercase text-primary-strong mb-4">What We Do</p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

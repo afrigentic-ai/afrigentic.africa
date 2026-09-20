@@ -17,7 +17,7 @@ const Community = () => {
 
       {/* Text Content */}
       <div className="text-center md:text-left max-w-xl">
-        <p className="font-mono text-xs tracking-[3px] uppercase text-primary mb-4">Our Story</p>
+        <p className="font-mono text-xs tracking-[3px] uppercase text-primary-strong mb-4">Our Story</p>
         <h2 className="text-4xl sm:text-5xl font-bold mb-5 text-foreground leading-tight tracking-tight">
           Crafting Africa's Intelligent Future
         </h2>
@@ -26,7 +26,7 @@ const Community = () => {
         </p>
         <Link
           to="/about"
-          className="inline-flex items-center gap-2 border border-primary/50 text-primary font-semibold py-2.5 px-5 rounded-full text-base hover:bg-primary hover:text-foreground transition-all duration-200"
+          className="inline-flex items-center gap-2 border border-primary/50 text-primary-strong font-semibold py-2.5 px-5 rounded-full text-base hover:bg-primary hover:text-foreground transition-all duration-200"
         >
           About Us
           <LucideArrowUpRightFromCircle size={16} />

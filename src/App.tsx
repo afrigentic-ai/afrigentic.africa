@@ -13,7 +13,9 @@ const SolutionsPage = lazy(() => import('./pages/main/solutions/Solutions'));
 const BookCallPage = lazy(() => import('./pages/main/book-call/BookCall'));
 const CaseStudiesPage = lazy(() => import('./pages/main/case-studies/CaseStudies'));
 const AboutPage = lazy(() => import('./pages/main/About'));
-const ToolsPage = lazy(() => import('./pages/main/tools/Tools'));
+// Tools page is parked, not deleted. Restore this import, the route below,
+// the Header nav item, the Footer link and the homepage CalculatorTeaser together.
+// const ToolsPage = lazy(() => import('./pages/main/tools/Tools'));
 const PrivacyPolicyPage = lazy(() => import('./pages/policy/PrivacyPolicy'));
 const TermsAndConditionsPage = lazy(() => import('./pages/policy/TermsAndConditions'));
 
@@ -38,7 +40,7 @@ function App() {
           <Route path="book-call" element={<LazyComponentWrapper component={BookCallPage} />} />
           <Route path="about" element={<LazyComponentWrapper component={AboutPage} />} />
           <Route path="case-studies" element={<LazyComponentWrapper component={CaseStudiesPage} />} />
-          <Route path="tools" element={<LazyComponentWrapper component={ToolsPage} />} />
+          {/* <Route path="tools" element={<LazyComponentWrapper component={ToolsPage} />} /> */}
         </Route>
         <Route path="policy" element={<LazyComponentWrapper component={PrivacyPolicyPage} />} />
         <Route path="terms-and-conditions" element={<LazyComponentWrapper component={TermsAndConditionsPage} />} />

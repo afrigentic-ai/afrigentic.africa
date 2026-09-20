@@ -5,7 +5,8 @@ import Products from '@/components/layouts/home/Products';
 import WhyUs from '@/components/layouts/home/WhyUs';
 import CaseStudies from '@/components/layouts/home/CaseStudies';
 import Story from '@/components/layouts/home/Story';
-import CalculatorTeaser from '@/components/layouts/home/CalculatorTeaser';
+// Parked with the Tools page: this section exists to link there.
+// import CalculatorTeaser from '@/components/layouts/home/CalculatorTeaser';
 import CallToAction from '@/components/layouts/home/CallToAction';
 
 const HomePage = () => {
@@ -17,7 +18,7 @@ const HomePage = () => {
       <WhyUs />
       <CaseStudies />
       <Story />
-      <CalculatorTeaser />
+      {/* <CalculatorTeaser /> */}
       <CallToAction />
     </div>
   );

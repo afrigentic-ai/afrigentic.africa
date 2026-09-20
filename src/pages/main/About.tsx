@@ -21,7 +21,7 @@ const About = () => {
             transition={{ duration: 0.6 }}
             className="mb-6"
           >
-            <span className="font-mono text-xs tracking-[3px] uppercase text-primary">About Afrigentic</span>
+            <span className="font-mono text-xs tracking-[3px] uppercase text-primary-strong">About Afrigentic</span>
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -69,7 +69,7 @@ const About = () => {
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          <p className="font-mono text-xs tracking-[3px] uppercase text-primary mb-4">Timeline</p>
+          <p className="font-mono text-xs tracking-[3px] uppercase text-primary-strong mb-4">Timeline</p>
           <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground tracking-tight">Our Journey</h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             From a small idea to Africa's growing leader in applied AI automation.
@@ -94,23 +94,23 @@ const About = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <p className="font-mono text-xs tracking-[3px] uppercase text-primary mb-4">Purpose</p>
+          <p className="font-mono text-xs tracking-[3px] uppercase text-primary-strong mb-4">Purpose</p>
           <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground tracking-tight">Our Mission</h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             To make AI accessible, practical, and valuable for African businesses through intelligent automation and hands-on collaboration.
           </p>
         </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <MissionCard icon={<Users className="w-6 h-6 text-primary" />} title="Empower Businesses" text="We help businesses reclaim time by automating manual, repetitive processes, allowing teams to focus on creativity, strategy, and customer relationships." />
-          <MissionCard icon={<Lightbulb className="w-6 h-6 text-primary" />} title="Innovate Locally" text="Our automations are built for local challenges, from payment systems to customer engagement, showing that world-class innovation can be made in Africa, for Africa." />
-          <MissionCard icon={<Globe className="w-6 h-6 text-primary" />} title="Build Inclusively" text="We work with diverse partners to ensure everyone, from small business owners to large organizations, can leverage AI for growth and opportunity." />
-          <MissionCard icon={<Award className="w-6 h-6 text-primary" />} title="Deliver Impact" text="Our work is measured not by technology alone, but by the lives and businesses transformed through efficiency, insight, and better decision-making." />
+          <MissionCard icon={<Users className="w-6 h-6 text-primary-strong" />} title="Empower Businesses" text="We help businesses reclaim time by automating manual, repetitive processes, allowing teams to focus on creativity, strategy, and customer relationships." />
+          <MissionCard icon={<Lightbulb className="w-6 h-6 text-primary-strong" />} title="Innovate Locally" text="Our automations are built for local challenges, from payment systems to customer engagement, showing that world-class innovation can be made in Africa, for Africa." />
+          <MissionCard icon={<Globe className="w-6 h-6 text-primary-strong" />} title="Build Inclusively" text="We work with diverse partners to ensure everyone, from small business owners to large organizations, can leverage AI for growth and opportunity." />
+          <MissionCard icon={<Award className="w-6 h-6 text-primary-strong" />} title="Deliver Impact" text="Our work is measured not by technology alone, but by the lives and businesses transformed through efficiency, insight, and better decision-making." />
         </div>
       </section>
 
       {/* Vision */}
       <section className="w-full max-w-6xl py-16 bg-background mx-auto px-4 sm:px-8 text-center">
-        <p className="font-mono text-xs tracking-[3px] uppercase text-primary mb-4">Vision</p>
+        <p className="font-mono text-xs tracking-[3px] uppercase text-primary-strong mb-4">Vision</p>
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground tracking-tight">Our Vision</h2>
         <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
           An Africa where intelligent automation drives growth, inclusion, and creativity.
@@ -151,7 +151,7 @@ const JourneyStep = ({
   >
     <div className={`md:w-1/2 ${direction === 'left' ? 'md:pr-12 md:text-right' : 'md:pl-12'} mb-6 md:mb-0`}>
       <div className="p-6 rounded-xl bg-card border border-border hover:border-primary/40 transition-colors">
-        <p className="font-mono text-xs text-primary mb-2">{year}</p>
+        <p className="font-mono text-xs text-primary-strong mb-2">{year}</p>
         <h3 className="text-xl font-semibold mb-2 text-foreground">{title}</h3>
         <p className="text-muted-foreground text-sm leading-relaxed">{text}</p>
       </div>

@@ -46,7 +46,7 @@ const Events = () => {
         {/* Header */}
         <div className="mb-12">
           <motion.p
-            className="font-mono text-xs tracking-[3px] uppercase text-primary mb-3"
+            className="font-mono text-xs tracking-[3px] uppercase text-primary-strong mb-3"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -103,7 +103,7 @@ const Events = () => {
 
             <div className="lg:col-span-2 flex flex-col justify-between p-7 bg-card rounded-2xl border border-border">
               <div>
-                <div className="inline-block bg-primary/10 border border-primary/20 text-primary px-4 py-1 rounded-full text-xs font-mono tracking-widest uppercase mb-5">
+                <div className="inline-block bg-primary/10 border border-primary/20 text-primary-strong px-4 py-1 rounded-full text-xs font-mono tracking-widest uppercase mb-5">
                   {fallbackService.category}
                 </div>
                 <h3 className="text-2xl md:text-3xl mb-3 text-foreground font-bold tracking-tight">
@@ -114,21 +114,21 @@ const Events = () => {
                 </p>
                 <div className="grid grid-cols-1 gap-3 mb-6 text-muted-foreground">
                   <div className="flex items-center gap-2">
-                    <Bot className="w-4 h-4 text-primary" />
+                    <Bot className="w-4 h-4 text-primary-strong" />
                     <span className="text-sm">Automated Client Communication</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-primary" />
+                    <FileText className="w-4 h-4 text-primary-strong" />
                     <span className="text-sm">Smart Bookkeeping & Payment Tracking</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Cpu className="w-4 h-4 text-primary" />
+                    <Cpu className="w-4 h-4 text-primary-strong" />
                     <span className="text-sm">Custom AI Integrations & Advisory</span>
                   </div>
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-border">
-                <Link to="/services" className="inline-flex items-center gap-2 text-primary font-medium hover:text-brand-orange-light transition-colors text-sm">
+                <Link to="/services" className="inline-flex items-center gap-2 text-primary-strong font-medium hover:text-brand-orange-light transition-colors text-sm">
                   Learn More <ArrowRight className="h-4 w-4" />
                 </Link>
                 <button
@@ -151,7 +151,7 @@ const Events = () => {
         >
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 border border-primary/40 text-primary font-semibold py-2.5 px-6 rounded-full text-base hover:bg-primary hover:text-foreground transition-all duration-200 hover:scale-105"
+            className="inline-flex items-center gap-2 border border-primary/40 text-primary-strong font-semibold py-2.5 px-6 rounded-full text-base hover:bg-primary hover:text-foreground transition-all duration-200 hover:scale-105"
           >
             Explore All Services
             <ArrowRight className="h-5 w-5" />

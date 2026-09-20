@@ -11,7 +11,7 @@ const BookCall = () => {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary opacity-[0.05] blur-[100px] rounded-full" />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-6">
-          <p className="font-mono text-xs tracking-[3px] uppercase text-primary mb-6">Let's Talk</p>
+          <p className="font-mono text-xs tracking-[3px] uppercase text-primary-strong mb-6">Let's Talk</p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -46,17 +46,17 @@ const BookCall = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
-                icon: <PhoneCall className="w-8 h-8 text-primary" />,
+                icon: <PhoneCall className="w-8 h-8 text-primary-strong" />,
                 title: "Personal Consultation",
                 text: "Speak directly with an Afrigentic expert about your business needs. No jargon, just actionable advice.",
               },
               {
-                icon: <MessageSquare className="w-8 h-8 text-primary" />,
+                icon: <MessageSquare className="w-8 h-8 text-primary-strong" />,
                 title: "Tailored Recommendations",
                 text: "Discover automations and AI workflows specific to your challenges, from customer engagement to data management.",
               },
               {
-                icon: <Calendar className="w-8 h-8 text-primary" />,
+                icon: <Calendar className="w-8 h-8 text-primary-strong" />,
                 title: "Flexible Scheduling",
                 text: "Choose a time that works for you. Our consultations are conducted online via WhatsApp or Google Meet.",
               },
@@ -90,7 +90,7 @@ const BookCall = () => {
           viewport={{ once: true }}
           className="max-w-4xl mx-auto px-6"
         >
-          <Clock className="w-12 h-12 mx-auto text-primary mb-6" />
+          <Clock className="w-12 h-12 mx-auto text-primary-strong mb-6" />
           <h2 className="text-3xl md:text-4xl font-bold mb-6 text-foreground tracking-tight">
             Let's Get Started
           </h2>

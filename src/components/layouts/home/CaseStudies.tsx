@@ -61,7 +61,7 @@ const CaseStudies = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-20">
         <Reveal>
           <div className="max-w-3xl mb-16">
-            <p className="font-mono text-[11px] tracking-[3px] uppercase text-primary mb-4">
+            <p className="font-mono text-[11px] tracking-[3px] uppercase text-primary-strong mb-4">
               Proof of Work
             </p>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] text-foreground mb-5">
@@ -110,7 +110,7 @@ const CaseStudies = () => {
                     >
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className="font-mono text-[10.5px] tracking-[1.5px] uppercase text-primary">
+                    <span className="font-mono text-[10.5px] tracking-[1.5px] uppercase text-primary-strong">
                       {study.category}
                     </span>
                   </div>

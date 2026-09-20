@@ -23,7 +23,7 @@ const Story = () => {
         </div>
 
         <div>
-          <p className="font-mono text-[11px] tracking-[3px] uppercase text-primary mb-4">
+          <p className="font-mono text-[11px] tracking-[3px] uppercase text-primary-strong mb-4">
             Our Story
           </p>
           <h2 className="text-[clamp(2rem,3.4vw,2.9rem)] font-bold tracking-tight leading-[1.1] mb-5 text-foreground">
@@ -37,7 +37,7 @@ const Story = () => {
           </p>
           <Link
             to="/about"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-primary/50 text-primary font-semibold text-[14.5px] hover:bg-primary hover:text-foreground transition-all duration-200"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-primary/50 text-primary-strong font-semibold text-[14.5px] hover:bg-primary hover:text-foreground transition-all duration-200"
           >
             About us →
           </Link>

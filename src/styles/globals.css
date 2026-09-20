@@ -24,6 +24,8 @@
     /* Same orange. Dark ink on top in both themes: white never clears AA here. */
     --primary: 15 97% 61%;
     --primary-foreground: 20 12% 7%;
+    /* The fill orange as text is only 2.75:1 on white, so text darkens it. */
+    --primary-strong: 15 82% 37%;
 
     --secondary: 0 0% 96%;
     --secondary-foreground: 0 0% 9%;
@@ -96,6 +98,8 @@
     /* Brand orange #FC6A3B. Dark ink on top: white only reaches 2.9:1 here. */
     --primary: 15 97% 61%;
     --primary-foreground: 20 12% 7%;
+    /* On a dark ground the fill orange reads fine as text, so they match. */
+    --primary-strong: 15 97% 61%;
 
     --secondary: 0 0% 12%;
     --secondary-foreground: 0 0% 100%;
@@ -127,11 +131,11 @@
   }
   
   .btn-primary {
-    @apply bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90 transition-colors;
+    @apply bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition-colors;
   }
   
   .btn-secondary {
-    @apply bg-secondary text-white px-4 py-2 rounded-md hover:bg-secondary/90 transition-colors;
+    @apply bg-secondary text-secondary-foreground px-4 py-2 rounded-md hover:bg-secondary/90 transition-colors;
   }
 }
 
@@ -241,7 +245,7 @@ section::before {
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
   background: hsl(var(--primary));
-  color: hsl(var(--foreground));
+  color: hsl(var(--primary-foreground));
   font-weight: 600;
   border-radius: 0.5rem;
   overflow: hidden;

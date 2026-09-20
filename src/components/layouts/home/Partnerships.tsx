@@ -53,7 +53,7 @@ const Partnerships = () => {
               href="https://heylua.ai/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-primary whitespace-nowrap hover:text-brand-orange-light transition-colors"
+              className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-primary-strong whitespace-nowrap hover:text-brand-orange-light transition-colors"
             >
               About the partnership →
             </a>
@@ -78,7 +78,7 @@ const Partnerships = () => {
             ))}
             <Link
               to="/case-studies"
-              className="self-center text-[13.5px] font-semibold text-primary hover:text-brand-orange-light transition-colors whitespace-nowrap"
+              className="self-center text-[13.5px] font-semibold text-primary-strong hover:text-brand-orange-light transition-colors whitespace-nowrap"
             >
               See what we built →
             </Link>
@@ -100,7 +100,7 @@ const Partnerships = () => {
               >
                 {c.name}
               </a>
-              {i < collaborators.length - 1 && <span className="text-accent">·</span>}
+              {i < collaborators.length - 1 && <span className="text-muted-foreground/40">·</span>}
             </div>
           ))}
         </div>
