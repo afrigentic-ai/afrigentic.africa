@@ -55,13 +55,6 @@ const Hero = () => {
         {/* Left, copy */}
         <div className="flex-1 flex flex-col justify-center px-6 sm:px-12 lg:pl-16 lg:pr-0 pt-32 pb-20 lg:py-0">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-primary/30 bg-primary/[0.06] mb-7">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-              <span className="font-mono text-[11px] tracking-[2px] uppercase text-primary-strong">
-                East Africa Partner · Lua AI
-              </span>
-            </div>
-
             <h1
               className="font-extrabold leading-[1.04] tracking-tight mb-6"
               style={{ fontSize: 'clamp(2.9rem,5.4vw,4.4rem)', letterSpacing: '-0.03em' }}
