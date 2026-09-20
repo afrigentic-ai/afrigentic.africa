@@ -12,7 +12,6 @@ const caseStudies = [
       "Execute purchases through M-Pesa STK push, giving us both the amount and phone number. Amounts are recorded in Google Sheets, and phone numbers are used to send automatic WhatsApp messages asking how they found the drink.",
     impact: "Higher engagement and returning customers after events.",
     video: "https://www.youtube.com/embed/97GJDgRGgiA",
-    gradient: "from-[#9E7B57] to-[#D6B691]",
   },
   {
     title: "LinkedIn Automations",
@@ -24,7 +23,6 @@ const caseStudies = [
     impact:
       "The business is able to reinforce its image as a reputable brand in the ICT space.",
     video: "https://www.youtube.com/embed/xHG2vmN_SX8",
-    gradient: "from-[#A56A45] to-[#E3B07C]",
   },
   {
     title: "GHR Garage, Smart Surveillance",
@@ -36,7 +34,6 @@ const caseStudies = [
     impact:
       "Owners can now verify daily vehicle counts remotely, eliminating guesswork and enabling data-driven staffing decisions.",
     video: "https://www.youtube.com/embed/kl6PJn4B6Po",
-    gradient: "from-[#6B4F2C] to-[#3A3A3A]",
   },
   {
     title: "Esports.Ke, X/Twitter Automated Posts",
@@ -48,7 +45,6 @@ const caseStudies = [
     impact:
       "Measurable improvement in the brand's perception as an industry leader, always keen on the most recent ongoings in the African electronics sports scene. They are increasingly grabbing the attention of an ignored market segment: esports enthusiasts who want to stay in the know, not just play.",
     video: "https://www.youtube.com/embed/otZiJKfDTOE",
-    gradient: "from-[#7C4E1C] to-[#B8905E]",
   },
   {
     title: "Business Intelligence Agent, Miskka Skin Care",
@@ -60,15 +56,14 @@ const caseStudies = [
     impact:
       "Faster decision making without waiting on dashboards and reduced manual data entry and corrections.",
     video: "https://www.youtube.com/embed/BppfR7Qm2GA",
-    gradient: "from-[#2A2A2A] to-[#C7A77A]",
   },
 ];
 
 const CaseStudies = () => {
   return (
-    <main className="min-h-screen bg-[#F5EBDD] text-[#3E2C18]">
+    <main className="min-h-screen bg-background text-foreground">
       {/* Hero Section */}
-      <section className="relative py-24 bg-gradient-to-br from-[#7A5C3D] via-[#5A3C24] to-[#3E2C18] text-white text-center overflow-hidden">
+      <section className="relative py-24 bg-gradient-to-br from-brand-obsidian via-background to-card text-foreground text-center overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1603791452906-c4b40f9c7ed7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center opacity-10" />
         <div className="relative z-10 max-w-4xl mx-auto px-6">
           <motion.h1
@@ -83,7 +78,7 @@ const CaseStudies = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9 }}
-            className="text-lg md:text-xl text-[#E8D7C1] max-w-3xl mx-auto"
+            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto"
           >
             Real businesses. Real results. See how Afrigentic’s automations are
             transforming Africa’s enterprises.
@@ -92,7 +87,7 @@ const CaseStudies = () => {
       </section>
 
       {/* Case Studies List */}
-      <section className="py-20 bg-[#F5EBDD]">
+      <section className="py-20 bg-background">
         <div className="max-w-6xl mx-auto px-6 space-y-16">
           {caseStudies.map((study, index) => (
             <motion.div
@@ -101,7 +96,7 @@ const CaseStudies = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className={`relative p-10 rounded-3xl shadow-md bg-gradient-to-br ${study.gradient} text-white flex flex-col md:flex-row items-center gap-10`}
+              className="relative p-10 rounded-3xl shadow-md bg-card border border-border text-foreground flex flex-col md:flex-row items-center gap-10"
             >
               {/* Video Section */}
               <div className="w-full md:w-1/2 rounded-2xl overflow-hidden shadow-lg">
@@ -117,21 +112,23 @@ const CaseStudies = () => {
               {/* Text Section */}
               <div className="w-full md:w-1/2">
                 <h2 className="text-3xl font-bold mb-2">{study.title}</h2>
-                <p className="text-sm text-[#FBEEDC] mb-4 italic">
+                <p className="font-mono text-[10.5px] tracking-[1.5px] uppercase text-primary mb-4">
                   {study.industry}
                 </p>
 
-                <div className="space-y-3 text-[#FFF6EE]">
+                <div className="space-y-3 text-muted-foreground font-montserrat">
                   <p>
-                    <span className="font-semibold text-white">Problem:</span>{" "}
+                    <span className="font-semibold text-foreground">Problem:</span>{" "}
                     {study.problem}
                   </p>
                   <p>
-                    <span className="font-semibold text-white">Solution:</span>{" "}
+                    <span className="font-semibold text-foreground">Solution:</span>{" "}
                     {study.solution}
                   </p>
-                  <p>
-                    <span className="font-semibold text-white">Impact:</span>{" "}
+                  {/* The outcome, marked the way results are marked elsewhere:
+                      a thin signal rule rather than a colour on the text. */}
+                  <p className="pl-4 border-l-2 border-signal">
+                    <span className="font-semibold text-foreground">Impact:</span>{" "}
                     {study.impact}
                   </p>
                 </div>
@@ -142,18 +139,18 @@ const CaseStudies = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-[#3E2C18] text-center text-[#F5EBDD]">
+      <section className="py-20 bg-card text-center text-foreground">
         <div className="max-w-4xl mx-auto px-6">
           <h2 className="text-3xl md:text-4xl font-semibold mb-6">
             Ready to Build Your Own Success Story?
           </h2>
-          <p className="text-[#E8D7C1] mb-10 text-lg">
+          <p className="text-muted-foreground mb-10 text-lg">
             Let’s explore how Afrigentic can create an automation that fits your
             business model perfectly, and amplifies your impact.
           </p>
           <Link
             to="/book-call"
-            className="inline-flex items-center justify-center px-10 py-4 rounded-full bg-[#2A2A2A] hover:bg-[#3A3A3A] text-white font-medium text-lg shadow-lg transition-all duration-300 hover:scale-105"
+            className="inline-flex items-center justify-center px-10 py-4 rounded-full bg-primary hover:bg-brand-orange-light text-primary-foreground font-semibold text-lg shadow-lg transition-all duration-300 hover:scale-105"
           >
             Book a Free Consultation
           </Link>

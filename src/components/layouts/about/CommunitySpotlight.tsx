@@ -66,7 +66,7 @@ const CommunitySpotlight = ({ onSectionChange }: CommunitySpotlightProps) => {
             initial={{ opacity: 0, y: 30 }}
             animate={visible ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="group bg-[#171717] border border-[#1F1F1F] rounded-2xl p-6 w-64 transition-all duration-300 hover:-translate-y-2 hover:border-[#FC6A3B]/40 hover:shadow-[0_0_24px_rgba(252, 106, 59,0.1)]"
+            className="group bg-[#171717] border border-[#1F1F1F] rounded-2xl p-6 w-64 transition-all duration-300 hover:-translate-y-2 hover:border-[#FC6A3B]/40 hover:shadow-[0_0_24px_rgba(252,106,59,0.1)]"
           >
             <div className="w-28 h-28 mx-auto mb-4 rounded-full overflow-hidden border-2 border-[#1F1F1F] group-hover:border-[#FC6A3B]/50 transition-colors">
               <img

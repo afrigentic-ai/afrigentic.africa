@@ -28,6 +28,7 @@ const caseStudies: CaseStudy[] = [
     title: 'DrinkSwig & Organic Bistro',
     challenge: 'Event feedback and M-Pesa reconciliation were inconsistent and manual.',
     built: 'QR payments, automated bookkeeping, and WhatsApp feedback collection working together.',
+    result: 'Higher engagement and returning customers after events.',
     videoUrl: 'https://www.youtube.com/embed/97GJDgRGgiA',
   },
   {
@@ -35,6 +36,7 @@ const caseStudies: CaseStudy[] = [
     title: 'LinkedIn Automation',
     challenge: 'A firm struggled to post consistently and represent its brand on LinkedIn.',
     built: 'An agent that curates industry developments, validates them, and posts in a pre-approved format.',
+    result: 'Reinforced the firm\u2019s standing as a reputable brand in the ICT space.',
     videoUrl: 'https://www.youtube.com/embed/xHG2vmN_SX8',
   },
   {
@@ -42,6 +44,7 @@ const caseStudies: CaseStudy[] = [
     title: 'GHR Garage',
     challenge: 'Appointments, service records, and follow-ups were managed by hand, and opportunities slipped.',
     built: 'Automated scheduling, service reminders, and customer communication.',
+    result: 'Owners verify daily vehicle counts remotely, enabling data-driven staffing decisions.',
     videoUrl: 'https://www.youtube.com/embed/kl6PJn4B6Po',
   },
 ];

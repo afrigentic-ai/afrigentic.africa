@@ -104,7 +104,7 @@ const Services = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="relative p-7 rounded-2xl bg-[#1F1F1F] border border-[#1F1F1F] hover:border-[#FC6A3B]/40 hover:shadow-[0_0_24px_rgba(252, 106, 59,0.08)] transition-all duration-300 group hover:-translate-y-1"
+                className="relative p-7 rounded-2xl bg-[#1F1F1F] border border-[#1F1F1F] hover:border-[#FC6A3B]/40 hover:shadow-[0_0_24px_rgba(252,106,59,0.08)] transition-all duration-300 group hover:-translate-y-1"
               >
                 <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#FC6A3B]/30 to-transparent rounded-t-2xl" />
                 <div className="w-14 h-14 mb-5 rounded-xl bg-[#FC6A3B]/10 border border-[#FC6A3B]/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
@@ -135,7 +135,7 @@ const Services = () => {
           </p>
           <Link
             to="/book-call"
-            className="inline-flex items-center justify-center px-10 py-4 rounded-full bg-[#FC6A3B] hover:bg-[#FD8B66] text-[#FFFFFF] font-semibold text-lg shadow-[0_0_20px_rgba(252, 106, 59,0.3)] hover:shadow-[0_0_32px_rgba(252, 106, 59,0.5)] transition-all duration-300 hover:scale-105"
+            className="inline-flex items-center justify-center px-10 py-4 rounded-full bg-[#FC6A3B] hover:bg-[#FD8B66] text-[#FFFFFF] font-semibold text-lg shadow-[0_0_20px_rgba(252,106,59,0.3)] hover:shadow-[0_0_32px_rgba(252,106,59,0.5)] transition-all duration-300 hover:scale-105"
           >
             Book a Free Consultation
           </Link>

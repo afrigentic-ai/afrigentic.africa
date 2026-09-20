@@ -10,7 +10,6 @@ const NotFoundPage = lazy(() => import('./pages/fallback/NotFoundPage'));
 const HomePage = lazy(() => import('./pages/main/HomePage'));
 const ServicesPage = lazy(() => import('./pages/main/services/Services'));
 const SolutionsPage = lazy(() => import('./pages/main/solutions/Solutions'));
-const BlogPage = lazy(() => import('./pages/main/blog/Blog'));
 const BookCallPage = lazy(() => import('./pages/main/book-call/BookCall'));
 const CaseStudiesPage = lazy(() => import('./pages/main/case-studies/CaseStudies'));
 const AboutPage = lazy(() => import('./pages/main/About'));
@@ -36,7 +35,6 @@ function App() {
           {/* Renamed to /industries; /solutions kept so existing links and search results still resolve. */}
           <Route path="industries" element={<LazyComponentWrapper component={SolutionsPage} />} />
           <Route path="solutions" element={<Navigate to="/industries" replace />} />
-          <Route path="blog" element={<LazyComponentWrapper component={BlogPage} />} />
           <Route path="book-call" element={<LazyComponentWrapper component={BookCallPage} />} />
           <Route path="about" element={<LazyComponentWrapper component={AboutPage} />} />
           <Route path="case-studies" element={<LazyComponentWrapper component={CaseStudiesPage} />} />

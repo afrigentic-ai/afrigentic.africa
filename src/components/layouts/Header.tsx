@@ -7,7 +7,6 @@ const NAV = [
   { to: "/industries", label: "Industries" },
   { to: "/case-studies", label: "Case Studies" },
   { to: "/about", label: "About" },
-  { to: "/blog", label: "Blog" },
   { to: "/tools", label: "Tools" },
 ];
 
@@ -54,7 +53,7 @@ const Header = () => {
           ))}
           <Link
             to="/book-call"
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#FC6A3B]/60 text-[#FC6A3B] text-sm font-semibold hover:bg-[#FC6A3B] hover:text-[#FFFFFF] hover:border-[#FC6A3B] hover:shadow-[0_0_20px_rgba(252, 106, 59,0.4)] transition-all duration-300"
+            className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#FC6A3B]/60 text-[#FC6A3B] text-sm font-semibold hover:bg-[#FC6A3B] hover:text-[#FFFFFF] hover:border-[#FC6A3B] hover:shadow-[0_0_20px_rgba(252,106,59,0.4)] transition-all duration-300"
           >
             <Phone size={13} />
             Book a Call

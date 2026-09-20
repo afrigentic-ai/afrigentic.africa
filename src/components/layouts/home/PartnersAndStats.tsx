@@ -69,7 +69,7 @@ const PartnersAndStats: React.FC<PartnersAndStatsProps> = ({ onSectionChange }) 
           {stats.map((stat, i) => (
             <div
               key={stat.label}
-              className={`relative overflow-hidden rounded-2xl bg-background border border-border p-6 transition-all duration-500 hover:border-primary/40 hover:shadow-[0_0_24px_rgba(252, 106, 59,0.1)] ${
+              className={`relative overflow-hidden rounded-2xl bg-background border border-border p-6 transition-all duration-500 hover:border-primary/40 hover:shadow-[0_0_24px_rgba(252,106,59,0.1)] ${
                 visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
               style={{ transitionDelay: `${i * 100}ms` }}

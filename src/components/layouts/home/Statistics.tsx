@@ -42,7 +42,7 @@ const Statistics: React.FC<StatisticsProps> = ({ onSectionChange }) => {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="relative overflow-hidden rounded-2xl bg-background border border-border transition-all duration-300 hover:border-primary/40 hover:shadow-[0_0_24px_rgba(252, 106, 59,0.1)] hover:scale-105"
+              className="relative overflow-hidden rounded-2xl bg-background border border-border transition-all duration-300 hover:border-primary/40 hover:shadow-[0_0_24px_rgba(252,106,59,0.1)] hover:scale-105"
             >
               <div className="flex flex-col items-center justify-center p-10 min-h-[200px]">
                 <div className="flex items-center justify-center w-12 h-12 mb-5 rounded-full bg-primary/10 border border-primary/20">

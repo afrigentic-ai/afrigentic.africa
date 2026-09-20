@@ -10,7 +10,7 @@ const Community = () => {
         <img
           src="https://www.brookings.edu/wp-content/uploads/2024/03/shutterstock_1927485296.jpg"
           alt="AI in Africa"
-          className="w-full max-w-lg md:max-w-2xl h-auto rounded-2xl object-cover shadow-[0_0_40px_rgba(252, 106, 59,0.1)] border border-border"
+          className="w-full max-w-lg md:max-w-2xl h-auto rounded-2xl object-cover shadow-[0_0_40px_rgba(252,106,59,0.1)] border border-border"
           loading="eager"
         />
       </div>

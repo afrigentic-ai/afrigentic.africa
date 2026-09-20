@@ -156,7 +156,7 @@ const JourneyStep = ({
         <p className="text-[#9A9A9A] text-sm leading-relaxed">{text}</p>
       </div>
     </div>
-    <div className="relative flex items-center justify-center z-10 rounded-full w-12 h-12 bg-[#FC6A3B] shadow-[0_0_16px_rgba(252, 106, 59,0.4)]">
+    <div className="relative flex items-center justify-center z-10 rounded-full w-12 h-12 bg-[#FC6A3B] shadow-[0_0_16px_rgba(252,106,59,0.4)]">
       {icon}
     </div>
   </motion.div>

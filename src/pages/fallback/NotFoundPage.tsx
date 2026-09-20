@@ -12,7 +12,7 @@ const NotFoundPage = () => {
       </p>
       <Link
         to="/"
-        className="inline-flex items-center gap-2 bg-[#FC6A3B] text-[#FFFFFF] px-6 py-3 rounded-full font-medium hover:bg-[#FD8B66] hover:shadow-[0_0_20px_rgba(252, 106, 59,0.4)] transition-all"
+        className="inline-flex items-center gap-2 bg-[#FC6A3B] text-[#FFFFFF] px-6 py-3 rounded-full font-medium hover:bg-[#FD8B66] hover:shadow-[0_0_20px_rgba(252,106,59,0.4)] transition-all"
       >
         <ArrowLeft size={18} />
         Back to home

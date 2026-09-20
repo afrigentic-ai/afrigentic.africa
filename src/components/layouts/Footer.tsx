@@ -42,7 +42,6 @@ const Footer = () => {
               <FooterLink to="/about">About</FooterLink>
               <FooterLink to="/services">Services</FooterLink>
               <FooterLink to="/case-studies">Case Studies</FooterLink>
-              <FooterLink to="/blog">Blog</FooterLink>
             </ul>
           </div>
 

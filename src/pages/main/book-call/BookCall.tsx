@@ -99,7 +99,7 @@ const BookCall = () => {
           </p>
           <a
             href={`tel:${CONTACT_PHONE}`}
-            className="inline-flex items-center justify-center gap-2 px-10 py-4 rounded-full bg-[#FC6A3B] hover:bg-[#FD8B66] text-[#FFFFFF] font-semibold text-lg shadow-[0_0_20px_rgba(252, 106, 59,0.3)] hover:shadow-[0_0_32px_rgba(252, 106, 59,0.5)] transition-all duration-300 hover:scale-105"
+            className="inline-flex items-center justify-center gap-2 px-10 py-4 rounded-full bg-[#FC6A3B] hover:bg-[#FD8B66] text-[#FFFFFF] font-semibold text-lg shadow-[0_0_20px_rgba(252,106,59,0.3)] hover:shadow-[0_0_32px_rgba(252,106,59,0.5)] transition-all duration-300 hover:scale-105"
           >
             Book a Call Now
             <ArrowRight className="ml-2 h-5 w-5" />
