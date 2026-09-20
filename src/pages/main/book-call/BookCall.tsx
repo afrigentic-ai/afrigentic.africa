@@ -26,7 +26,7 @@ const BookCall = () => {
             transition={{ duration: 0.9 }}
             className="text-lg md:text-xl text-[#9A9A9A] max-w-3xl mx-auto"
           >
-            Have a business challenge that could use automation or AI? Let's talk. Our team will help you identify the right solution for your goals, fast, simple, and tailored to your workflow.
+            Have a business challenge that could use automation or AI? Let's talk. We'll help you identify the right solution for your goals, fast, simple, and tailored to your workflow.
           </motion.p>
         </div>
       </section>

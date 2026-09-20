@@ -18,9 +18,12 @@ const Hero = () => {
         fill="hsl(var(--primary))"
       />
 
-      {/* Ambient brand glows */}
+      {/* Ambient brand glows. The warm pair light the copy; a cool one sits
+          behind the robot so the chrome picks up a rim of signal teal and the
+          two halves of the hero separate without a hard edge. */}
       <div className="absolute -top-40 -left-32 w-[520px] h-[520px] rounded-full bg-primary opacity-[0.07] blur-[120px] pointer-events-none" />
       <div className="absolute -bottom-36 -right-20 w-[420px] h-[420px] rounded-full bg-primary opacity-[0.05] blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] left-[22%] w-[620px] h-[420px] rounded-full bg-signal opacity-[0.10] blur-[150px] pointer-events-none" />
 
       <div className="relative z-10 flex-1 flex flex-col lg:flex-row w-full">
         {/* Left, copy */}

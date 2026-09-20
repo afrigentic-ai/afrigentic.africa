@@ -102,8 +102,8 @@ const Products = () => {
       <SectionHeader
         eyebrow="What We Build"
         icon={Boxes}
-        title="Meet the team you're hiring."
-        subtitle="A growing lineup of production-ready agents. Each one lives where your business already runs."
+        title="Agents already in production."
+        subtitle="A growing lineup, each one living where your business already runs."
       />
 
       {/* Bento: wide tiles carry an oversized figure, narrow tiles stay text-led,
@@ -184,10 +184,10 @@ const Products = () => {
                 )}
               >
                 {/* Hover wash */}
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/[0.07] to-transparent opacity-0 transition-opacity duration-300 group-hover/cap:opacity-100" />
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-signal/[0.06] to-transparent opacity-0 transition-opacity duration-300 group-hover/cap:opacity-100" />
 
                 {/* Left accent bar, grows in on hover */}
-                <span className="pointer-events-none absolute left-0 top-1/2 h-0 w-[3px] -translate-y-1/2 rounded-r bg-primary transition-all duration-300 group-hover/cap:h-10" />
+                <span className="pointer-events-none absolute left-0 top-1/2 h-0 w-[3px] -translate-y-1/2 rounded-r bg-signal transition-all duration-300 group-hover/cap:h-10" />
 
                 <span className="relative mb-5 w-[30px] h-[30px] rounded-lg bg-primary/[0.14] flex items-center justify-center">
                   <Mark shape={c.shape} />

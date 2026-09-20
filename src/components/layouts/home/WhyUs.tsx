@@ -36,7 +36,7 @@ const reasons: Reason[] = [
 const WhyUs = () => {
   return (
     <section id="why" className="relative overflow-hidden bg-card border-b border-accent">
-      <div className="absolute inset-0 bg-[radial-gradient(hsl(var(--primary)/0.08)_1px,transparent_1px)] [background-size:32px_32px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(hsl(var(--signal)/0.07)_1px,transparent_1px)] [background-size:32px_32px] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-16">
         <Reveal>

@@ -585,6 +585,12 @@ section::before {
   }
 }
 
+/* Text selection carries the signal colour */
+::selection {
+  background-color: hsl(var(--signal) / 0.75);
+  color: hsl(var(--signal-foreground));
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 10px;
