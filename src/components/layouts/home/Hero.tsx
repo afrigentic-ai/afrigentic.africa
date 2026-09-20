@@ -18,12 +18,38 @@ const Hero = () => {
         fill="hsl(var(--primary))"
       />
 
-      {/* Ambient brand glows. The warm pair light the copy; a cool one sits
-          behind the robot so the chrome picks up a rim of signal teal and the
-          two halves of the hero separate without a hard edge. */}
-      <div className="absolute -top-40 -left-32 w-[520px] h-[520px] rounded-full bg-primary opacity-[0.07] blur-[120px] pointer-events-none" />
-      <div className="absolute -bottom-36 -right-20 w-[420px] h-[420px] rounded-full bg-primary opacity-[0.05] blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] left-[22%] w-[620px] h-[420px] rounded-full bg-signal opacity-[0.10] blur-[150px] pointer-events-none" />
+      {/* Ground, after the grid-and-horizon hero pattern by Berat Berkay
+          Gokdemir: a hairline grid for structure, a wide horizon glow at the
+          lower edge for depth, and a vignette so neither reaches the corners.
+          The glow is brand orange; the grid is plain light, so the background
+          stays neutral. */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(hsl(var(--foreground) / 0.045) 1px, transparent 1px),' +
+            'linear-gradient(90deg, hsl(var(--foreground) / 0.045) 1px, transparent 1px)',
+          backgroundSize: '64px 64px',
+        }}
+      />
+      {/* Horizon */}
+      <div
+        className="absolute inset-x-0 bottom-0 h-[62%] pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(70% 100% at 50% 118%, hsl(var(--primary) / 0.30) 0%, hsl(var(--primary) / 0.10) 42%, transparent 70%)',
+        }}
+      />
+      {/* Vignette */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(125% 95% at 50% 38%, transparent 34%, hsl(var(--background)) 100%)',
+        }}
+      />
+
+      <div className="absolute -top-40 -left-32 w-[520px] h-[520px] rounded-full bg-primary opacity-[0.08] blur-[120px] pointer-events-none" />
 
       <div className="relative z-10 flex-1 flex flex-col lg:flex-row w-full">
         {/* Left, copy */}

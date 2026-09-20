@@ -89,7 +89,7 @@ const CaseStudies = () => {
                     i % 2 === 1 && 'lg:order-2'
                   )}
                 >
-                  <div className="relative aspect-video rounded-xl overflow-hidden border border-border bg-brand-obsidian">
+                  <div className="relative aspect-video rounded-xl overflow-hidden border border-border bg-muted">
                     <iframe
                       src={study.videoUrl}
                       title={study.title}

@@ -7,69 +7,69 @@ const Services = () => {
     {
       title: "Automation & Workflow Design",
       description: "We help organizations eliminate repetitive manual work by building intelligent workflows that connect their apps and tools, from CRMs to payment systems, for real-time, error-free operations.",
-      icon: <Workflow className="w-8 h-8 text-[#FC6A3B]" />,
+      icon: <Workflow className="w-8 h-8 text-primary" />,
     },
     {
       title: "AI Chatbots & Virtual Assistants",
       description: "We design conversational AI systems that engage customers naturally, whether through WhatsApp, Telegram, or websites, enabling businesses to provide instant, round-the-clock support and sales automation.",
-      icon: <Bot className="w-8 h-8 text-[#FC6A3B]" />,
+      icon: <Bot className="w-8 h-8 text-primary" />,
     },
     {
       title: "Predictive Analytics & Decision Intelligence",
       description: "We build data models that turn your company data into foresight, from sales forecasting to customer behavior insights, empowering leadership with actionable intelligence to make faster, smarter decisions.",
-      icon: <LineChart className="w-8 h-8 text-[#FC6A3B]" />,
+      icon: <LineChart className="w-8 h-8 text-primary" />,
     },
     {
       title: "Custom AI Integrations",
       description: "We integrate AI tools directly into your existing systems, CRMs, accounting software, ERPs, or marketing platforms, so that automation feels seamless, not disruptive.",
-      icon: <Zap className="w-8 h-8 text-[#FC6A3B]" />,
+      icon: <Zap className="w-8 h-8 text-primary" />,
     },
     {
       title: "Data Infrastructure & Optimization",
       description: "We help businesses structure, clean, and centralize their data, creating reliable foundations for automation, analytics, and machine learning models.",
-      icon: <Database className="w-8 h-8 text-[#FC6A3B]" />,
+      icon: <Database className="w-8 h-8 text-primary" />,
     },
     {
       title: "AI Strategy & Consultation",
       description: "For organizations beginning their AI journey, we offer strategy sessions to identify where automation delivers the highest ROI, helping you adopt AI with clarity and measurable impact.",
-      icon: <Brain className="w-8 h-8 text-[#FC6A3B]" />,
+      icon: <Brain className="w-8 h-8 text-primary" />,
     },
     {
       title: "M-Pesa & Mobile Money Automation",
       description: "Auto-reconciliation of M-Pesa transactions, statement generation, and accountant-ready exports, so your team stops spending hours on mobile banking records.",
-      icon: <Banknote className="w-8 h-8 text-[#FC6A3B]" />,
+      icon: <Banknote className="w-8 h-8 text-primary" />,
     },
     {
       title: "Smart Surveillance & Computer Vision",
       description: "AI analysis of CCTV and video feeds, vehicle counting, crowd monitoring, and anomaly detection, turning passive cameras into active business intelligence.",
-      icon: <Eye className="w-8 h-8 text-[#FC6A3B]" />,
+      icon: <Eye className="w-8 h-8 text-primary" />,
     },
     {
       title: "Dead Leads Reactivation",
       description: "AI-timed WhatsApp and email sequences that re-engage cold prospects at the right moment, turning a dormant pipeline into closed deals.",
-      icon: <RefreshCw className="w-8 h-8 text-[#FC6A3B]" />,
+      icon: <RefreshCw className="w-8 h-8 text-primary" />,
     },
     {
       title: "Social Media Content Automation",
       description: "AI drafts and schedules posts from a brief, tracks engagement, and surfaces insights, so your brand stays active without manual effort.",
-      icon: <Share2 className="w-8 h-8 text-[#FC6A3B]" />,
+      icon: <Share2 className="w-8 h-8 text-primary" />,
     },
   ];
 
   return (
-    <main className="min-h-screen bg-[#171717] text-[#FFFFFF]">
+    <main className="min-h-screen bg-background text-foreground">
       {/* Hero */}
-      <section className="relative py-24 bg-[#1F1F1F] border-b border-[#1F1F1F] text-center overflow-hidden">
+      <section className="relative py-24 bg-card border-b border-border text-center overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FC6A3B] opacity-[0.05] blur-[100px] rounded-full" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary opacity-[0.05] blur-[100px] rounded-full" />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-6">
-          <p className="font-mono text-xs tracking-[3px] uppercase text-[#FC6A3B] mb-4">What We Do</p>
+          <p className="font-mono text-xs tracking-[3px] uppercase text-primary mb-4">What We Do</p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="text-4xl md:text-6xl font-bold mb-6 text-[#FFFFFF] tracking-tight"
+            className="text-4xl md:text-6xl font-bold mb-6 text-foreground tracking-tight"
           >
             Our Services
           </motion.h1>
@@ -77,7 +77,7 @@ const Services = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9 }}
-            className="text-lg md:text-xl text-[#9A9A9A] max-w-3xl mx-auto"
+            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto"
           >
             We build the automations your operations team has been asking for, connected to M-Pesa, WhatsApp, your CRM, and whatever else runs your business.
           </motion.p>
@@ -85,13 +85,13 @@ const Services = () => {
       </section>
 
       {/* Services Grid */}
-      <section className="py-20 bg-[#171717]">
+      <section className="py-20 bg-background">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#FFFFFF] tracking-tight">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground tracking-tight">
               How We Help
             </h2>
-            <p className="text-lg text-[#9A9A9A] max-w-3xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
               From strategy to deployment, Afrigentic delivers custom-built AI and automation solutions that simplify operations and accelerate growth.
             </p>
           </div>
@@ -104,14 +104,14 @@ const Services = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="relative p-7 rounded-2xl bg-[#1F1F1F] border border-[#1F1F1F] hover:border-[#FC6A3B]/40 hover:shadow-[0_0_24px_rgba(252,106,59,0.08)] transition-all duration-300 group hover:-translate-y-1"
+                className="relative p-7 rounded-2xl bg-card border border-border hover:border-primary/40 hover:shadow-[0_0_24px_rgba(252,106,59,0.08)] transition-all duration-300 group hover:-translate-y-1"
               >
-                <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#FC6A3B]/30 to-transparent rounded-t-2xl" />
-                <div className="w-14 h-14 mb-5 rounded-xl bg-[#FC6A3B]/10 border border-[#FC6A3B]/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent rounded-t-2xl" />
+                <div className="w-14 h-14 mb-5 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                   {service.icon}
                 </div>
-                <h3 className="text-lg font-semibold mb-3 text-[#FFFFFF]">{service.title}</h3>
-                <p className="text-[#9A9A9A] text-sm leading-relaxed">{service.description}</p>
+                <h3 className="text-lg font-semibold mb-3 text-foreground">{service.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{service.description}</p>
               </motion.div>
             ))}
           </div>
@@ -119,23 +119,23 @@ const Services = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-[#1F1F1F] border-t border-[#1F1F1F] text-center">
+      <section className="py-20 bg-card border-t border-border text-center">
         <div className="max-w-4xl mx-auto px-6">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-3xl md:text-4xl font-bold mb-6 text-[#FFFFFF] tracking-tight"
+            className="text-3xl md:text-4xl font-bold mb-6 text-foreground tracking-tight"
           >
             Let's Automate Your Business
           </motion.h2>
-          <p className="text-[#9A9A9A] mb-10 text-lg">
+          <p className="text-muted-foreground mb-10 text-lg">
             Whether you're a startup or enterprise, Afrigentic helps you design and deploy AI systems that let you focus on what matters, people, innovation, and growth.
           </p>
           <Link
             to="/book-call"
-            className="inline-flex items-center justify-center px-10 py-4 rounded-full bg-[#FC6A3B] hover:bg-[#FD8B66] text-[#FFFFFF] font-semibold text-lg shadow-[0_0_20px_rgba(252,106,59,0.3)] hover:shadow-[0_0_32px_rgba(252,106,59,0.5)] transition-all duration-300 hover:scale-105"
+            className="inline-flex items-center justify-center px-10 py-4 rounded-full bg-primary hover:bg-brand-orange-light text-foreground font-semibold text-lg shadow-[0_0_20px_rgba(252,106,59,0.3)] hover:shadow-[0_0_32px_rgba(252,106,59,0.5)] transition-all duration-300 hover:scale-105"
           >
             Book a Free Consultation
           </Link>

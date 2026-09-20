@@ -28,7 +28,7 @@ const clients: { name: string; sector: string }[] = [
  */
 const Partnerships = () => {
   return (
-    <section className="bg-brand-obsidian border-t border-b border-border">
+    <section className="bg-muted border-t border-b border-border">
       <div className="max-w-[1100px] mx-auto px-6 md:px-8 py-11">
         {/* Lua AI, the headline partnership */}
         <div className="grid grid-cols-1 md:grid-cols-[auto_1px_1fr] gap-8 md:gap-10 items-center">

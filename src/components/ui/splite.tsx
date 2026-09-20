@@ -38,7 +38,7 @@ const useIdleMount = (): boolean => {
 
 const Placeholder = ({ className }: { className?: string }) => (
   <div className={`flex items-center justify-center ${className ?? ''}`}>
-    <div className="w-10 h-10 border-4 border-[#FC6A3B]/30 border-t-[#FC6A3B] rounded-full animate-spin" />
+    <div className="w-10 h-10 border-4 border-primary/30 border-t-primary rounded-full animate-spin" />
   </div>
 );
 

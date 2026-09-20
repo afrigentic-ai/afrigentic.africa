@@ -41,7 +41,7 @@ const Tools = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-brand-obsidian via-background to-card py-20 text-foreground">
+      <section className="bg-gradient-to-br from-muted via-background to-card py-20 text-foreground">
         <div className="mx-auto max-w-5xl px-6 text-center">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

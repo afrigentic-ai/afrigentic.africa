@@ -13,7 +13,7 @@ const RootLayout = () => {
   }, []);
   
   return (
-    <div className="min-h-screen flex flex-col bg-[#101010] text-[#FFFFFF] pt-0 m-0 font-sans">
+    <div className="min-h-screen flex flex-col bg-muted text-foreground pt-0 m-0 font-sans">
      
       <Header />
 

@@ -9,7 +9,79 @@
 
 @layer base {
   :root {
-    /* ── Afrigentic Brand Palette ── */
+    color-scheme: light;
+    /* ── Afrigentic Brand Palette, light ── */
+    /* The wordmark's accent holds across both themes; the neutrals invert. */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+
+    /* Same orange. Dark ink on top in both themes: white never clears AA here. */
+    --primary: 15 97% 61%;
+    --primary-foreground: 20 12% 7%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
+
+    --accent: 0 0% 94%;
+    --accent-foreground: 0 0% 9%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+
+    --destructive: 8 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 93%;
+    --ring: 15 97% 61%;
+
+    /* Teal has to darken on a light ground: #2DD4BF only reaches 1.8:1 on white. */
+    --signal: 174 72% 28%;
+    --signal-foreground: 0 0% 100%;
+
+    --radius: 0.5rem;
+
+    /* Spacing system */
+    --space-unit: 1rem;
+    --space-3xs: calc(var(--space-unit) * 0.25);
+    --space-2xs: calc(var(--space-unit) * 0.5);
+    --space-xs: calc(var(--space-unit) * 0.75);
+    --space-sm: calc(var(--space-unit) * 1);
+    --space-md: calc(var(--space-unit) * 1.5);
+    --space-lg: calc(var(--space-unit) * 2);
+    --space-xl: calc(var(--space-unit) * 3);
+    --space-2xl: calc(var(--space-unit) * 4);
+    --space-3xl: calc(var(--space-unit) * 6);
+    --space-4xl: calc(var(--space-unit) * 8);
+
+    /* Afrigentic brand tokens (per brand kit) */
+    --brand-orange: #FC6A3B;
+    --brand-orange-light: #FD8B66;
+    --brand-orange-deep: #DD4F1C;
+    --brand-obsidian: #101010;
+    --brand-charcoal: #171717;
+    --brand-earth: #1F1F1F;
+    --brand-clay: #2A2A2A;
+    --brand-cream: #FFFFFF;
+    --brand-warm-gray: #9A9A9A;
+    --brand-dim: #6A6A6A;
+    --brand-success: #2DD4BF;
+    --brand-error: #E8452A;
+    --brand-warning: #E8A22A;
+  }
+}
+
+
+/* Dark theme */
+.dark {
+    color-scheme: dark;
+    /* ── Afrigentic Brand Palette, dark ── */
     /* Sampled from the wordmark: neutral #171717 ground, pure white, #FC6A3B */
     --background: 0 0% 9%;
     --foreground: 0 0% 100%;
@@ -47,35 +119,6 @@
     --signal-foreground: 0 0% 9%;
 
     --radius: 0.5rem;
-
-    /* Spacing system */
-    --space-unit: 1rem;
-    --space-3xs: calc(var(--space-unit) * 0.25);
-    --space-2xs: calc(var(--space-unit) * 0.5);
-    --space-xs: calc(var(--space-unit) * 0.75);
-    --space-sm: calc(var(--space-unit) * 1);
-    --space-md: calc(var(--space-unit) * 1.5);
-    --space-lg: calc(var(--space-unit) * 2);
-    --space-xl: calc(var(--space-unit) * 3);
-    --space-2xl: calc(var(--space-unit) * 4);
-    --space-3xl: calc(var(--space-unit) * 6);
-    --space-4xl: calc(var(--space-unit) * 8);
-
-    /* Afrigentic brand tokens (per brand kit) */
-    --brand-orange: #FC6A3B;
-    --brand-orange-light: #FD8B66;
-    --brand-orange-deep: #DD4F1C;
-    --brand-obsidian: #101010;
-    --brand-charcoal: #171717;
-    --brand-earth: #1F1F1F;
-    --brand-clay: #2A2A2A;
-    --brand-cream: #FFFFFF;
-    --brand-warm-gray: #9A9A9A;
-    --brand-dim: #6A6A6A;
-    --brand-success: #2DD4BF;
-    --brand-error: #E8452A;
-    --brand-warning: #E8A22A;
-  }
 }
 
 @layer components {
@@ -156,10 +199,6 @@
   }
 }
 
-/* Force dark mode */
-:root {
-  color-scheme: dark;
-}
 
 html {
   scroll-behavior: smooth; /* Add smooth scrolling */
@@ -169,7 +208,7 @@ html {
 section {
   position: relative;
   overflow: hidden;
-  background-color: #101010;
+  background-color: hsl(var(--muted));
   padding: var(--space-xl) 0;
 }
 
@@ -201,8 +240,8 @@ section::before {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  background: #FC6A3B;
-  color: #FFFFFF;
+  background: hsl(var(--primary));
+  color: hsl(var(--foreground));
   font-weight: 600;
   border-radius: 0.5rem;
   overflow: hidden;
@@ -213,13 +252,13 @@ section::before {
 }
 
 .button-primary:hover {
-  background: #FD8B66;
+  background: var(--brand-orange-light);
   transform: translateY(-2px);
   box-shadow: 0 6px 24px rgba(252, 106, 59, 0.4);
 }
 
 .button-primary:active {
-  background: #DD4F1C;
+  background: var(--brand-orange-deep);
   transform: translateY(0);
   box-shadow: 0 2px 8px rgba(252, 106, 59, 0.2);
 }
@@ -231,7 +270,7 @@ section::before {
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
   background: transparent;
-  color: #FFFFFF;
+  color: hsl(var(--foreground));
   border: 1px solid rgba(252, 106, 59, 0.4);
   border-radius: 2rem;
   font-weight: 600;
@@ -275,21 +314,21 @@ section::before {
 
 /* Text gradient utilities — Afrigentic palette */
 .text-gradient-primary {
-  background: linear-gradient(90deg, #FD8B66, #FC6A3B);
+  background: linear-gradient(90deg, var(--brand-orange-light), hsl(var(--primary)));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .text-gradient-secondary {
-  background: linear-gradient(90deg, #FC6A3B, #DD4F1C);
+  background: linear-gradient(90deg, hsl(var(--primary)), var(--brand-orange-deep));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .text-gradient-accent {
-  background: linear-gradient(90deg, #FFFFFF, #FC6A3B);
+  background: linear-gradient(90deg, hsl(var(--foreground)), hsl(var(--primary)));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -297,7 +336,7 @@ section::before {
 
 /* Card styles */
 .card {
-  background: #171717;
+  background: hsl(var(--background));
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(154, 154, 154, 0.1);
   border-radius: 1rem;
@@ -569,21 +608,12 @@ section::before {
 
 /* Dark mesh background for sections */
 .bg-mesh {
-  background-color: #171717;
+  background-color: hsl(var(--background));
   background-image: radial-gradient(rgba(252, 106, 59, 0.06) 1px, transparent 1px);
   background-size: 30px 30px;
 }
 
-/* Enforce dark mode always */
-@media (prefers-color-scheme: light) {
-  html {
-    color-scheme: dark;
-  }
-  body {
-    background-color: #101010;
-    color: #FFFFFF;
-  }
-}
+/* No OS override: the theme is chosen explicitly and stamped on <html>. */
 
 /* Text selection carries the signal colour */
 ::selection {
@@ -594,7 +624,7 @@ section::before {
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 10px;
-  background-color: #101010;
+  background-color: hsl(var(--muted));
 }
 
 ::-webkit-scrollbar-thumb {

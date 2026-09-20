@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, Sun, Moon } from "lucide-react";
+import { useTheme } from "@/hooks/useTheme";
 
 const NAV = [
   { to: "/services", label: "Services" },
@@ -11,6 +12,7 @@ const NAV = [
 ];
 
 const Header = () => {
+  const { theme, setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
@@ -29,7 +31,7 @@ const Header = () => {
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-[#101010]/85 backdrop-blur-md border-b border-[#1F1F1F] shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-3"
+          ? "bg-muted/85 backdrop-blur-md border-b border-border shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-3"
           : "bg-transparent py-4"
       }`}
     >
@@ -38,7 +40,7 @@ const Header = () => {
             page background, so it sits directly on the header with no chip. */}
         <Link to="/" className="flex items-center group">
           <img
-            src="/brand/afrigentic-logo-web.png"
+            src={theme === "dark" ? "/brand/afrigentic-logo-web.png" : "/brand/afrigentic-logo-web-light.png"}
             alt="Afrigentic"
             className="h-[26px] w-auto block transition-transform duration-300 group-hover:scale-[1.03]"
           />
@@ -51,28 +53,44 @@ const Header = () => {
               {item.label}
             </NavLink>
           ))}
+          <button
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-colors"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
+            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+          </button>
           <Link
             to="/book-call"
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#FC6A3B]/60 text-[#FC6A3B] text-sm font-semibold hover:bg-[#FC6A3B] hover:text-[#FFFFFF] hover:border-[#FC6A3B] hover:shadow-[0_0_20px_rgba(252,106,59,0.4)] transition-all duration-300"
+            className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/60 text-primary text-sm font-semibold hover:bg-primary hover:text-foreground hover:border-primary hover:shadow-[0_0_20px_rgba(252,106,59,0.4)] transition-all duration-300"
           >
             <Phone size={13} />
             Book a Call
           </Link>
         </nav>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile: theme toggle sits outside the menu so it is always reachable */}
+        <div className="md:hidden flex items-center gap-1">
+          <button
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full text-muted-foreground hover:text-foreground transition-colors"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-[#FFFFFF]/80 p-2 hover:text-[#FFFFFF] transition-colors"
+          className="text-foreground/80 p-2 hover:text-foreground transition-colors"
           aria-label="Toggle menu"
         >
           {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-[#101010]/98 backdrop-blur-md border-t border-[#1F1F1F] py-6 shadow-xl">
+        <div className="md:hidden bg-muted/98 backdrop-blur-md border-t border-border py-6 shadow-xl">
           <div className="flex flex-col gap-5 px-8">
             {NAV.map((item) => (
               <MobileNavLink key={item.to} to={item.to}>
@@ -81,7 +99,7 @@ const Header = () => {
             ))}
             <Link
               to="/book-call"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#FC6A3B]/60 text-[#FC6A3B] text-sm font-semibold w-fit hover:bg-[#FC6A3B] hover:text-[#FFFFFF] transition-all duration-300"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-primary/60 text-primary text-sm font-semibold w-fit hover:bg-primary hover:text-foreground transition-all duration-300"
             >
               <Phone size={13} />
               Book a Call
@@ -106,12 +124,12 @@ const NavLink = ({ to, children }: NavLinkProps) => {
     <Link
       to={to}
       className={`relative text-sm font-medium tracking-wide transition-colors duration-200 ${
-        isActive ? "text-[#FC6A3B]" : "text-[#9A9A9A] hover:text-[#FFFFFF]"
+        isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
       }`}
     >
       {children}
       {isActive && (
-        <span className="absolute left-0 -bottom-1 w-full h-px bg-[#FC6A3B] rounded-full" />
+        <span className="absolute left-0 -bottom-1 w-full h-px bg-primary rounded-full" />
       )}
     </Link>
   );
@@ -125,7 +143,7 @@ const MobileNavLink = ({ to, children }: NavLinkProps) => {
     <Link
       to={to}
       className={`text-sm font-medium tracking-wide transition-colors duration-200 ${
-        isActive ? "text-[#FC6A3B]" : "text-[#9A9A9A] hover:text-[#FFFFFF]"
+        isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
       }`}
     >
       {children}

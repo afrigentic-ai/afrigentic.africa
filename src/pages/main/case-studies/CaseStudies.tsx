@@ -63,7 +63,7 @@ const CaseStudies = () => {
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* Hero Section */}
-      <section className="relative py-24 bg-gradient-to-br from-brand-obsidian via-background to-card text-foreground text-center overflow-hidden">
+      <section className="relative py-24 bg-gradient-to-br from-muted via-background to-card text-foreground text-center overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1603791452906-c4b40f9c7ed7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center opacity-10" />
         <div className="relative z-10 max-w-4xl mx-auto px-6">
           <motion.h1

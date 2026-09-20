@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 const Story = () => {
   return (
-    <section id="story" className="bg-brand-obsidian border-b border-border">
+    <section id="story" className="bg-muted border-b border-border">
       <div className="max-w-7xl mx-auto px-6 md:px-8 py-24 grid grid-cols-1 md:grid-cols-2 gap-14 items-center">
         {/* Image placeholder, drop in a real team / on-site photo */}
         <div

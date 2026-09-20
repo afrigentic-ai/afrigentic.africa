@@ -15,11 +15,11 @@ const LoadingFallback: React.FC<LoadingFallbackProps> = ({
   return (
     <div
       className={`flex flex-col items-center justify-center p-6 ${
-        fullScreen ? 'fixed inset-0 bg-[#101010]/95 backdrop-blur-sm z-50 h-screen' : ''
+        fullScreen ? 'fixed inset-0 bg-muted/95 backdrop-blur-sm z-50 h-screen' : ''
       } ${className}`}
     >
       <Spinner size="lg" color="brand-orange" className="mb-4" />
-      <p className="text-[#9A9A9A] font-mono text-xs tracking-[2px] uppercase">{message}</p>
+      <p className="text-muted-foreground font-mono text-xs tracking-[2px] uppercase">{message}</p>
     </div>
   );
 };

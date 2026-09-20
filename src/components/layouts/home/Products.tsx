@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Boxes } from 'lucide-react';
+import { Boxes, MessagesSquare, ReceiptText, Workflow, Sparkles } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import Section from '@/components/layouts/section/Section';
 import SectionHeader from '@/components/layouts/section/SectionHeader';
 import Reveal from '@/components/layouts/section/Reveal';
@@ -52,12 +53,10 @@ const products: Product[] = [
   },
 ];
 
-type Shape = 'square' | 'circle' | 'diamond' | 'diamond-outline';
-
 interface Capability {
   title: string;
   description: string;
-  shape: Shape;
+  icon: LucideIcon;
 }
 
 /**
@@ -69,32 +68,24 @@ const capabilities: Capability[] = [
   {
     title: 'Conversational Agents',
     description: 'WhatsApp and voice agents, in English or Swahili.',
-    shape: 'square',
+    icon: MessagesSquare,
   },
   {
     title: 'Automated Bookkeeping',
     description: 'M-Pesa and cash straight into clean books.',
-    shape: 'circle',
+    icon: ReceiptText,
   },
   {
     title: 'Workflow Automation',
     description: 'Flows that reconcile, chase, and remind on their own.',
-    shape: 'diamond',
+    icon: Workflow,
   },
   {
     title: 'Custom AI Solutions',
     description: 'Bespoke agents built around your operation.',
-    shape: 'diamond-outline',
+    icon: Sparkles,
   },
 ];
-
-const Mark = ({ shape }: { shape: Shape }) => {
-  const base = 'w-[13px] h-[13px]';
-  if (shape === 'square') return <span className="w-3 h-3 bg-primary rounded-[3px]" />;
-  if (shape === 'circle') return <span className={`${base} border-[2.5px] border-primary rounded-full`} />;
-  if (shape === 'diamond') return <span className={`${base} bg-primary rotate-45`} />;
-  return <span className={`${base} border-[2.5px] border-primary rounded-[3px] rotate-45`} />;
-};
 
 const Products = () => {
   return (
@@ -189,8 +180,8 @@ const Products = () => {
                 {/* Left accent bar, grows in on hover */}
                 <span className="pointer-events-none absolute left-0 top-1/2 h-0 w-[3px] -translate-y-1/2 rounded-r bg-signal transition-all duration-300 group-hover/cap:h-10" />
 
-                <span className="relative mb-5 w-[30px] h-[30px] rounded-lg bg-primary/[0.14] flex items-center justify-center">
-                  <Mark shape={c.shape} />
+                <span className="relative mb-5 w-9 h-9 rounded-lg bg-signal/[0.12] flex items-center justify-center">
+                  <c.icon className="w-[18px] h-[18px] text-signal" strokeWidth={1.75} />
                 </span>
 
                 <h3 className="relative text-[15.5px] font-bold text-foreground leading-tight mb-2 transition-transform duration-300 group-hover/cap:translate-x-1.5">
