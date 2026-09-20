@@ -68,7 +68,7 @@ const CalculatorTeaser = () => {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 p-6 bg-background rounded-2xl border border-primary/20">
             <div>
               <p className="text-sm text-muted-foreground mb-1">You could save</p>
-              <p className="text-3xl font-bold text-signal font-mono">
+              <p className="text-3xl font-bold text-foreground font-mono">
                 KES {monthlySaving.toLocaleString()}
                 <span className="text-lg font-medium text-muted-foreground">/month</span>
               </p>
