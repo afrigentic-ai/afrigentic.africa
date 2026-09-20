@@ -4,7 +4,7 @@ import { Menu, X, Phone } from "lucide-react";
 
 const NAV = [
   { to: "/services", label: "Services" },
-  { to: "/solutions", label: "Solutions" },
+  { to: "/industries", label: "Industries" },
   { to: "/case-studies", label: "Case Studies" },
   { to: "/about", label: "About" },
   { to: "/blog", label: "Blog" },
@@ -30,20 +30,19 @@ const Header = () => {
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-[#0E0A08]/85 backdrop-blur-md border-b border-[#2D2018] shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-3"
+          ? "bg-[#101010]/85 backdrop-blur-md border-b border-[#1F1F1F] shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-3"
           : "bg-transparent py-4"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-8 flex justify-between items-center">
-        {/* Logo — full-colour mark sits on a cream chip so it reads on the dark theme */}
+        {/* The wordmark is drawn for a neutral near-black ground, which is now the
+            page background, so it sits directly on the header with no chip. */}
         <Link to="/" className="flex items-center group">
-          <span className="inline-flex items-center bg-[#F5EDE8] rounded-[9px] px-3 py-[7px] transition-transform duration-300 group-hover:scale-[1.03]">
-            <img
-              src="/brand/afrigentic-logo-web.png"
-              alt="Afrigentic"
-              className="h-[26px] w-auto block"
-            />
-          </span>
+          <img
+            src="/brand/afrigentic-logo-web.png"
+            alt="Afrigentic"
+            className="h-[26px] w-auto block transition-transform duration-300 group-hover:scale-[1.03]"
+          />
         </Link>
 
         {/* Desktop Navigation */}
@@ -55,7 +54,7 @@ const Header = () => {
           ))}
           <Link
             to="/book-call"
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#E8722A]/60 text-[#E8722A] text-sm font-semibold hover:bg-[#E8722A] hover:text-[#F5EDE8] hover:border-[#E8722A] hover:shadow-[0_0_20px_rgba(232,114,42,0.4)] transition-all duration-300"
+            className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#FC6A3B]/60 text-[#FC6A3B] text-sm font-semibold hover:bg-[#FC6A3B] hover:text-[#FFFFFF] hover:border-[#FC6A3B] hover:shadow-[0_0_20px_rgba(252, 106, 59,0.4)] transition-all duration-300"
           >
             <Phone size={13} />
             Book a Call
@@ -65,7 +64,7 @@ const Header = () => {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-[#F5EDE8]/80 p-2 hover:text-[#F5EDE8] transition-colors"
+          className="md:hidden text-[#FFFFFF]/80 p-2 hover:text-[#FFFFFF] transition-colors"
           aria-label="Toggle menu"
         >
           {isOpen ? <X size={22} /> : <Menu size={22} />}
@@ -74,7 +73,7 @@ const Header = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-[#0E0A08]/98 backdrop-blur-md border-t border-[#2D2018] py-6 shadow-xl">
+        <div className="md:hidden bg-[#101010]/98 backdrop-blur-md border-t border-[#1F1F1F] py-6 shadow-xl">
           <div className="flex flex-col gap-5 px-8">
             {NAV.map((item) => (
               <MobileNavLink key={item.to} to={item.to}>
@@ -83,7 +82,7 @@ const Header = () => {
             ))}
             <Link
               to="/book-call"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#E8722A]/60 text-[#E8722A] text-sm font-semibold w-fit hover:bg-[#E8722A] hover:text-[#F5EDE8] transition-all duration-300"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#FC6A3B]/60 text-[#FC6A3B] text-sm font-semibold w-fit hover:bg-[#FC6A3B] hover:text-[#FFFFFF] transition-all duration-300"
             >
               <Phone size={13} />
               Book a Call
@@ -108,12 +107,12 @@ const NavLink = ({ to, children }: NavLinkProps) => {
     <Link
       to={to}
       className={`relative text-sm font-medium tracking-wide transition-colors duration-200 ${
-        isActive ? "text-[#E8722A]" : "text-[#A08070] hover:text-[#F5EDE8]"
+        isActive ? "text-[#FC6A3B]" : "text-[#9A9A9A] hover:text-[#FFFFFF]"
       }`}
     >
       {children}
       {isActive && (
-        <span className="absolute left-0 -bottom-1 w-full h-px bg-[#E8722A] rounded-full" />
+        <span className="absolute left-0 -bottom-1 w-full h-px bg-[#FC6A3B] rounded-full" />
       )}
     </Link>
   );
@@ -127,7 +126,7 @@ const MobileNavLink = ({ to, children }: NavLinkProps) => {
     <Link
       to={to}
       className={`text-sm font-medium tracking-wide transition-colors duration-200 ${
-        isActive ? "text-[#E8722A]" : "text-[#A08070] hover:text-[#F5EDE8]"
+        isActive ? "text-[#FC6A3B]" : "text-[#9A9A9A] hover:text-[#FFFFFF]"
       }`}
     >
       {children}

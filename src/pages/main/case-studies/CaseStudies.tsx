@@ -1,6 +1,6 @@
+import { Link } from 'react-router-dom';
 // src/pages/CaseStudies.tsx
 import { motion } from "framer-motion";
-import { CONTACT_PHONE } from "../../../config/contacts";
 
 const caseStudies = [
   {
@@ -27,31 +27,31 @@ const caseStudies = [
     gradient: "from-[#A56A45] to-[#E3B07C]",
   },
   {
-    title: "GHR Garage — Smart Surveillance",
+    title: "GHR Garage, Smart Surveillance",
     industry: "Automotive Services",
     problem:
       "Manually counting vehicles serviced per day was inaccurate and time-consuming, making it impossible to verify staff claims or track throughput.",
     solution:
       "Afrigentic deployed a computer vision model on existing CCTV footage that automatically counts vehicles entering and exiting, logging results in real time.",
     impact:
-      "Owners can now verify daily vehicle counts remotely — eliminating guesswork and enabling data-driven staffing decisions.",
+      "Owners can now verify daily vehicle counts remotely, eliminating guesswork and enabling data-driven staffing decisions.",
     video: "https://www.youtube.com/embed/kl6PJn4B6Po",
-    gradient: "from-[#6B4F2C] to-[#A8794C]",
+    gradient: "from-[#6B4F2C] to-[#3A3A3A]",
   },
   {
-    title: "Esports.Ke — X/Twitter Automated Posts",
+    title: "Esports.Ke, X/Twitter Automated Posts",
     industry: "Gaming & Community",
     problem:
       "Esports.Ke is a Kenyan eSports community that had the difficulty of keeping up with what's going on in eSports on the continent and presenting this news to its community members.",
     solution:
       "An automation that scrapes X.com for the latest in eSports on the continent, formats and designs that into a template post in keeping with the brand's presentation, and posts that on X.com, once every two days.",
     impact:
-      "Measurable improvement in the brand's perception as an industry leader, always keen on the most recent ongoings in the African electronics sports scene. They are increasingly grabbing the attention of an ignored market segment: esports enthusiasts who want to stay in the know—not just play.",
+      "Measurable improvement in the brand's perception as an industry leader, always keen on the most recent ongoings in the African electronics sports scene. They are increasingly grabbing the attention of an ignored market segment: esports enthusiasts who want to stay in the know, not just play.",
     video: "https://www.youtube.com/embed/otZiJKfDTOE",
     gradient: "from-[#7C4E1C] to-[#B8905E]",
   },
   {
-    title: "Business Intelligence Agent — Miskka Skin Care",
+    title: "Business Intelligence Agent, Miskka Skin Care",
     industry: "Beauty & Skincare",
     problem:
       "As Miskka scaled, the team faced two main challenges: getting instant visibility into business performance and reducing the time spent generating reports and maintaining operational data.",
@@ -60,7 +60,7 @@ const caseStudies = [
     impact:
       "Faster decision making without waiting on dashboards and reduced manual data entry and corrections.",
     video: "https://www.youtube.com/embed/BppfR7Qm2GA",
-    gradient: "from-[#8B5E3C] to-[#C7A77A]",
+    gradient: "from-[#2A2A2A] to-[#C7A77A]",
   },
 ];
 
@@ -149,14 +149,14 @@ const CaseStudies = () => {
           </h2>
           <p className="text-[#E8D7C1] mb-10 text-lg">
             Let’s explore how Afrigentic can create an automation that fits your
-            business model perfectly — and amplifies your impact.
+            business model perfectly, and amplifies your impact.
           </p>
-          <a
-            href={`tel:${CONTACT_PHONE}`}
-            className="inline-flex items-center justify-center px-10 py-4 rounded-full bg-[#8B5E3C] hover:bg-[#A8794C] text-white font-medium text-lg shadow-lg transition-all duration-300 hover:scale-105"
+          <Link
+            to="/book-call"
+            className="inline-flex items-center justify-center px-10 py-4 rounded-full bg-[#2A2A2A] hover:bg-[#3A3A3A] text-white font-medium text-lg shadow-lg transition-all duration-300 hover:scale-105"
           >
             Book a Free Consultation
-          </a>
+          </Link>
         </div>
       </section>
     </main>

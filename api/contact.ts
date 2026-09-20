@@ -76,7 +76,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     await transporter.sendMail({
       from: process.env.SMTP_FROM || process.env.SMTP_USER,
-      to: process.env.CONTACT_TO || "aerissat@gmail.com",
+      to: process.env.CONTACT_TO || "afrigentic@gmail.com",
       replyTo: senderEmail,
       subject: `[Tatua Contact] ${subject}`,
       text: `Sender: ${senderEmail}\n\n${message}`,

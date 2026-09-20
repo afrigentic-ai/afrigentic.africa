@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate} from 'react-router-dom';
 import RootLayout from './components/layouts/RootLayout';
 import ErrorBoundary from './components/layouts/state/ErrorBoundary';
 import { NavigationLoadingProvider } from './components/layouts/state/NavigationLoadingProvider';
@@ -33,7 +33,9 @@ function App() {
         <Route path="/" element={<RootLayout />}>
           <Route index element={<LazyComponentWrapper component={HomePage} />} />
           <Route path="services" element={<LazyComponentWrapper component={ServicesPage} />} />
-          <Route path="solutions" element={<LazyComponentWrapper component={SolutionsPage} />} />
+          {/* Renamed to /industries; /solutions kept so existing links and search results still resolve. */}
+          <Route path="industries" element={<LazyComponentWrapper component={SolutionsPage} />} />
+          <Route path="solutions" element={<Navigate to="/industries" replace />} />
           <Route path="blog" element={<LazyComponentWrapper component={BlogPage} />} />
           <Route path="book-call" element={<LazyComponentWrapper component={BookCallPage} />} />
           <Route path="about" element={<LazyComponentWrapper component={AboutPage} />} />
