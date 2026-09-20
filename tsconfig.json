@@ -17,10 +17,10 @@
     "noFallthroughCasesInSwitch": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["templateai/src/*"]
+      "@/*": ["src/*"]
     },
     "types": ["node", "react", "react-dom"]
   },
-  "include": ["templateai/src"],
+  "include": ["src"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

@@ -39,9 +39,9 @@ const Tools = () => {
   const handleTalkToUs = () => setEmailOptionsOpen(true);
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] text-[#3E2C18]">
+    <div className="min-h-screen bg-background text-foreground">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#3e2c1c] via-[#4a3423] to-[#5c4330] py-20 text-white">
+      <section className="bg-gradient-to-br from-muted via-background to-card py-20 text-foreground">
         <div className="mx-auto max-w-5xl px-6 text-center">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -55,10 +55,10 @@ const Tools = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="mx-auto mt-4 max-w-2xl text-lg text-white/80"
+            className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground"
           >
-            See exactly how much time and money Afrigentic can save your business
-            &mdash; before making any commitment.
+            See exactly how much time and money Afrigentic can save your business,
+            before making any commitment.
           </motion.p>
         </div>
       </section>
@@ -72,7 +72,7 @@ const Tools = () => {
                 <Tabs.Trigger
                   key={tab.value}
                   value={tab.value}
-                  className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors data-[state=active]:bg-[#3E2C18] data-[state=active]:text-white data-[state=inactive]:text-[#3E2C18] data-[state=inactive]:hover:bg-[#E8D7C1]"
+                  className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=inactive]:text-foreground data-[state=inactive]:hover:bg-accent"
                 >
                   {tab.label}
                 </Tabs.Trigger>

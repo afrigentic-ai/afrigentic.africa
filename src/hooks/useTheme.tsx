@@ -12,18 +12,26 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export const ThemeProvider = ({ children }: { children: ReactNode }): JSX.Element => {
   const [theme, setTheme] = useState<Theme>(() => {
     // Check if theme is stored in localStorage
-    const savedTheme = localStorage.getItem('theme');
+    let savedTheme: string | null = null;
+    try {
+      savedTheme = localStorage.getItem('theme');
+    } catch {
+      // storage unavailable; fall through to the default
+    }
     
-    // Check if browser prefers dark mode
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-    // Return saved theme if exists, otherwise default to dark theme
-    return (savedTheme as Theme) || (prefersDark ? 'dark' : 'light');
+    // The brand is dark-first, so dark is the default unless the visitor
+    // has explicitly chosen light before. localStorage can throw in private
+    // windows, so the caller guards it.
+    return (savedTheme as Theme) || 'dark';
   });
 
   useEffect(() => {
     // Save theme to localStorage whenever it changes
-    localStorage.setItem('theme', theme);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // storage unavailable; the theme still applies for this session
+    }
     
     // Apply theme to document
     const root = window.document.documentElement;

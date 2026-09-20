@@ -2,19 +2,19 @@ import { Link } from 'react-router-dom';
 import { CONTACT_EMAIL } from '../../config/contacts';
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="text-xl font-semibold mb-4 text-[#F5EDE8]">{children}</h2>
+  <h2 className="text-xl font-semibold mb-4 text-foreground">{children}</h2>
 );
 
 const SubTitle = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="text-base font-semibold mb-2 text-[#F5EDE8]/90">{children}</h3>
+  <h3 className="text-base font-semibold mb-2 text-foreground/90">{children}</h3>
 );
 
 const Para = ({ children }: { children: React.ReactNode }) => (
-  <p className="mb-4 text-sm leading-relaxed text-[#A08070]">{children}</p>
+  <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{children}</p>
 );
 
 const Bullets = ({ items }: { items: React.ReactNode[] }) => (
-  <ul className="list-disc pl-6 mb-4 text-sm leading-relaxed text-[#A08070] space-y-1">
+  <ul className="list-disc pl-6 mb-4 text-sm leading-relaxed text-muted-foreground space-y-1">
     {items.map((it, i) => (
       <li key={i}>{it}</li>
     ))}
@@ -23,13 +23,13 @@ const Bullets = ({ items }: { items: React.ReactNode[] }) => (
 
 const PrivacyPolicy = () => {
   return (
-    <div className="min-h-screen bg-[#0E0A08] text-[#F5EDE8] font-sans">
+    <div className="min-h-screen bg-muted text-foreground font-sans">
       <div className="max-w-3xl mx-auto px-6 py-20">
-        <Link to="/" className="font-mono text-xs tracking-[3px] uppercase text-[#E8722A] hover:text-[#F08C4A] transition-colors">
+        <Link to="/" className="font-mono text-xs tracking-[3px] uppercase text-primary-strong hover:text-brand-orange-light transition-colors">
           ← Afrigentic
         </Link>
         <h1 className="text-4xl font-extrabold mt-6 mb-2 tracking-tight">Privacy Policy</h1>
-        <p className="mb-12 text-xs font-mono uppercase tracking-[2px] text-[#5C4A3C]">Last updated: June 2, 2026</p>
+        <p className="mb-12 text-xs font-mono uppercase tracking-[2px] text-muted-foreground/70">Last updated: June 2, 2026</p>
 
         <section className="mb-10">
           <SectionTitle>1. Introduction</SectionTitle>
@@ -72,10 +72,10 @@ const PrivacyPolicy = () => {
           <SectionTitle>3. Lawful Basis for Processing</SectionTitle>
           <Bullets
             items={[
-              <><strong className="text-[#F5EDE8]">Consent</strong> — where you explicitly agree, e.g. newsletter sign-up.</>,
-              <><strong className="text-[#F5EDE8]">Contract</strong> — to scope, deliver, support, and bill engagements.</>,
-              <><strong className="text-[#F5EDE8]">Legitimate interest</strong> — to run, secure, and improve our business.</>,
-              <><strong className="text-[#F5EDE8]">Legal obligation</strong> — tax, accounting, regulatory record-keeping.</>,
+              <><strong className="text-foreground">Consent</strong>, where you explicitly agree, e.g. newsletter sign-up.</>,
+              <><strong className="text-foreground">Contract</strong>, to scope, deliver, support, and bill engagements.</>,
+              <><strong className="text-foreground">Legitimate interest</strong>, to run, secure, and improve our business.</>,
+              <><strong className="text-foreground">Legal obligation</strong>, tax, accounting, regulatory record-keeping.</>,
             ]}
           />
         </section>
@@ -186,13 +186,13 @@ const PrivacyPolicy = () => {
           <Para>
             Questions or data-rights requests:
           </Para>
-          <p className="mb-2 text-sm text-[#F5EDE8]">
+          <p className="mb-2 text-sm text-foreground">
             Email:{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#E8722A] hover:text-[#F08C4A] underline">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary-strong hover:text-brand-orange-light underline">
               {CONTACT_EMAIL}
             </a>
           </p>
-          <p className="text-sm text-[#A08070]">
+          <p className="text-sm text-muted-foreground">
             Afrigentic Ltd<br />
             Nairobi, Kenya
           </p>
