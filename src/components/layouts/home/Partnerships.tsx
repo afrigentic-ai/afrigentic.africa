@@ -46,11 +46,20 @@ const Partnerships = () => {
         {/* Headline relationship */}
         <Reveal>
           <div className="grid grid-cols-1 md:grid-cols-[auto_1px_1fr] gap-8 md:gap-10 items-center pb-12">
-            <div className="flex flex-col gap-3.5">
+            <div className="flex flex-col items-start gap-3.5">
               <span className="font-mono text-[10.5px] tracking-[2.5px] uppercase text-muted-foreground/70">
                 Official Regional Partner
               </span>
-              <img src="/brand/lua-logo-web.png" alt="Lua AI" className="h-[34px] w-auto" />
+              {/* self-start matters: a flex column stretches its children across
+                  the cross axis, which is horizontal, and that beats w-auto and
+                  stretches the mark out of its 700x267 ratio. */}
+              <img
+                src="/brand/lua-logo-web.png"
+                alt="Lua AI"
+                width={700}
+                height={267}
+                className="self-start h-[34px] w-auto"
+              />
             </div>
 
             <div className="hidden md:block w-px h-14 bg-border" />
