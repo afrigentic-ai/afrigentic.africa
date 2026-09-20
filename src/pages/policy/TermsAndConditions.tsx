@@ -2,15 +2,15 @@ import { Link } from 'react-router-dom';
 import { CONTACT_EMAIL } from '../../config/contacts';
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="text-xl font-semibold mb-4 text-[#F5EDE8]">{children}</h2>
+  <h2 className="text-xl font-semibold mb-4 text-[#FFFFFF]">{children}</h2>
 );
 
 const Para = ({ children }: { children: React.ReactNode }) => (
-  <p className="mb-4 text-sm leading-relaxed text-[#A08070]">{children}</p>
+  <p className="mb-4 text-sm leading-relaxed text-[#9A9A9A]">{children}</p>
 );
 
 const Bullets = ({ items }: { items: React.ReactNode[] }) => (
-  <ul className="list-disc pl-6 mb-4 text-sm leading-relaxed text-[#A08070] space-y-1">
+  <ul className="list-disc pl-6 mb-4 text-sm leading-relaxed text-[#9A9A9A] space-y-1">
     {items.map((it, i) => (
       <li key={i}>{it}</li>
     ))}
@@ -19,13 +19,13 @@ const Bullets = ({ items }: { items: React.ReactNode[] }) => (
 
 const TermsAndConditions = () => {
   return (
-    <div className="min-h-screen bg-[#0E0A08] text-[#F5EDE8] font-sans">
+    <div className="min-h-screen bg-[#101010] text-[#FFFFFF] font-sans">
       <div className="max-w-3xl mx-auto px-6 py-20">
-        <Link to="/" className="font-mono text-xs tracking-[3px] uppercase text-[#E8722A] hover:text-[#F08C4A] transition-colors">
+        <Link to="/" className="font-mono text-xs tracking-[3px] uppercase text-[#FC6A3B] hover:text-[#FD8B66] transition-colors">
           ← Afrigentic
         </Link>
         <h1 className="text-4xl font-extrabold mt-6 mb-2 tracking-tight">Terms of Service</h1>
-        <p className="mb-12 text-xs font-mono uppercase tracking-[2px] text-[#5C4A3C]">Last updated: June 2, 2026</p>
+        <p className="mb-12 text-xs font-mono uppercase tracking-[2px] text-[#6A6A6A]">Last updated: June 2, 2026</p>
 
         <section className="mb-10">
           <SectionTitle>1. Introduction</SectionTitle>
@@ -63,7 +63,7 @@ const TermsAndConditions = () => {
         <section className="mb-10">
           <SectionTitle>4. Intellectual Property</SectionTitle>
           <Para>
-            All site content — copy, design, logos, code samples — is owned by Afrigentic or its licensors and
+            All site content, copy, design, logos, code samples, is owned by Afrigentic or its licensors and
             protected under Kenyan and international IP law. You may not copy, redistribute, or create derivative works
             without written consent.
           </Para>
@@ -83,7 +83,7 @@ const TermsAndConditions = () => {
         </section>
 
         <section className="mb-10">
-          <SectionTitle>6. AI &amp; Agent Outputs — Important Notice</SectionTitle>
+          <SectionTitle>6. AI &amp; Agent Outputs, Important Notice</SectionTitle>
           <Para>
             AI agents we build can produce errors, omissions, or outputs that are inaccurate, biased, or unsuitable for
             a given decision. We design with reasonable safeguards, evaluation, and human-in-the-loop controls where
@@ -111,8 +111,8 @@ const TermsAndConditions = () => {
             the site will be uninterrupted, error-free, or free of harmful components.
           </Para>
           <Para>
-            For services, the warranties given are those expressly set out in the MSA/SOW. All other warranties — to
-            the extent permitted by Kenyan law — are excluded.
+            For services, the warranties given are those expressly set out in the MSA/SOW. All other warranties, to
+            the extent permitted by Kenyan law, are excluded.
           </Para>
         </section>
 
@@ -161,13 +161,13 @@ const TermsAndConditions = () => {
         <section className="mb-10">
           <SectionTitle>14. Contact</SectionTitle>
           <Para>Questions about these Terms:</Para>
-          <p className="mb-2 text-sm text-[#F5EDE8]">
+          <p className="mb-2 text-sm text-[#FFFFFF]">
             Email:{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#E8722A] hover:text-[#F08C4A] underline">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#FC6A3B] hover:text-[#FD8B66] underline">
               {CONTACT_EMAIL}
             </a>
           </p>
-          <p className="text-sm text-[#A08070]">
+          <p className="text-sm text-[#9A9A9A]">
             Digital Autonomous Teams and Employees<br />
             trading as Afrigentic<br />
             Nairobi, Kenya

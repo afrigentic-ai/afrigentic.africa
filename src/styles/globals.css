@@ -10,41 +10,41 @@
 @layer base {
   :root {
     /* ── Afrigentic Brand Palette ── */
-    /* Charcoal background #1A1210 */
-    --background: 12 24% 8%;
-    --foreground: 22 40% 94%;
+    /* Sampled from the wordmark: neutral #171717 ground, pure white, #FC6A3B */
+    --background: 0 0% 9%;
+    --foreground: 0 0% 100%;
 
-    /* Earth cards #2D2018 */
-    --card: 20 30% 14%;
-    --card-foreground: 22 40% 94%;
+    /* Raised surfaces */
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 20 30% 14%;
-    --popover-foreground: 22 40% 94%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 100%;
 
-    /* Burnt Orange #E8722A */
-    --primary: 23 80% 54%;
-    --primary-foreground: 22 40% 94%;
+    /* Brand orange #FC6A3B. Dark ink on top: white only reaches 2.9:1 here. */
+    --primary: 15 97% 61%;
+    --primary-foreground: 20 12% 7%;
 
-    /* Earth #2D2018 */
-    --secondary: 20 30% 14%;
-    --secondary-foreground: 22 40% 94%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 100%;
 
-    /* Clay #3D2E22 */
-    --accent: 27 28% 19%;
-    --accent-foreground: 22 40% 94%;
+    --accent: 0 0% 16%;
+    --accent-foreground: 0 0% 100%;
 
-    /* Warm surfaces */
-    --muted: 20 24% 10%;
-    --muted-foreground: 20 20% 53%;
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 60%;
 
-    /* Error #E8452A */
     --destructive: 8 80% 54%;
-    --destructive-foreground: 22 40% 94%;
+    --destructive-foreground: 0 0% 100%;
 
-    /* Earth border #2D2018 */
-    --border: 20 30% 14%;
-    --input: 20 28% 12%;
-    --ring: 23 80% 54%;
+    --border: 0 0% 16%;
+    --input: 0 0% 14%;
+    --ring: 15 97% 61%;
+
+    /* Signal teal: status, data and charts. Never a call to action, so it
+       never competes with orange for the button. */
+    --signal: 172 66% 50%;
+    --signal-foreground: 0 0% 9%;
 
     --radius: 0.5rem;
 
@@ -62,17 +62,17 @@
     --space-4xl: calc(var(--space-unit) * 8);
 
     /* Afrigentic brand tokens (per brand kit) */
-    --brand-orange: #E8722A;
-    --brand-orange-light: #F08C4A;
-    --brand-orange-deep: #C4591E;
-    --brand-obsidian: #0E0A08;
-    --brand-charcoal: #1A1210;
-    --brand-earth: #2D2018;
-    --brand-clay: #3D2E22;
-    --brand-cream: #F5EDE8;
-    --brand-warm-gray: #A08070;
-    --brand-dim: #5C4A3C;
-    --brand-success: #2DB87A;
+    --brand-orange: #FC6A3B;
+    --brand-orange-light: #FD8B66;
+    --brand-orange-deep: #DD4F1C;
+    --brand-obsidian: #101010;
+    --brand-charcoal: #171717;
+    --brand-earth: #1F1F1F;
+    --brand-clay: #2A2A2A;
+    --brand-cream: #FFFFFF;
+    --brand-warm-gray: #9A9A9A;
+    --brand-dim: #6A6A6A;
+    --brand-success: #2DD4BF;
     --brand-error: #E8452A;
     --brand-warning: #E8A22A;
   }
@@ -102,11 +102,11 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Playfair Display', ui-serif, Georgia, serif;
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -169,7 +169,7 @@ html {
 section {
   position: relative;
   overflow: hidden;
-  background-color: #0E0A08;
+  background-color: #101010;
   padding: var(--space-xl) 0;
 }
 
@@ -201,27 +201,27 @@ section::before {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  background: #E8722A;
-  color: #F5EDE8;
+  background: #FC6A3B;
+  color: #FFFFFF;
   font-weight: 600;
   border-radius: 0.5rem;
   overflow: hidden;
   transition: all 0.3s ease;
   cursor: pointer;
   z-index: 1;
-  box-shadow: 0 0 20px rgba(232, 114, 42, 0.25);
+  box-shadow: 0 0 20px rgba(252, 106, 59, 0.25);
 }
 
 .button-primary:hover {
-  background: #F08C4A;
+  background: #FD8B66;
   transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(232, 114, 42, 0.4);
+  box-shadow: 0 6px 24px rgba(252, 106, 59, 0.4);
 }
 
 .button-primary:active {
-  background: #C4591E;
+  background: #DD4F1C;
   transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(232, 114, 42, 0.2);
+  box-shadow: 0 2px 8px rgba(252, 106, 59, 0.2);
 }
 
 .button-secondary {
@@ -231,8 +231,8 @@ section::before {
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
   background: transparent;
-  color: #F5EDE8;
-  border: 1px solid rgba(232, 114, 42, 0.4);
+  color: #FFFFFF;
+  border: 1px solid rgba(252, 106, 59, 0.4);
   border-radius: 2rem;
   font-weight: 600;
   cursor: pointer;
@@ -240,9 +240,9 @@ section::before {
 }
 
 .button-secondary:hover {
-  background: rgba(232, 114, 42, 0.08);
+  background: rgba(252, 106, 59, 0.08);
   transform: translateY(-2px);
-  border-color: rgba(232, 114, 42, 0.7);
+  border-color: rgba(252, 106, 59, 0.7);
 }
 
 .button-secondary:active {
@@ -275,21 +275,21 @@ section::before {
 
 /* Text gradient utilities — Afrigentic palette */
 .text-gradient-primary {
-  background: linear-gradient(90deg, #F08C4A, #E8722A);
+  background: linear-gradient(90deg, #FD8B66, #FC6A3B);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .text-gradient-secondary {
-  background: linear-gradient(90deg, #E8722A, #C4591E);
+  background: linear-gradient(90deg, #FC6A3B, #DD4F1C);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .text-gradient-accent {
-  background: linear-gradient(90deg, #F5EDE8, #E8722A);
+  background: linear-gradient(90deg, #FFFFFF, #FC6A3B);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -297,9 +297,9 @@ section::before {
 
 /* Card styles */
 .card {
-  background: #1A1210;
+  background: #171717;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(160, 128, 112, 0.1);
+  border: 1px solid rgba(154, 154, 154, 0.1);
   border-radius: 1rem;
   overflow: hidden;
   transition: all 0.3s ease;
@@ -307,15 +307,15 @@ section::before {
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 15px 30px -10px rgba(232, 114, 42, 0.15);
-  border-color: rgba(232, 114, 42, 0.25);
+  box-shadow: 0 15px 30px -10px rgba(252, 106, 59, 0.15);
+  border-color: rgba(252, 106, 59, 0.25);
 }
 
 /* Section dividers */
 .divider {
   height: 1px;
   width: 100%;
-  background: linear-gradient(90deg, transparent, rgba(232, 114, 42, 0.3), transparent);
+  background: linear-gradient(90deg, transparent, rgba(252, 106, 59, 0.3), transparent);
   margin: var(--space-xl) 0;
 }
 
@@ -439,10 +439,10 @@ section::before {
 
 @keyframes card-hover {
   0% {
-    box-shadow: 0 0 0 rgba(232, 114, 42, 0);
+    box-shadow: 0 0 0 rgba(252, 106, 59, 0);
   }
   100% {
-    box-shadow: 0 0 20px rgba(232, 114, 42, 0.4);
+    box-shadow: 0 0 20px rgba(252, 106, 59, 0.4);
   }
 }
 
@@ -553,11 +553,11 @@ section::before {
 }
 
 .drop-shadow-glow {
-  filter: drop-shadow(0 0 2px rgba(232, 114, 42, 0.8));
+  filter: drop-shadow(0 0 2px rgba(252, 106, 59, 0.8));
 }
 
 .shadow-glow {
-  box-shadow: 0 0 15px rgba(232, 114, 42, 0.4);
+  box-shadow: 0 0 15px rgba(252, 106, 59, 0.4);
 }
 
 /* Card hover effects */
@@ -569,8 +569,8 @@ section::before {
 
 /* Dark mesh background for sections */
 .bg-mesh {
-  background-color: #1A1210;
-  background-image: radial-gradient(rgba(232, 114, 42, 0.06) 1px, transparent 1px);
+  background-color: #171717;
+  background-image: radial-gradient(rgba(252, 106, 59, 0.06) 1px, transparent 1px);
   background-size: 30px 30px;
 }
 
@@ -580,24 +580,24 @@ section::before {
     color-scheme: dark;
   }
   body {
-    background-color: #0E0A08;
-    color: #F5EDE8;
+    background-color: #101010;
+    color: #FFFFFF;
   }
 }
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 10px;
-  background-color: #0E0A08;
+  background-color: #101010;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(232, 114, 42, 0.4);
+  background-color: rgba(252, 106, 59, 0.4);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(232, 114, 42, 0.7);
+  background-color: rgba(252, 106, 59, 0.7);
 }
 
 /* Hide Spline watermark / logo badge */

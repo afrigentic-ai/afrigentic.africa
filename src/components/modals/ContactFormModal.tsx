@@ -73,7 +73,7 @@ export function ContactFormModal({ isOpen, onClose }: ContactFormModalProps) {
       }
 
       setStatusType("success");
-      setStatusMessage(payload.message || "Message sent.");
+      setStatusMessage(payload?.message || "Message sent.");
       resetForm();
     } catch (error) {
       setStatusType("error");
@@ -101,7 +101,7 @@ export function ContactFormModal({ isOpen, onClose }: ContactFormModalProps) {
           role="dialog"
           aria-modal="true"
           aria-label="Contact form"
-          className="w-full max-w-xl rounded-2xl bg-[#2D2018] border border-[#2D2018] p-5 sm:p-6 shadow-2xl"
+          className="w-full max-w-xl rounded-2xl bg-[#1F1F1F] border border-[#1F1F1F] p-5 sm:p-6 shadow-2xl"
           initial={{ opacity: 0, y: 12, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 10, scale: 0.98 }}
@@ -109,12 +109,12 @@ export function ContactFormModal({ isOpen, onClose }: ContactFormModalProps) {
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between gap-4">
-            <h3 className="text-lg font-bold text-[#F5EDE8]">Contact Afrigentic</h3>
+            <h3 className="text-lg font-bold text-[#FFFFFF]">Contact Afrigentic</h3>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close contact form"
-              className="h-9 w-9 rounded-lg border border-[#2D2018] hover:border-[#E8722A]/50 text-[#A08070] hover:text-[#F5EDE8] transition-colors flex items-center justify-center"
+              className="h-9 w-9 rounded-lg border border-[#1F1F1F] hover:border-[#FC6A3B]/50 text-[#9A9A9A] hover:text-[#FFFFFF] transition-colors flex items-center justify-center"
             >
               <X size={16} />
             </button>
@@ -122,7 +122,7 @@ export function ContactFormModal({ isOpen, onClose }: ContactFormModalProps) {
 
           <form className="mt-5 space-y-4" onSubmit={handleSubmit}>
             <div>
-              <label htmlFor="senderEmail" className="text-sm font-medium text-[#A08070]">
+              <label htmlFor="senderEmail" className="text-sm font-medium text-[#9A9A9A]">
                 Your email
               </label>
               <input
@@ -131,13 +131,13 @@ export function ContactFormModal({ isOpen, onClose }: ContactFormModalProps) {
                 required
                 value={senderEmail}
                 onChange={(e) => setSenderEmail(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[#2D2018] bg-[#1A1210] px-3.5 py-2.5 text-[#F5EDE8] outline-none focus:border-[#E8722A]/60 text-sm placeholder-[#5C4A3C]"
+                className="mt-1.5 w-full rounded-lg border border-[#1F1F1F] bg-[#171717] px-3.5 py-2.5 text-[#FFFFFF] outline-none focus:border-[#FC6A3B]/60 text-sm placeholder-[#6A6A6A]"
                 placeholder="name@example.com"
               />
             </div>
 
             <div>
-              <label htmlFor="subject" className="text-sm font-medium text-[#A08070]">
+              <label htmlFor="subject" className="text-sm font-medium text-[#9A9A9A]">
                 Title
               </label>
               <input
@@ -146,13 +146,13 @@ export function ContactFormModal({ isOpen, onClose }: ContactFormModalProps) {
                 required
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[#2D2018] bg-[#1A1210] px-3.5 py-2.5 text-[#F5EDE8] outline-none focus:border-[#E8722A]/60 text-sm placeholder-[#5C4A3C]"
+                className="mt-1.5 w-full rounded-lg border border-[#1F1F1F] bg-[#171717] px-3.5 py-2.5 text-[#FFFFFF] outline-none focus:border-[#FC6A3B]/60 text-sm placeholder-[#6A6A6A]"
                 placeholder="What is this about?"
               />
             </div>
 
             <div>
-              <label htmlFor="message" className="text-sm font-medium text-[#A08070]">
+              <label htmlFor="message" className="text-sm font-medium text-[#9A9A9A]">
                 Body
               </label>
               <textarea
@@ -160,7 +160,7 @@ export function ContactFormModal({ isOpen, onClose }: ContactFormModalProps) {
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="mt-1.5 w-full min-h-36 rounded-lg border border-[#2D2018] bg-[#1A1210] px-3.5 py-2.5 text-[#F5EDE8] outline-none focus:border-[#E8722A]/60 resize-y text-sm placeholder-[#5C4A3C]"
+                className="mt-1.5 w-full min-h-36 rounded-lg border border-[#1F1F1F] bg-[#171717] px-3.5 py-2.5 text-[#FFFFFF] outline-none focus:border-[#FC6A3B]/60 resize-y text-sm placeholder-[#6A6A6A]"
                 placeholder="Write your message..."
               />
             </div>
@@ -168,7 +168,7 @@ export function ContactFormModal({ isOpen, onClose }: ContactFormModalProps) {
             <div>
               <label
                 htmlFor="attachment"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#2D2018] px-3.5 py-2.5 text-sm text-[#A08070] hover:text-[#F5EDE8] hover:border-[#E8722A]/50 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#1F1F1F] px-3.5 py-2.5 text-sm text-[#9A9A9A] hover:text-[#FFFFFF] hover:border-[#FC6A3B]/50 transition-colors cursor-pointer"
               >
                 <Paperclip size={14} />
                 {attachmentLabel}
@@ -182,7 +182,7 @@ export function ContactFormModal({ isOpen, onClose }: ContactFormModalProps) {
             </div>
 
             {statusMessage && (
-              <p className={statusType === "success" ? "text-sm text-[#2DB87A]" : "text-sm text-[#E8452A]"}>
+              <p className={statusType === "success" ? "text-sm text-[#2DD4BF]" : "text-sm text-[#E8452A]"}>
                 {statusMessage}
               </p>
             )}
@@ -190,7 +190,7 @@ export function ContactFormModal({ isOpen, onClose }: ContactFormModalProps) {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-lg bg-[#E8722A] hover:bg-[#F08C4A] text-[#F5EDE8] font-semibold py-2.5 px-4 disabled:opacity-70 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+              className="w-full rounded-lg bg-[#FC6A3B] hover:bg-[#FD8B66] text-[#FFFFFF] font-semibold py-2.5 px-4 disabled:opacity-70 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
             >
               {submitting && <LoaderCircle size={16} className="animate-spin" />}
               {submitting ? "Sending..." : "Send message"}

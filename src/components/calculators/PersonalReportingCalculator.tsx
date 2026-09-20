@@ -98,7 +98,7 @@ const PersonalReportingCalculator = ({ onTalkToUs }: PersonalReportingCalculator
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Time freed / month</p>
+          <p className="text-sm text-[#2A2A2A]">Time freed / month</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             {timeFreed} hrs
           </p>
@@ -108,7 +108,7 @@ const PersonalReportingCalculator = ({ onTalkToUs }: PersonalReportingCalculator
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Annualised saving</p>
+          <p className="text-sm text-[#2A2A2A]">Annualised saving</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             KES {annualisedSaving.toLocaleString()}
           </p>
@@ -121,7 +121,7 @@ const PersonalReportingCalculator = ({ onTalkToUs }: PersonalReportingCalculator
           Talk to us about this &rarr;
         </button>
         <p className="mt-4 text-xs text-[#8B7355] bg-[#F0E8D8] rounded-xl px-4 py-3 leading-relaxed">
-          <span className="font-semibold">How we calculate this:</span> Analyst surveys consistently show 70–80% of report-building time is spent on data collection and formatting — not analysis. Automation handles that 75%, leaving only the judgement calls to you. Annualised saving = monthly hours freed × hourly rate × 12 months.
+          <span className="font-semibold">How we calculate this:</span> Analyst surveys consistently show 70–80% of report-building time is spent on data collection and formatting, not analysis. Automation handles that 75%, leaving only the judgement calls to you. Annualised saving = monthly hours freed × hourly rate × 12 months.
         </p>
       </div>
     </div>

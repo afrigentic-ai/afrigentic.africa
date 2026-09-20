@@ -97,7 +97,7 @@ const DeadLeadsCalculator = ({ onTalkToUs }: DeadLeadsCalculatorProps) => {
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Extra deals closed / month</p>
+          <p className="text-sm text-[#2A2A2A]">Extra deals closed / month</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             {extraDeals}
           </p>
@@ -107,7 +107,7 @@ const DeadLeadsCalculator = ({ onTalkToUs }: DeadLeadsCalculatorProps) => {
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Revenue recovered</p>
+          <p className="text-sm text-[#2A2A2A]">Revenue recovered</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             KES {revenueRecovered.toLocaleString()}
           </p>
@@ -120,7 +120,7 @@ const DeadLeadsCalculator = ({ onTalkToUs }: DeadLeadsCalculatorProps) => {
           Talk to us about this &rarr;
         </button>
         <p className="mt-4 text-xs text-[#8B7355] bg-[#F0E8D8] rounded-xl px-4 py-3 leading-relaxed">
-          <span className="font-semibold">How we calculate this:</span> Industry benchmarks (Marketo, Salesforce) show well-timed automated re-engagement campaigns convert up to 25% of cold leads. This calculator shows the gap between your current re-engagement rate and that ceiling — the incremental deals an AI-timed sequence would close that manual outreach misses.
+          <span className="font-semibold">How we calculate this:</span> Industry benchmarks (Marketo, Salesforce) show well-timed automated re-engagement campaigns convert up to 25% of cold leads. This calculator shows the gap between your current re-engagement rate and that ceiling, the incremental deals an AI-timed sequence would close that manual outreach misses.
         </p>
       </div>
     </div>

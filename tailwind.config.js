@@ -9,7 +9,11 @@ module.exports = {
   ],
   theme: {
     fontFamily: {
-      sans: ['Plus Jakarta Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      montserrat: ['Montserrat', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      playfair: ['Playfair Display', 'ui-serif', 'Georgia', 'serif'],
+      serif: ['Playfair Display', 'ui-serif', 'Georgia', 'serif'],
+      // Space Mono drives Afrigentic's uppercase eyebrow labels (52 uses across the site)
       mono: ['Space Mono', 'ui-monospace', 'monospace'],
     },
     container: {
@@ -54,19 +58,24 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        // Status, data and charts. Never a call to action.
+        signal: {
+          DEFAULT: "hsl(var(--signal))",
+          foreground: "hsl(var(--signal-foreground))",
+        },
         // Afrigentic brand palette
         brand: {
-          orange: "#E8722A",
-          "orange-light": "#F08C4A",
-          "orange-deep": "#C4591E",
-          obsidian: "#0E0A08",
-          charcoal: "#1A1210",
-          earth: "#2D2018",
-          clay: "#3D2E22",
-          cream: "#F5EDE8",
-          "warm-gray": "#A08070",
-          dim: "#5C4A3C",
-          success: "#2DB87A",
+          orange: "#FC6A3B",
+          "orange-light": "#FD8B66",
+          "orange-deep": "#DD4F1C",
+          obsidian: "#101010",
+          charcoal: "#171717",
+          earth: "#1F1F1F",
+          clay: "#2A2A2A",
+          cream: "#FFFFFF",
+          "warm-gray": "#9A9A9A",
+          dim: "#6A6A6A",
+          success: "#2DD4BF",
           error: "#E8452A",
           warning: "#E8A22A",
         },

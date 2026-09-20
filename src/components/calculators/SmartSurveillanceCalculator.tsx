@@ -96,7 +96,7 @@ const SmartSurveillanceCalculator = ({ onTalkToUs }: SmartSurveillanceCalculator
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Hrs saved / day</p>
+          <p className="text-sm text-[#2A2A2A]">Hrs saved / day</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             {hrsSavedDay} hrs
           </p>
@@ -106,7 +106,7 @@ const SmartSurveillanceCalculator = ({ onTalkToUs }: SmartSurveillanceCalculator
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Monthly cost savings</p>
+          <p className="text-sm text-[#2A2A2A]">Monthly cost savings</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             KES {monthlySavings.toLocaleString()}
           </p>
@@ -119,7 +119,7 @@ const SmartSurveillanceCalculator = ({ onTalkToUs }: SmartSurveillanceCalculator
           Talk to us about this &rarr;
         </button>
         <p className="mt-4 text-xs text-[#8B7355] bg-[#F0E8D8] rounded-xl px-4 py-3 leading-relaxed">
-          <span className="font-semibold">How we calculate this:</span> AI video analysis processes footage at roughly 5× the speed of a human reviewer, and can run on multiple camera feeds simultaneously. An 80% time reduction is conservative — in practice, the system watches footage your reviewers could never cover in real time. Savings = hours freed × your rate × 22 working days.
+          <span className="font-semibold">How we calculate this:</span> AI video analysis processes footage at roughly 5× the speed of a human reviewer, and can run on multiple camera feeds simultaneously. An 80% time reduction is conservative, in practice, the system watches footage your reviewers could never cover in real time. Savings = hours freed × your rate × 22 working days.
         </p>
       </div>
     </div>

@@ -99,7 +99,7 @@ const ROICalculator = ({ onTalkToUs }: ROICalculatorProps) => {
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Admin cost / month</p>
+          <p className="text-sm text-[#2A2A2A]">Admin cost / month</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             KES {adminCostMonth.toLocaleString()}
           </p>
@@ -109,7 +109,7 @@ const ROICalculator = ({ onTalkToUs }: ROICalculatorProps) => {
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">ROI</p>
+          <p className="text-sm text-[#2A2A2A]">ROI</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             {roi.toFixed(0)}%
           </p>
@@ -119,7 +119,7 @@ const ROICalculator = ({ onTalkToUs }: ROICalculatorProps) => {
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Payback</p>
+          <p className="text-sm text-[#2A2A2A]">Payback</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             {paybackMonths} months
           </p>

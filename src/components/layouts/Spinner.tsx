@@ -23,10 +23,10 @@ const Spinner: React.FC<SpinnerProps> = ({
 
   // Color mapping (brand palette)
   const colorMap = {
-    primary: 'border-[#E8722A]',
-    cream: 'border-[#F5EDE8]',
-    obsidian: 'border-[#0E0A08]',
-    dim: 'border-[#5C4A3C]',
+    primary: 'border-[#FC6A3B]',
+    cream: 'border-[#FFFFFF]',
+    obsidian: 'border-[#101010]',
+    dim: 'border-[#6A6A6A]',
   };
 
   const spinnerSize = sizeMap[size];
@@ -45,7 +45,7 @@ const Spinner: React.FC<SpinnerProps> = ({
         role="status"
         aria-label="loading"
       />
-      {text && <p className="mt-2 text-sm text-[#A08070]">{text}</p>}
+      {text && <p className="mt-2 text-sm text-[#9A9A9A]">{text}</p>}
     </div>
   );
 };

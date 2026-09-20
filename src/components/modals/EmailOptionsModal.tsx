@@ -52,7 +52,7 @@ export function EmailOptionsModal({
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="h-10 w-10 rounded-lg border border-[#D6C3A6] hover:border-[#8B5E3C] text-[#5A4630] hover:text-[#3E2C18] transition-colors flex items-center justify-center"
+              className="h-10 w-10 rounded-lg border border-[#D6C3A6] hover:border-[#2A2A2A] text-[#5A4630] hover:text-[#3E2C18] transition-colors flex items-center justify-center"
             >
               <X size={18} />
             </button>
@@ -65,7 +65,7 @@ export function EmailOptionsModal({
           <div className="space-y-3">
             <button
               onClick={onOpenEmailApp}
-              className="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl border border-[#8B5E3C] text-[#3E2C18] hover:bg-[#8B5E3C] hover:text-white font-medium transition-all duration-200"
+              className="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl border border-[#2A2A2A] text-[#3E2C18] hover:bg-[#2A2A2A] hover:text-white font-medium transition-all duration-200"
             >
               <Mail size={20} />
               Open Email App
@@ -73,7 +73,7 @@ export function EmailOptionsModal({
 
             <button
               onClick={onWriteOnSite}
-              className="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-[#8B5E3C] text-white hover:bg-[#714B2F] font-medium transition-all duration-200"
+              className="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-[#2A2A2A] text-white hover:bg-[#714B2F] font-medium transition-all duration-200"
             >
               <MessageSquare size={20} />
               Write Email on Site

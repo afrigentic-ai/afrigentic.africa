@@ -95,7 +95,7 @@ const WhatsAppFollowUpCalculator = ({ onTalkToUs }: WhatsAppFollowUpCalculatorPr
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Missed leads / month</p>
+          <p className="text-sm text-[#2A2A2A]">Missed leads / month</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             {missedLeads}
           </p>
@@ -105,7 +105,7 @@ const WhatsAppFollowUpCalculator = ({ onTalkToUs }: WhatsAppFollowUpCalculatorPr
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Extra conversions</p>
+          <p className="text-sm text-[#2A2A2A]">Extra conversions</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             {extraConversions}
           </p>
@@ -115,7 +115,7 @@ const WhatsAppFollowUpCalculator = ({ onTalkToUs }: WhatsAppFollowUpCalculatorPr
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Revenue recovered</p>
+          <p className="text-sm text-[#2A2A2A]">Revenue recovered</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             KES {revenueRecovered.toLocaleString()}
           </p>
@@ -128,7 +128,7 @@ const WhatsAppFollowUpCalculator = ({ onTalkToUs }: WhatsAppFollowUpCalculatorPr
           Talk to us about this &rarr;
         </button>
         <p className="mt-4 text-xs text-[#8B7355] bg-[#F0E8D8] rounded-xl px-4 py-3 leading-relaxed">
-          <span className="font-semibold">How we calculate this:</span> Missed leads = leads that don't get a follow-up at your current rate. Extra conversions apply a 15% conversion rate to those missed leads — a conservative benchmark for warm re-engagement sequences. HubSpot and Salesforce data put automated follow-up conversion at 10–20% depending on sequence quality and timing.
+          <span className="font-semibold">How we calculate this:</span> Missed leads = leads that don't get a follow-up at your current rate. Extra conversions apply a 15% conversion rate to those missed leads, a conservative benchmark for warm re-engagement sequences. HubSpot and Salesforce data put automated follow-up conversion at 10–20% depending on sequence quality and timing.
         </p>
       </div>
     </div>

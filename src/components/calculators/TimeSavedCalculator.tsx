@@ -96,7 +96,7 @@ const TimeSavedCalculator = ({ onTalkToUs }: TimeSavedCalculatorProps) => {
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Hours saved / week</p>
+          <p className="text-sm text-[#2A2A2A]">Hours saved / week</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             {hrsSavedWeek.toFixed(1)} hrs
           </p>
@@ -106,7 +106,7 @@ const TimeSavedCalculator = ({ onTalkToUs }: TimeSavedCalculatorProps) => {
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">KES saved / month</p>
+          <p className="text-sm text-[#2A2A2A]">KES saved / month</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             KES {kesSavedMonth.toLocaleString()}
           </p>

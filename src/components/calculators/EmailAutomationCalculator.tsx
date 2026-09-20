@@ -97,7 +97,7 @@ const EmailAutomationCalculator = ({ onTalkToUs }: EmailAutomationCalculatorProp
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Hrs saved / week</p>
+          <p className="text-sm text-[#2A2A2A]">Hrs saved / week</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             {hrsSaved} hrs
           </p>
@@ -107,7 +107,7 @@ const EmailAutomationCalculator = ({ onTalkToUs }: EmailAutomationCalculatorProp
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Projected reply rate</p>
+          <p className="text-sm text-[#2A2A2A]">Projected reply rate</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             {replyRateImprovement}%
           </p>
@@ -120,7 +120,7 @@ const EmailAutomationCalculator = ({ onTalkToUs }: EmailAutomationCalculatorProp
           Talk to us about this &rarr;
         </button>
         <p className="mt-4 text-xs text-[#8B7355] bg-[#F0E8D8] rounded-xl px-4 py-3 leading-relaxed">
-          <span className="font-semibold">How we calculate this:</span> A 60% time saving reflects automation of routine replies, sorting, and scheduling — McKinsey reports email accounts for 28% of the average worker's week. The 30% reply rate improvement is based on personalisation and optimal send-time data from Mailchimp and Campaign Monitor benchmarks.
+          <span className="font-semibold">How we calculate this:</span> A 60% time saving reflects automation of routine replies, sorting, and scheduling, McKinsey reports email accounts for 28% of the average worker's week. The 30% reply rate improvement is based on personalisation and optimal send-time data from Mailchimp and Campaign Monitor benchmarks.
         </p>
       </div>
     </div>

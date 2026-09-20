@@ -119,7 +119,7 @@ const BookkeepingCalculator = ({ onTalkToUs }: BookkeepingCalculatorProps) => {
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">Hrs saved / month</p>
+          <p className="text-sm text-[#2A2A2A]">Hrs saved / month</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             {hrsSavedMonth} hrs
           </p>
@@ -129,7 +129,7 @@ const BookkeepingCalculator = ({ onTalkToUs }: BookkeepingCalculatorProps) => {
           whileHover={{ scale: 1.02 }}
           className="rounded-2xl border border-[#E8D7C1] bg-[#FAF3E5] p-6 shadow-md"
         >
-          <p className="text-sm text-[#8B5E3C]">KES saved on accountant</p>
+          <p className="text-sm text-[#2A2A2A]">KES saved on accountant</p>
           <p className="mt-1 text-3xl font-bold text-[#2D6A4F]">
             KES {kesSavedAccountant.toLocaleString()}
           </p>
@@ -142,7 +142,7 @@ const BookkeepingCalculator = ({ onTalkToUs }: BookkeepingCalculatorProps) => {
           Talk to us about this &rarr;
         </button>
         <p className="mt-4 text-xs text-[#8B7355] bg-[#F0E8D8] rounded-xl px-4 py-3 leading-relaxed">
-          <span className="font-semibold">How we calculate this:</span> Hours saved = daily entry hours × 22 working days/month (automation handles the data capture, so your team no longer keys in transactions). Accountant saving = visits × cost per visit — automated, categorised books reduce the need for on-site reconciliation sessions.
+          <span className="font-semibold">How we calculate this:</span> Hours saved = daily entry hours × 22 working days/month (automation handles the data capture, so your team no longer keys in transactions). Accountant saving = visits × cost per visit, automated, categorised books reduce the need for on-site reconciliation sessions.
         </p>
       </div>
     </div>
