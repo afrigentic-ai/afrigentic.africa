@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Afrigentic · three homepage directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0E0A08; --panel:#1A1210; --line:rgba(245,237,232,.1); --fg:#F5EDE8; --muted:#B09888; --accent:#E8722A; }
+  * { box-sizing:border-box; }
+  html { background:var(--bg); color:var(--fg); font:400 17px/1.55 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  body { margin:0; }
+  ::selection { background:var(--accent); color:var(--bg); }
+  a { color:inherit; }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:6px; }
+  .wrap { max-width:1240px; margin:0 auto; padding:64px 32px 96px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:56px; }
+  header img { height:22px; display:block; }
+  header p { margin:0; color:var(--muted); font-size:15px; }
+  h1 { font-size:clamp(2rem, 4.4vw, 3.4rem); line-height:1.05; letter-spacing:-.03em; font-weight:800; margin:0 0 18px; max-width:18ch; }
+  .lede { color:var(--muted); max-width:62ch; margin:0 0 56px; }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
+  .card { display:flex; flex-direction:column; text-decoration:none; background:var(--panel); border:1px solid var(--line); border-radius:16px; overflow:hidden; transition:transform .25s cubic-bezier(.2,.7,.2,1), border-color .25s; }
+  .card:hover { transform:translateY(-2px); border-color:rgba(232,114,42,.55); }
+  .card:active { transform:translateY(0); }
+  .thumb { aspect-ratio:16/10; background:#120D0B center top / cover no-repeat; border-bottom:1px solid var(--line); }
+  .body { padding:22px 22px 26px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .body h2 { margin:0; font-size:22px; letter-spacing:-.015em; }
+  .body h2 span { color:var(--accent); margin-right:.35em; }
+  .body p { margin:0; color:var(--muted); font-size:15px; }
+  .body .open { margin-top:auto; padding-top:8px; font-weight:700; font-size:15px; color:var(--fg); }
+  .notes { margin-top:64px; border-top:1px solid var(--line); padding-top:32px; display:grid; grid-template-columns:1fr 2fr; gap:32px; }
+  .notes h3 { margin:0; font-size:18px; }
+  .notes ul { margin:0; padding-left:1.1em; color:var(--muted); font-size:15px; }
+  .notes li + li { margin-top:6px; }
+  @media (max-width: 960px) { .grid { grid-template-columns:1fr; } .notes { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="/brand/afrigentic-logo-web.png" alt="Afrigentic">
+    <p>Phase 1 review · not the live site</p>
+  </header>
+  <h1>Three directions for the new homepage.</h1>
+  <p class="lede">Same words, same footage, same clients on all three, so the choice is about look and feel. Open each on your laptop and your phone. Pick one, or name the parts you want mixed, and add notes.</p>
+  <div class="grid">
+    <a class="card" href="/concepts/a-control-room.html">
+      <div class="thumb" style="background-image:url(/concepts/thumbs/a.jpg)"></div>
+      <div class="body">
+        <h2><span>A</span>Control room</h2>
+        <p>The homepage is an I.R.I.S monitoring wall: live Nairobi footage, counters ticking, the product working before you read a word. Dark, precise, evidence first.</p>
+        <span class="open">Open direction A</span>
+      </div>
+    </a>
+    <a class="card" href="/concepts/b-ledger.html">
+      <div class="thumb" style="background-image:url(/concepts/thumbs/b.jpg)"></div>
+      <div class="body">
+        <h2><span>B</span>Ledger</h2>
+        <p>From the notebook to the number: the tally sheet, the M-Pesa SMS and the till roll your clients use today, turned into clean counts. Light, human, built on their world.</p>
+        <span class="open">Open direction B</span>
+      </div>
+    </a>
+    <a class="card" href="/concepts/c-signal.html">
+      <div class="thumb" style="background-image:url(/concepts/thumbs/c.jpg)"></div>
+      <div class="body">
+        <h2><span>C</span>Signal</h2>
+        <p>The brand at full volume: orange as whole fields, a generative counting hero, and the AI office as the centrepiece. Bold, confident, product-company energy.</p>
+        <span class="open">Open direction C</span>
+      </div>
+    </a>
+  </div>
+  <div class="notes">
+    <h3>What's not final yet</h3>
+    <ul>
+      <li>Team portraits are placeholders until the headshots arrive.</li>
+      <li>"Lyzline Imports" appears where you said "Liz Imports". Confirm it's the same business.</li>
+      <li>GHR Garage has no logo online, so its name is set in type.</li>
+      <li>The AgentX film from LinkedIn (12 Nov post) slots in once we have the file.</li>
+      <li>Road and city footage is third-party (credited in each page's footer); the numbers shown are only ones we can stand behind.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

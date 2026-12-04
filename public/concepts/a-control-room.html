@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afrigentic · Concept A, Control room</title>
+<meta name="description" content="Afrigentic turns the CCTV you already have into live operating numbers, and puts agents on M-Pesa, Odoo and WhatsApp. Lua AI's East Africa implementation partner.">
+<meta name="theme-color" content="#0C0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --base:#0C0908; --panel:#15100D; --panel-2:#1B1511; --sunk:#100C0A;
+  --line:rgba(245,237,232,.09); --line-2:rgba(245,237,232,.16);
+  --text:#F2EAE3; --soft:#D6C8BD; --muted:#A39083;
+  --signal:#E8722A; --signal-hi:#F2894A; --signal-ink:#170D06; --rec:#E8452A;
+  --c-ped:#F2EAE3; --c-bike:#43C6D6; --c-moto:#E05AD2; --c-car:#4ED07A; --c-van:#A6D94F;
+  --c-matatu:#5B86F0; --c-bus:#F2668F; --c-ltruck:#F0C24A; --c-htruck:#D9A066;
+  --sans:'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --wrap:1360px; --gutter:clamp(20px, 4vw, 48px);
+  --r1:6px; --r2:10px; --r3:14px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--base);color:var(--text);scrollbar-color:#3A2E26 var(--base);scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:400 17px/1.6 var(--sans);font-stretch:100%;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;caret-color:var(--signal);overflow-x:hidden}
+::selection{background:var(--signal);color:var(--signal-ink)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--base)}
+::-webkit-scrollbar-thumb{background:#3A2E26;border-radius:8px;border:3px solid var(--base)}
+::-webkit-scrollbar-thumb:hover{background:#4C3D33}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+img,video,svg{display:block;max-width:100%}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--mono);font-stretch:normal}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--signal);color:var(--signal-ink);padding:10px 14px;border-radius:var(--r1);font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+
+/* Type */
+.display{font-weight:700;font-stretch:112%;letter-spacing:-.03em;line-height:.99;text-wrap:balance}
+.title{font-size:clamp(2rem,3.6vw,3.4rem);font-weight:700;font-stretch:114%;letter-spacing:-.028em;line-height:1.02;text-wrap:balance}
+.lead{font-size:clamp(1.0625rem,1.25vw,1.1875rem);line-height:1.55;color:var(--muted);max-width:56ch;text-wrap:pretty}
+h3.sub{font-size:1.5rem;font-weight:700;font-stretch:110%;letter-spacing:-.02em;line-height:1.12}
+
+/* Buttons and links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:0 1.25em;border-radius:var(--r1);font:600 1rem/1 var(--sans);font-stretch:104%;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;
+  transition:transform .2s var(--ease),background-color .2s,border-color .2s,box-shadow .25s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px) scale(.985);transition-duration:.08s}
+.btn--signal{background:var(--signal);color:var(--signal-ink)}
+.btn--signal:hover{background:var(--signal-hi);box-shadow:0 12px 26px -14px rgba(232,114,42,.8)}
+.btn--ghost{background:rgba(12,9,8,.6);color:var(--text);border-color:var(--line-2)}
+.btn--ghost:hover{border-color:rgba(245,237,232,.42);background:rgba(21,16,13,.9)}
+.btn svg{width:16px;height:16px;flex:none}
+.link{position:relative;display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--text)}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform:scaleX(.3);transform-origin:left;transition:transform .35s var(--ease)}
+.link:hover::after{transform:scaleX(1)}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(12,9,8,.96);border-bottom:1px solid transparent;transition:border-color .3s}
+.site-header.is-scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+.brand{display:inline-flex;align-items:center;min-height:44px}
+.brand img{height:19px;width:auto}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.9375rem;border-radius:var(--r1);transition:color .15s,background-color .15s}
+.nav-links a:hover{color:var(--text);background:rgba(245,237,232,.05)}
+.nav-cta{margin-left:10px}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:var(--r1);background:transparent;color:var(--text);font:600 .9375rem var(--sans);cursor:pointer}
+.menu-btn:hover{border-color:rgba(245,237,232,.4)}
+.menu-btn svg{width:18px;height:18px}
+
+/* Hero: the camera wall */
+.wall{padding-top:10px}
+.wall-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"feed rail";gap:12px;height:clamp(620px,calc(100svh - 88px),900px)}
+.feed{position:relative;overflow:hidden;border-radius:var(--r2);background:#050403;isolation:isolate}
+.feed video{width:100%;height:100%;object-fit:cover}
+.feed--main{grid-area:feed;border:1px solid var(--line)}
+.feed--main::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(12,9,8,.55),rgba(12,9,8,0) 13%),linear-gradient(to top,rgba(12,9,8,.97) 0%,rgba(12,9,8,.9) 30%,rgba(12,9,8,.6) 48%,rgba(12,9,8,.18) 64%,rgba(12,9,8,0) 76%),linear-gradient(to right,rgba(12,9,8,.55),rgba(12,9,8,0) 62%)}
+.osd{position:absolute;inset:0;z-index:2;pointer-events:none;font:500 12px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#F2EAE3;text-shadow:0 1px 2px rgba(0,0,0,.85)}
+.osd-tl{position:absolute;top:16px;left:18px;display:flex;gap:16px;align-items:center}
+.osd-tr{position:absolute;top:16px;right:18px;display:flex;gap:16px;align-items:center}
+.rec{display:inline-flex;align-items:center;gap:7px}
+.rec i{width:8px;height:8px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 3px rgba(232,69,42,.22)}
+.js .rec i{animation:blink 1.6s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.chip{position:absolute;right:12px;bottom:12px;z-index:2;font:500 11px/1 var(--mono);letter-spacing:0;color:#CDBFB4;background:rgba(12,9,8,.78);padding:6px 8px;border-radius:4px;text-transform:none;text-shadow:none}
+.hero-copy{grid-area:feed;align-self:end;z-index:3;padding:clamp(24px,3.2vw,44px);max-width:800px}
+.hero-copy h1{font-size:clamp(2.35rem,3.95vw,3.75rem)}
+.hero-sub{max-width:52ch;color:var(--soft);margin:18px 0 26px;font-size:1.0625rem;line-height:1.55}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.partner-line{display:inline-flex;align-items:center;gap:12px;margin-top:24px;min-height:44px;color:var(--soft);font-size:.9375rem;text-decoration:none}
+.partner-line img{height:21px;width:auto}
+.partner-line span{border-left:1px solid var(--line-2);padding-left:12px}
+.partner-line:hover span{color:var(--text)}
+
+.rail{grid-area:rail;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
+.counters{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:16px 18px 8px}
+.counters-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.counters-head h2{white-space:nowrap;font-size:.9375rem;font-weight:650;font-stretch:104%;letter-spacing:0}
+.counters-head p{font-size:.8125rem;color:var(--muted)}
+.counter-list{list-style:none;margin:0;padding:0}
+.counter{display:grid;grid-template-columns:14px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.sw{width:12px;height:12px;border:2px solid var(--c);border-radius:2px}
+.counter .name{font-size:.9375rem;color:var(--soft)}
+.counter .n{font:500 1.3125rem/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--text);transition:color .7s}
+.counter .n.is-hit{color:var(--signal);transition:none}
+.counter--total .name{color:var(--muted);font-size:.8125rem}
+.counter--total .n{font-size:1rem;color:var(--muted)}
+.tiles{display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+.tile{position:relative;overflow:hidden;border-radius:var(--r2);border:1px solid var(--line);background:#050403;cursor:pointer;padding:0;color:inherit;font:inherit;text-align:left;min-height:110px;transition:border-color .2s}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;transition:opacity .25s,transform .5s var(--ease)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,9,8,.75),rgba(12,9,8,0) 55%);pointer-events:none}
+.tile .osd-bl{position:absolute;inset:auto auto 11px 12px;z-index:2;display:flex;flex-direction:column;gap:3px}
+.tile .osd-bl b{font-weight:600}
+.tile .swap{position:absolute;top:10px;right:10px;z-index:2;font:600 11px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--signal-ink);background:var(--signal);padding:6px 8px;border-radius:4px;opacity:0;transform:translateY(-3px);transition:opacity .2s,transform .2s var(--ease)}
+.tile:hover,.tile:focus-visible{border-color:var(--signal)}
+.tile:hover video{opacity:1;transform:scale(1.025)}
+.tile:hover .swap,.tile:focus-visible .swap{opacity:1;transform:none}
+.tile:active{transform:scale(.99)}
+
+/* Load sequence: the wall boots once */
+.js .feed--main video{filter:brightness(.2) saturate(.4);transform:scale(1.04);transition:filter 1.3s var(--ease),transform 1.6s var(--ease)}
+.js .feed--main .osd,.js .feed--main .chip{opacity:0;transition:opacity .4s .7s}
+.js .hero-copy > *{opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.js .hero-copy > :nth-child(1){transition-delay:.25s}.js .hero-copy > :nth-child(2){transition-delay:.38s}
+.js .hero-copy > :nth-child(3){transition-delay:.5s}.js .hero-copy > :nth-child(4){transition-delay:.62s}
+.js .counter{opacity:0;transition:opacity .35s}
+.js .tile{opacity:0;transition:opacity .5s,border-color .2s}
+.is-booted .feed--main video{filter:none;transform:none}
+.is-booted .feed--main .osd,.is-booted .feed--main .chip{opacity:1}
+.is-booted .hero-copy > *{opacity:1;transform:none}
+.is-booted .counter{opacity:1}
+.is-booted .tile{opacity:1}
+.is-booted .counter:nth-child(1){transition-delay:.75s}.is-booted .counter:nth-child(2){transition-delay:.82s}
+.is-booted .counter:nth-child(3){transition-delay:.89s}.is-booted .counter:nth-child(4){transition-delay:.96s}
+.is-booted .counter:nth-child(5){transition-delay:1.03s}.is-booted .counter:nth-child(6){transition-delay:1.1s}
+.is-booted .tile:nth-child(1){transition-delay:1.05s}.is-booted .tile:nth-child(2){transition-delay:1.2s}
+
+/* Clients strip */
+.clients{margin-top:clamp(36px,4.5vw,56px)}
+.client-row{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.client-row:last-child{border-bottom:1px solid var(--line)}
+.client-row > p{font-size:.875rem;color:var(--muted)}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:18px clamp(28px,3.4vw,52px)}
+.logo{display:inline-flex;align-items:center;gap:10px;opacity:.8;text-decoration:none;transition:opacity .2s}
+a.logo{min-height:44px}
+a.logo:hover span{text-decoration:underline}
+.logo:hover{opacity:1}
+.logo img{width:auto}
+.logo span{font-size:.9375rem;font-weight:600;font-stretch:104%;color:var(--soft)}
+.wordmark{font-size:1rem;font-weight:800;font-stretch:125%;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+
+/* Sections */
+.section{padding-block:clamp(96px,11vw,156px)}
+.section-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.section-head .title{grid-column:1 / span 7}
+.section-head .lead{grid-column:8 / -1;justify-self:end}
+
+/* Pillars */
+.pillars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.pillar{background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;display:flex;flex-direction:column}
+.pillar--vision{grid-column:span 7}
+.pillar--agents{grid-column:span 5}
+.pillar .feed{border-radius:0;aspect-ratio:16/9}
+.pillar-body{padding:28px 28px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pillar-body p{color:var(--muted);max-width:52ch}
+.pillar-body .link{margin-top:auto;align-self:flex-start}
+.mini-thread{background:var(--sunk);padding:26px 24px 22px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line);flex:1;min-height:0;justify-content:center}
+
+/* Chat bubbles (shared) */
+.msg{max-width:86%;padding:10px 12px 8px;border-radius:12px;font-size:.9375rem;line-height:1.45}
+.msg--in{align-self:flex-start;background:#1E1712;border:1px solid var(--line);border-top-left-radius:4px}
+.msg--out{align-self:flex-end;background:#2B231D;border-top-right-radius:4px}
+.msg time{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:4px;font:400 11px/1 var(--mono);color:var(--muted)}
+.msg time svg{width:15px;height:10px;color:#6FB6E8}
+.msg b{font-weight:650}
+.msg ul{margin:6px 0 0;padding-left:18px}
+.msg li{margin:3px 0}
+.msg .confirm{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+
+/* I.R.I.S proof console */
+.console{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.ch{background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden}
+.ch-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font:500 11.5px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--text)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--signal)}
+.ch--carwash{grid-column:1 / -1;display:flex;flex-direction:column}
+.ch--pharmacy{grid-column:1 / -1;display:flex;flex-direction:column}
+.ch--roads{grid-column:1 / -1}
+.carwash-body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:center;padding:22px;flex:1}
+.reel{position:relative;aspect-ratio:920/536;border-radius:var(--r2);overflow:hidden;background:#000;border:1px solid var(--line)}
+.reel video{width:100%;height:100%;object-fit:cover}
+.readout{display:flex;flex-direction:column;justify-content:center;gap:22px}
+.readout h3{max-width:24ch}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tally div{padding:16px 12px 14px 0}
+.tally div + div{border-left:1px solid var(--line);padding-left:16px}
+.tally strong{display:block;font:500 clamp(2.4rem,3.6vw,3.25rem)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tally span{display:block;margin-top:8px;font-size:.875rem;color:var(--muted)}
+.tally .gap strong{color:var(--signal)}
+.readout .fact{font-size:.9375rem;color:var(--muted);max-width:44ch}
+.readout .fact b{color:var(--text);font-weight:600}
+.dash{padding:22px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:40px;row-gap:18px;align-content:center;flex:1}
+.dash>:not(.chart){grid-column:1}
+.dash>.chart{grid-column:2;grid-row:1 / span 3;align-self:center;justify-self:center;max-width:520px}
+.dash-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dash-top h3{font-size:1.125rem;font-weight:650;font-stretch:104%}
+.dash-top p{font-size:.8125rem;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpis div{padding:12px 10px 12px 0}
+.kpis div + div{border-left:1px solid var(--line);padding-left:12px}
+.kpis strong{display:block;font:500 1.5rem/1.05 var(--mono);font-variant-numeric:tabular-nums}
+.kpis span{display:block;margin-top:5px;font-size:.78rem;color:var(--muted);line-height:1.3}
+.chart{width:100%;height:auto}
+.chart .bar{fill:#3A2E26}
+.chart .bar--peak{fill:var(--signal)}
+.chart text{font:400 10px var(--mono);fill:var(--muted)}
+.dash .note{font-size:.9375rem;color:var(--muted)}
+.roads-body{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.roads-body .feed{border-radius:0;aspect-ratio:16/9}
+.roads-copy{padding:28px;display:flex;flex-direction:column;gap:18px;border-left:1px solid var(--line)}
+.classes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}
+.classes li{display:flex;align-items:center;gap:10px;font-size:.9375rem;color:var(--soft)}
+
+/* Agents */
+.agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;column-gap:clamp(24px,3vw,48px);row-gap:0}
+.agent{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:22px;align-content:start}
+.agent-copy{display:flex;flex-direction:column;gap:12px}
+.agent-copy .tag{font-size:1.125rem;font-weight:600;color:var(--soft);font-stretch:104%}
+.agent-copy p{color:var(--muted);max-width:54ch}
+.agent-copy em{font-style:normal;color:var(--soft)}
+.with{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:4px}
+.with img{width:auto;opacity:.82}
+.thread{background:var(--sunk);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;align-self:start}
+.thread-head{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--panel-2);border-bottom:1px solid var(--line)}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#24180F;border:1px solid rgba(232,114,42,.4)}
+.avatar svg{width:16px;height:16px}
+.thread-head b{display:block;font-weight:650;font-size:.9375rem}
+.thread-head small{display:block;font-size:.78rem;color:var(--muted)}
+.thread-head .ex{margin-left:auto;font-size:.75rem;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:4px 9px}
+.thread-body{display:flex;flex-direction:column;gap:10px;padding:20px 16px 22px}
+.next{font-size:.875rem;color:var(--muted)}
+.next b{color:var(--soft);font-weight:600}
+
+/* Fleet */
+.fleet-office{--ao-accent:#E8722A;--ao-font:var(--sans);--ao-mono:var(--mono);--ao-card-bg:#15100D;--ao-card-fg:#F2EAE3;--ao-card-muted:#A39083;--ao-card-border:rgba(245,237,232,.14);
+  max-width:1120px;margin-inline:auto}
+.fleet-note{margin-top:28px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:.875rem;color:var(--muted)}
+.fleet-note img{height:16px;width:auto;opacity:.85}
+
+/* Trust */
+.schematic{background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:clamp(16px,2.6vw,36px) clamp(16px,3vw,44px)}
+.schematic svg{width:100%;height:auto}
+.schematic .sv{display:none;max-width:400px;margin-inline:auto}
+.schematic .sv .lbl{font-size:15.5px}.schematic .sv .sublbl{font-size:14px}.schematic .sv .flow{font-size:13.5px}.schematic .sv .zone-lbl{font-size:13.5px}
+.schematic .stroke{fill:none;stroke:#E6DCD3;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.schematic .lbl{font:600 14px var(--sans);fill:var(--text)}
+.schematic .sublbl{font:400 12.5px var(--sans);fill:var(--muted)}
+.schematic .flow{font:500 12px var(--mono);fill:var(--muted);paint-order:stroke;stroke:#15100D;stroke-width:8px;stroke-linejoin:round}
+.schematic .flow--on{fill:var(--signal)}
+.schematic .zone{fill:none;stroke:rgba(245,237,232,.2);stroke-dasharray:4 5}
+.schematic .zone-lbl{font:500 12px var(--sans);fill:var(--muted)}
+.schematic .wire{fill:none;stroke-width:1.6;stroke-linecap:round}
+.schematic .wire--video{stroke:rgba(245,237,232,.3);stroke-dasharray:3 5}
+.schematic .wire--on{stroke:#E8722A;stroke-opacity:.6}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,48px);margin-top:clamp(28px,3vw,40px)}
+.spec div{display:flex;flex-direction:column;gap:6px;padding:20px 0 24px;border-top:1px solid var(--line)}
+.spec dt{font-weight:650;font-stretch:104%;font-size:1.0625rem}
+.spec dd{color:var(--muted);max-width:40ch}
+
+/* Partner */
+.partner{background:#110D0B;border-block:1px solid var(--line);padding-block:128px}
+@media (max-width:700px){.partner{padding-block:88px}}
+.partner-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.partner-grid .title{grid-column:1 / span 7}
+.partner-body{grid-column:8 / -1;display:flex;flex-direction:column;gap:16px}
+.partner-body img{height:40px;width:auto;align-self:flex-start;margin-bottom:6px}
+.partner-body p{color:var(--soft);font-size:1.0625rem;max-width:44ch}
+.partner-body p.muted{color:var(--muted);font-size:.9375rem}
+
+/* Team */
+.team{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.team-intro{grid-column:1 / span 5;display:flex;flex-direction:column;gap:18px;align-self:start}
+.people{grid-column:7 / -1;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.person .portrait{aspect-ratio:4/5;border-radius:var(--r3);background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;padding:14px 16px 0;overflow:hidden}
+.person .portrait svg{width:72%;height:auto;color:#251C17;margin-top:auto;align-self:center}
+.person .portrait small{font-size:.78rem;color:var(--muted)}
+.person h3{margin-top:16px;font-size:1.25rem;font-weight:700;font-stretch:108%;letter-spacing:-.01em}
+.person p{color:var(--muted);font-size:.9375rem}
+
+/* CTA */
+.cta-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.cta-copy{grid-column:1 / span 7;display:flex;flex-direction:column;gap:20px}
+.cta-copy .title{font-size:clamp(2.2rem,4.2vw,3.9rem);max-width:17ch}
+.cta-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.nosignal{grid-column:9 / -1;aspect-ratio:4/3;border-radius:var(--r3);border:1px dashed rgba(245,237,232,.22);background:#0F0B09;padding:14px 16px;display:flex;flex-direction:column;
+  font:500 12px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.nosignal .osd-row{display:flex;gap:16px;align-items:center}
+.nosignal .center{flex:1;display:grid;place-items:center;color:var(--muted);letter-spacing:.06em}
+.nosignal .rec i{background:#5C4A3C;box-shadow:none;animation:none}
+
+/* Footer */
+.footer{border-top:1px solid var(--line);padding-block:56px 40px}
+.footer-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.footer-brand{grid-column:1 / span 5;display:flex;flex-direction:column;gap:14px}
+.footer-brand img{height:18px;width:auto;align-self:flex-start}
+.footer-brand p{color:var(--muted);max-width:36ch}
+.footer-col{grid-column:span 2;display:flex;flex-direction:column;gap:2px}
+.footer-col:last-child{grid-column:span 3}
+.footer-col h3{font-size:.8125rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+.footer-col a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;color:var(--soft);font-size:.9375rem}
+.footer-col a:hover{color:var(--text);text-decoration:underline}
+.footer-base{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.8125rem;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:1180px){
+  .wall-grid{grid-template-columns:minmax(0,1fr) 286px}
+  .counters-head{flex-direction:column;align-items:flex-start;gap:2px}
+  .nav-links a{padding:0 10px}
+}
+@media (max-width:1024px){
+  .ch--carwash,.ch--pharmacy{grid-column:1 / -1}
+  .spec{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .section-head .title{grid-column:1 / -1}
+  .section-head .lead{grid-column:1 / -1;justify-self:start}
+  .pillar--vision,.pillar--agents{grid-column:1 / -1}
+  .partner-grid .title,.partner-body{grid-column:1 / -1}
+  .team-intro{grid-column:1 / -1}
+  .people{grid-column:1 / -1}
+}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .menu-btn{display:inline-flex}
+  .site-header.menu-open .nav-links{display:flex;flex-direction:column;align-items:stretch;position:fixed;inset:68px 0 0;background:var(--base);padding:16px var(--gutter);gap:4px;z-index:70}
+  .site-header.menu-open .nav-links a{font-size:1.25rem;min-height:56px;color:var(--text);border-bottom:1px solid var(--line);border-radius:0}
+  .site-header.menu-open .nav-cta{margin:16px 0 0}
+  .site-header.menu-open .nav-cta .btn{width:100%;min-height:56px}
+  .wall-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"feed" "counters" "copy" "tiles";height:auto;gap:10px}
+  .rail{display:contents}
+  .counters{grid-area:counters;padding:12px 14px 12px}
+  .counters-head{margin-bottom:8px}
+  .counter-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .counter{grid-template-columns:1fr;gap:6px;padding:0;border-top:0}
+  .counter .sw{width:10px;height:10px}
+  .counter .name{font-size:.72rem;line-height:1.1;display:flex;align-items:center;gap:6px}
+  .counter .n{font-size:1.125rem}
+  .counter--total{display:none}
+  .feed--main{aspect-ratio:16/10}
+  .feed--main::after{background:linear-gradient(to bottom,rgba(12,9,8,.6),rgba(12,9,8,0) 26%),linear-gradient(to top,rgba(12,9,8,.55),rgba(12,9,8,0) 42%)}
+  .hero-copy{grid-area:copy;padding:22px 0 6px;max-width:none}
+  .tiles{grid-area:tiles;grid-template-rows:none;grid-template-columns:1fr 1fr}
+  .tile{aspect-ratio:16/10;min-height:0}
+  .carwash-body{grid-template-columns:1fr}
+  .reel{max-width:none}
+  .dash{grid-template-columns:1fr}
+  .dash>.chart{grid-column:1;grid-row:auto}
+  .roads-body{grid-template-columns:1fr}
+  .roads-copy{border-left:0;border-top:1px solid var(--line)}
+  .agents{grid-template-columns:1fr}
+  .agent + .agent{margin-top:56px}
+  .cta-copy{grid-column:1 / -1}
+  .nosignal{display:none}
+}
+@media (max-width:700px){
+  .schematic .sh{display:none}
+  .schematic .sv{display:block}
+  .footer-brand{grid-column:1 / -1}
+  .footer-col,.footer-col:last-child{grid-column:span 6}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .osd{font-size:10.5px}
+  .osd-tl,.osd-tr{gap:10px}
+  .osd-tr .date{display:none}
+  .feed--main [data-osd="place"]{display:none}
+  .client-row{grid-template-columns:1fr;gap:14px}
+  .logos{gap:16px 26px}
+  .tally strong{font-size:2.25rem}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpis div:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .dash-top{flex-wrap:wrap}
+  .kpis div:nth-child(4){border-top:1px solid var(--line)}
+  .spec{grid-template-columns:1fr}
+  .people{grid-template-columns:1fr 1fr;gap:12px}
+  .hero-actions .btn{width:100%}
+  .cta-actions .btn{width:100%}
+  .thread-head .ex{display:none}
+  .classes{grid-template-columns:1fr 1fr}
+  .pillar-body,.roads-copy{padding:22px 20px 16px}
+  .mini-thread{padding:20px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .feed--main video,.js .hero-copy > *,.js .counter,.js .tile,.js .feed--main .osd,.js .feed--main .chip{opacity:1;filter:none;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Afrigentic home"><img src="/brand/afrigentic-logo-web.png" alt="Afrigentic" width="590" height="100"></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#iris">I.R.I.S</a></li>
+      <li><a href="#agentx">AgentX</a></li>
+      <li><a href="#odoo">Odoo Agent</a></li>
+      <li><a href="#clients">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li class="nav-cta"><a class="btn btn--signal" href="/book-call" style="color:var(--signal-ink);padding:0 1.1em">Book a call</a></li>
+    </ul>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>Menu</span>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- Hero: the I.R.I.S camera wall -->
+<section class="wall wrap" aria-label="I.R.I.S counting live camera feeds">
+  <div class="wall-grid">
+    <figure class="feed feed--main" id="main-feed">
+      <video id="main-video" data-feed="city" autoplay muted loop playsinline preload="metadata" poster="/media/iris-city.jpg" aria-label="I.R.I.S detecting and counting road users on a Nairobi street">
+        <source src="/media/iris-city.mp4" type="video/mp4">
+      </video>
+      <div class="osd" aria-hidden="true">
+        <div class="osd-tl"><span class="rec"><i></i>Rec</span><span data-osd="cam">CAM 01</span><span data-osd="place">Nairobi CBD</span></div>
+        <div class="osd-tr"><span class="date" data-date>--/--/----</span><span data-clock>--:--:-- EAT</span></div>
+      </div>
+      <span class="chip" data-osd="credit">Footage: DYAN KOLA / YouTube</span>
+    </figure>
+
+    <div class="hero-copy">
+      <h1 class="display">Your cameras already see your business. We make them count.</h1>
+      <p class="hero-sub">Afrigentic turns the CCTV you already have into live operating numbers, and puts agents on the systems you already run: M-Pesa, Odoo and WhatsApp. In production across Kenya today.</p>
+      <div class="hero-actions">
+        <a class="btn btn--signal" href="/book-call">Book a 30-minute call</a>
+        <button class="btn btn--ghost" type="button" id="watch">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5v9l7-4.5-7-4.5z"/></svg>
+          Watch I.R.I.S count Nairobi
+        </button>
+      </div>
+      <a class="partner-line" href="#partner"><img src="/concepts/shared/logos/lua-white.png" alt="Lua AI" width="393" height="160"><span>Lua AI's East Africa implementation partner</span></a>
+    </div>
+
+    <aside class="rail" aria-label="Sample count and other cameras">
+      <div class="counters">
+        <div class="counters-head"><h2>Sample count</h2><p data-count-note>Demo figures for this clip</p></div>
+        <ol class="counter-list" aria-live="off">
+          <li class="counter" data-k="car"><span class="sw" style="--c:var(--c-car)"></span><span class="name">Car/SUV</span><span class="n">0</span></li>
+          <li class="counter" data-k="matatu"><span class="sw" style="--c:var(--c-matatu)"></span><span class="name">Matatu</span><span class="n">0</span></li>
+          <li class="counter" data-k="moto"><span class="sw" style="--c:var(--c-moto)"></span><span class="name">Motorcycle</span><span class="n">0</span></li>
+          <li class="counter" data-k="ped"><span class="sw" style="--c:var(--c-ped)"></span><span class="name">Pedestrian</span><span class="n">0</span></li>
+          <li class="counter" data-k="bus"><span class="sw" style="--c:var(--c-bus)"></span><span class="name">Bus</span><span class="n">0</span></li>
+          <li class="counter counter--total" data-k="total"><span></span><span class="name">All crossings</span><span class="n">0</span></li>
+        </ol>
+      </div>
+      <div class="tiles">
+        <button class="tile" type="button" data-slot="1" aria-label="Show Mombasa Road on the main feed">
+          <video data-feed="night" autoplay muted loop playsinline preload="metadata" poster="/media/iris-road-night.jpg" aria-hidden="true"><source src="/media/iris-road-night.mp4" type="video/mp4"></video>
+          <span class="swap">Show on main feed</span>
+          <span class="osd osd-bl" aria-hidden="true"><b data-tile="cam">CAM 02</b><span data-tile="place">Mombasa Road, rain</span></span>
+        </button>
+        <button class="tile" type="button" data-slot="2" aria-label="Show the Expressway on the main feed">
+          <video data-feed="day" autoplay muted loop playsinline preload="metadata" poster="/media/iris-road-day.jpg" aria-hidden="true"><source src="/media/iris-road-day.mp4" type="video/mp4"></video>
+          <span class="swap">Show on main feed</span>
+          <span class="osd osd-bl" aria-hidden="true"><b data-tile="cam">CAM 03</b><span data-tile="place">Expressway, Cabanas</span></span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Clients and partners -->
+  <div class="clients" id="clients">
+    <div class="client-row">
+      <p>Running for</p>
+      <div class="logos">
+        <span class="logo"><img src="/concepts/shared/logos/axcess-white.png" alt="Axcess Pharmacy" height="28" style="height:28px"></span>
+        <span class="logo"><img src="/concepts/shared/logos/mwihaki-white.png" alt="" height="34" style="height:34px"><span>Mwihaki's Intimates</span></span>
+        <span class="logo"><img src="/concepts/shared/logos/seawell-white.png" alt="Seawell Opticians" style="height:38px"></span>
+        <span class="logo"><img src="/concepts/shared/logos/liz-white.png" alt="Lyzline Imports" style="height:24px"></span>
+        <span class="logo"><img src="/concepts/shared/logos/rafeek-white.png" alt="Rafeek Smiles" style="height:34px"></span>
+        <span class="logo wordmark">GHR Garage</span>
+      </div>
+    </div>
+    <div class="client-row">
+      <p>Partners</p>
+      <div class="logos">
+        <a class="logo" href="https://heylua.ai"><img src="/concepts/shared/logos/lua-white.png" alt="Lua AI" style="height:26px"></a>
+        <a class="logo" href="https://www.blackpawinnovations.com/"><img src="/concepts/shared/logos/blackpaw-white.png" alt="" style="height:30px"><span>Blackpaw Innovations</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Two pillars -->
+<section class="section" id="what" aria-labelledby="what-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="title" id="what-title">Two things we do, both in production.</h2>
+    </div>
+    <div class="pillars">
+      <article class="pillar pillar--vision">
+        <div class="feed">
+          <video autoplay muted loop playsinline preload="metadata" poster="/media/iris-road-day.jpg" aria-hidden="true"><source src="/media/iris-road-day.mp4" type="video/mp4"></video>
+          <div class="osd" aria-hidden="true"><div class="osd-tl"><span class="rec"><i></i>Rec</span><span>CAM 03</span><span>Expressway, Cabanas</span></div></div>
+          <span class="chip">Footage: Trip Is Life KE / YouTube</span>
+        </div>
+        <div class="pillar-body">
+          <h3 class="sub">Vision — I.R.I.S</h3>
+          <p>Counts vehicles, people and time from the cameras you already have. No new sensors, no faces, no names.</p>
+          <a class="link" href="#iris">Explore I.R.I.S</a>
+        </div>
+      </article>
+      <article class="pillar pillar--agents">
+        <div class="mini-thread" aria-label="Example: an agent waits for approval before changing a record">
+          <div class="msg msg--out">Log a receipt: diesel for the Mara van, KES 9,800<time>10:13 <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5.5l2.6 2.6L9 2.5M6.5 8.1L12 2.5"/></svg></time></div>
+          <div class="msg msg--in"><b>Create expense</b><br>Diesel for the Mara van, KES 9,800<div class="confirm">Should I proceed? Reply Yes to confirm.</div><time>10:13</time></div>
+          <div class="msg msg--out">Yes<time>10:14 <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5.5l2.6 2.6L9 2.5M6.5 8.1L12 2.5"/></svg></time></div>
+        </div>
+        <div class="pillar-body">
+          <h3 class="sub">Agents — AgentX, Odoo Agent and custom fleets</h3>
+          <p>Agents that keep your books, answer from your ERP and act only after your "Yes". On WhatsApp, where your team already is.</p>
+          <a class="link" href="#agents">Meet the agents</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- I.R.I.S proof -->
+<section class="section" id="iris" aria-labelledby="iris-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="title" id="iris-title">From CCTV playback at 10 pm to a number on WhatsApp by 7 am.</h2>
+      <p class="lead">I.R.I.S, Integrated and Responsive Intelligent Surveillance. Video never leaves the site. Only counts do. Hosted in Kenya.</p>
+    </div>
+
+    <div class="console">
+      <article class="ch ch--carwash" aria-labelledby="cw-title">
+        <div class="ch-head"><span>Carwash bay</span><span class="live"><i></i>Live</span></div>
+        <div class="carwash-body">
+          <div class="reel"><video autoplay muted loop playsinline preload="metadata" poster="/media/iris-carwash-cam.jpg" aria-label="The wash-bay camera at a Nairobi carwash, with I.R.I.S marking each vehicle as it comes in"><source src="/media/iris-carwash-cam.mp4" type="video/mp4"></video></div>
+          <div class="readout">
+            <h3 class="sub" id="cw-title">Every vehicle in and out of the bay, its type and wash time.</h3>
+            <div class="tally" role="group" aria-label="One day at the carwash">
+              <div><strong>48</strong><span>counted by camera</span></div>
+              <div><strong>44</strong><span>paid</span></div>
+              <div class="gap"><strong>4</strong><span>washes unaccounted for</span></div>
+            </div>
+            <p class="fact"><b>2,854 washes</b> counted at one Nairobi carwash so far. The owner asks the WhatsApp assistant instead of scrubbing through playback.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="ch ch--pharmacy" aria-labelledby="ph-title">
+        <div class="ch-head"><span>Pharmacy branch</span><span>Illustrative</span></div>
+        <div class="dash">
+          <div class="dash-top"><h3 id="ph-title">Branch-day, from the Axcess pilot design</h3><p>8 branches</p></div>
+          <div class="kpis">
+            <div><strong>287</strong><span>clients in</span></div>
+            <div><strong>231</strong><span>served, 80%</span></div>
+            <div><strong>31.4 h</strong><span>staff-hours</span></div>
+            <div><strong>18:00</strong><span>busiest hour</span></div>
+          </div>
+          <svg class="chart" viewBox="0 0 400 150" role="img" aria-label="Clients in per hour, 07:00 to 22:00, peaking at 34 at 18:00">
+            <g id="bars"></g>
+          </svg>
+          <p class="note">Staff-hours on the floor, clients in, clients served and the busiest hour, for each branch.</p>
+        </div>
+      </article>
+
+      <article class="ch ch--roads" aria-labelledby="rd-title">
+        <div class="ch-head"><span>Roads and sites</span><span class="live"><i></i>Day and night</span></div>
+        <div class="roads-body">
+          <div class="feed">
+            <video autoplay muted loop playsinline preload="metadata" poster="/media/iris-road-night.jpg" aria-label="I.R.I.S counting traffic on Mombasa Road at night in the rain"><source src="/media/iris-road-night.mp4" type="video/mp4"></video>
+            <div class="osd" aria-hidden="true"><div class="osd-tl"><span class="rec"><i></i>Rec</span><span>CAM 02</span><span>Mombasa Road, rain</span></div></div>
+            <span class="chip">Footage: Trip Is Life KE / YouTube</span>
+          </div>
+          <div class="roads-copy">
+            <h3 class="sub" id="rd-title">Nine classes, by direction, day and night, rain included.</h3>
+            <ul class="classes">
+              <li><span class="sw" style="--c:var(--c-ped)"></span>Pedestrian</li>
+              <li><span class="sw" style="--c:var(--c-bike)"></span>Bicycle</li>
+              <li><span class="sw" style="--c:var(--c-moto)"></span>Motorcycle</li>
+              <li><span class="sw" style="--c:var(--c-car)"></span>Car/SUV</li>
+              <li><span class="sw" style="--c:var(--c-van)"></span>Van/LCV</li>
+              <li><span class="sw" style="--c:var(--c-matatu)"></span>Matatu</li>
+              <li><span class="sw" style="--c:var(--c-bus)"></span>Bus</li>
+              <li><span class="sw" style="--c:var(--c-ltruck)"></span>Light truck</li>
+              <li><span class="sw" style="--c:var(--c-htruck)"></span>Heavy truck</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Agents -->
+<section class="section" id="agents" aria-labelledby="agents-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="title" id="agents-title">Agents that do the work, and wait for your "Yes".</h2>
+    </div>
+    <div class="agents">
+      <article class="agent" id="agentx" aria-labelledby="ax-title">
+        <div class="agent-copy">
+          <h3 class="sub" id="ax-title">AgentX</h3>
+          <p class="tag">The accountant inside your Till.</p>
+          <p>Every M-Pesa payment recorded the moment it lands, debts tracked, "what did we make this week?" answered in seconds, in English or Kiswahili. <em>Rafeek Smiles stopped writing payments in a book.</em></p>
+          <div class="with"><img src="/concepts/shared/logos/rafeek-white.png" alt="Rafeek Smiles" style="height:40px"></div>
+        </div>
+        <div class="thread" aria-label="Example AgentX conversation">
+          <div class="thread-head">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#E8722A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L8 3l5 10"/></svg></span>
+            <span><b>AgentX</b><small>Bookkeeping on WhatsApp</small></span>
+            <span class="ex">Example</span>
+          </div>
+          <div class="thread-body">
+            <div class="msg msg--out">What did we make this week?<time>19:02 <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5.5l2.6 2.6L9 2.5M6.5 8.1L12 2.5"/></svg></time></div>
+            <div class="msg msg--in">This week so far: <b>KES 186,400</b> in, from 312 M-Pesa payments and 14 cash sales. Best day was Saturday at KES 41,250.<br>Three patients still owe you KES 9,800. Want the list?<time>19:02</time></div>
+            <div class="msg msg--out">Yes, send the list<time>19:03 <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5.5l2.6 2.6L9 2.5M6.5 8.1L12 2.5"/></svg></time></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="agent" id="odoo" aria-labelledby="od-title">
+        <div class="agent-copy">
+          <h3 class="sub" id="od-title">Odoo Agent</h3>
+          <p class="tag">Your Odoo, answered on WhatsApp.</p>
+          <p>Stock, sales, supplier orders, expenses. "Which supplier orders are late?" gets an answer in seconds; changes happen only after you reply Yes. <em>With Blackpaw Innovations, for Mwihaki's Intimates, Seawell Opticians and Lyzline Imports.</em></p>
+          <div class="with">
+            <img src="/concepts/shared/logos/mwihaki-white.png" alt="Mwihaki's Intimates" style="height:30px">
+            <img src="/concepts/shared/logos/seawell-white.png" alt="Seawell Opticians" style="height:34px">
+            <img src="/concepts/shared/logos/liz-white.png" alt="Lyzline Imports" style="height:20px">
+          </div>
+        </div>
+        <div class="thread" aria-label="Example Odoo Agent conversation">
+          <div class="thread-head">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#E8722A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L8 3l5 10"/></svg></span>
+            <span><b>Odoo Agent</b><small>Reads and writes your Odoo</small></span>
+            <span class="ex">Example</span>
+          </div>
+          <div class="thread-body">
+            <div class="msg msg--out">Which supplier orders are late?<time>08:41 <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5.5l2.6 2.6L9 2.5M6.5 8.1L12 2.5"/></svg></time></div>
+            <div class="msg msg--in">Two orders are past their expected date:
+              <ul><li><b>MedSource Distributors</b>, expected 4 Nov, KES 96,400. Nothing has arrived yet.</li><li><b>Afya Supplies Ltd</b>, expected 6 Nov, KES 58,600. Part of it has arrived.</li></ul>
+              <div class="confirm">Draft a reminder to MedSource? Should I proceed? Reply Yes to confirm.</div><time>08:41</time></div>
+            <div class="msg msg--out">Yes<time>08:42 <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5.5l2.6 2.6L9 2.5M6.5 8.1L12 2.5"/></svg></time></div>
+          </div>
+        </div>
+        <p class="next"><b>Next:</b> an agent for Hakiqa, a Blackpaw product, in build.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Fleet: the AI office -->
+<section class="section" id="fleet" aria-labelledby="fleet-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="title" id="fleet-title">One office, several agents, one owner in control.</h2>
+      <p class="lead">A camera agent counts the door. A bookkeeper records the till. An analyst reads the ERP. A manager gets the summary on WhatsApp. Each hands work to the next, and none of them acts without your rules.</p>
+    </div>
+    <div class="fleet-office" data-ai-office data-theme="dark"></div>
+    <p class="fleet-note"><img src="/concepts/shared/logos/lua-white.png" alt="" width="393" height="160">Built on Lua AI's agent platform.</p>
+  </div>
+</section>
+
+<!-- How we deploy -->
+<section class="section" id="trust" aria-labelledby="trust-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="title" id="trust-title">Built to be trusted with your cameras and your books.</h2>
+    </div>
+    <div class="schematic">
+      <svg class="sh" viewBox="0 0 1000 300" role="img" aria-label="Your cameras feed a box on your site. Video stays there. Only counts travel, encrypted, to the Kenya cloud, which serves the dashboard and WhatsApp.">
+        <defs>
+          <path id="h-video" d="M156 166 H302"/>
+          <path id="h-counts" d="M396 169 H598"/>
+          <path id="h-dash" d="M714 158 C778 158 786 116 844 116"/>
+          <path id="h-wa" d="M714 182 C778 182 798 234 868 234"/>
+        </defs>
+        <rect class="zone" x="20" y="24" width="470" height="252" rx="16"/>
+        <text class="zone-lbl" x="42" y="54">Your site</text>
+        <rect class="zone" x="540" y="24" width="228" height="252" rx="16"/>
+        <text class="zone-lbl" x="562" y="54">Kenya</text>
+        <g class="stroke"><path d="M64 128 h26 M77 128 v20"/><rect x="70" y="148" width="78" height="36" rx="7"/></g>
+        <circle cx="134" cy="166" r="6" fill="#E8722A"/>
+        <text class="lbl" x="109" y="222" text-anchor="middle">Your cameras</text>
+        <text class="sublbl" x="109" y="242" text-anchor="middle">Standard IP CCTV</text>
+        <g class="stroke"><rect x="310" y="136" width="82" height="66" rx="8"/><path d="M326 156h50 M326 168h50 M326 180h50"/></g>
+        <circle cx="380" cy="192" r="4" fill="#E8722A"/>
+        <text class="lbl" x="351" y="234" text-anchor="middle">Site box</text>
+        <text class="sublbl" x="351" y="254" text-anchor="middle">Counts on site</text>
+        <path class="stroke" d="M610 192 h84 a22 22 0 0 0 0 -44 a32 32 0 0 0 -62 -8 a24 24 0 0 0 -22 52 z"/>
+        <text class="lbl" x="654" y="226" text-anchor="middle">Kenya cloud</text>
+        <text class="sublbl" x="654" y="246" text-anchor="middle">Triple Two, Nairobi</text>
+        <g class="stroke"><rect x="848" y="88" width="88" height="58" rx="5"/><path d="M878 160 h28 M892 146 v14"/><rect x="874" y="206" width="36" height="58" rx="7"/><path d="M884 220 h16 M884 229 h11"/></g>
+        <rect x="862" y="120" width="10" height="16" fill="#5C4A3C"/><rect x="876" y="110" width="10" height="26" fill="#5C4A3C"/><rect x="890" y="100" width="10" height="36" fill="#E8722A"/><rect x="904" y="114" width="10" height="22" fill="#5C4A3C"/><rect x="918" y="122" width="10" height="14" fill="#5C4A3C"/>
+        <text class="lbl" x="892" y="188" text-anchor="middle">Dashboard</text>
+        <text class="lbl" x="892" y="290" text-anchor="middle">WhatsApp</text>
+        <use href="#h-video" class="wire wire--video"/><use href="#h-counts" class="wire wire--on"/><use href="#h-dash" class="wire wire--on"/><use href="#h-wa" class="wire wire--on"/>
+        <text class="flow" x="229" y="152" text-anchor="middle">video stays here</text>
+        <text class="flow flow--on" x="515" y="155" text-anchor="middle">counts only</text>
+        <text class="flow flow--on" x="515" y="191" text-anchor="middle">encrypted</text>
+        <text class="flow flow--on" x="792" y="176" text-anchor="middle">by 7 am</text>
+        <g class="packets">
+          <rect width="6" height="6" x="-3" y="-3" fill="rgba(245,237,232,.5)"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#h-video"/></animateMotion></rect>
+          <rect width="6" height="6" x="-3" y="-3" fill="rgba(245,237,232,.5)"><animateMotion dur="1.6s" begin="-.8s" repeatCount="indefinite"><mpath href="#h-video"/></animateMotion></rect>
+          <rect width="7" height="7" x="-3.5" y="-3.5" fill="#E8722A"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#h-counts"/></animateMotion></rect>
+          <rect width="7" height="7" x="-3.5" y="-3.5" fill="#E8722A"><animateMotion dur="2.8s" begin="-1.2s" repeatCount="indefinite"><mpath href="#h-dash"/></animateMotion></rect>
+          <rect width="7" height="7" x="-3.5" y="-3.5" fill="#E8722A"><animateMotion dur="2.8s" begin="-2.2s" repeatCount="indefinite"><mpath href="#h-wa"/></animateMotion></rect>
+        </g>
+      </svg>
+      <svg class="sv" viewBox="0 0 360 590" role="img" aria-label="Your cameras feed a box on your site. Video stays there. Only counts travel, encrypted, to the Kenya cloud, which serves the dashboard and WhatsApp.">
+        <defs>
+          <path id="v-video" d="M106 112 V162"/>
+          <path id="v-counts" d="M106 224 V312"/>
+          <path id="v-dash" d="M94 370 C94 420 72 440 72 476"/>
+          <path id="v-wa" d="M118 370 C118 420 231 434 231 474"/>
+        </defs>
+        <rect class="zone" x="12" y="14" width="336" height="238" rx="14"/>
+        <text class="zone-lbl" x="30" y="40">Your site</text>
+        <rect class="zone" x="12" y="284" width="336" height="150" rx="14"/>
+        <text class="zone-lbl" x="30" y="310">Kenya</text>
+        <g class="stroke"><path d="M66 58 h24 M78 58 v16"/><rect x="72" y="74" width="68" height="32" rx="6"/></g>
+        <circle cx="128" cy="90" r="5" fill="#E8722A"/>
+        <text class="lbl" x="170" y="88">Your cameras</text>
+        <text class="sublbl" x="170" y="106">Standard IP CCTV</text>
+        <g class="stroke"><rect x="76" y="166" width="60" height="54" rx="7"/><path d="M88 181h36 M88 191h36 M88 201h36"/></g>
+        <circle cx="126" cy="211" r="3.5" fill="#E8722A"/>
+        <text class="lbl" x="170" y="190">Site box</text>
+        <text class="sublbl" x="170" y="208">Counts on site</text>
+        <path class="stroke" d="M72 368 h64 a18 18 0 0 0 0 -36 a26 26 0 0 0 -50 -6 a20 20 0 0 0 -14 42 z"/>
+        <text class="lbl" x="170" y="346">Kenya cloud</text>
+        <text class="sublbl" x="170" y="364">Triple Two, Nairobi</text>
+        <g class="stroke"><rect x="34" y="480" width="76" height="50" rx="5"/><path d="M60 542 h24 M72 530 v12"/><rect x="216" y="476" width="30" height="54" rx="6"/><path d="M224 490 h14 M224 498 h10"/></g>
+        <rect x="45" y="508" width="9" height="14" fill="#5C4A3C"/><rect x="58" y="499" width="9" height="23" fill="#5C4A3C"/><rect x="71" y="490" width="9" height="32" fill="#E8722A"/><rect x="84" y="503" width="9" height="19" fill="#5C4A3C"/>
+        <text class="lbl" x="72" y="570" text-anchor="middle">Dashboard</text>
+        <text class="lbl" x="231" y="570" text-anchor="middle">WhatsApp</text>
+        <use href="#v-video" class="wire wire--video"/><use href="#v-counts" class="wire wire--on"/><use href="#v-dash" class="wire wire--on"/><use href="#v-wa" class="wire wire--on"/>
+        <text class="flow" x="120" y="142">video stays here</text>
+        <text class="flow flow--on" x="120" y="272">counts only, encrypted</text>
+        <text class="flow flow--on" x="172" y="456" text-anchor="middle">by 7 am</text>
+        <g class="packets">
+          <rect width="6" height="6" x="-3" y="-3" fill="rgba(245,237,232,.5)"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#v-video"/></animateMotion></rect>
+          <rect width="7" height="7" x="-3.5" y="-3.5" fill="#E8722A"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#v-counts"/></animateMotion></rect>
+          <rect width="7" height="7" x="-3.5" y="-3.5" fill="#E8722A"><animateMotion dur="2.4s" begin="-1s" repeatCount="indefinite"><mpath href="#v-dash"/></animateMotion></rect>
+          <rect width="7" height="7" x="-3.5" y="-3.5" fill="#E8722A"><animateMotion dur="2.4s" begin="-1.8s" repeatCount="indefinite"><mpath href="#v-wa"/></animateMotion></rect>
+        </g>
+      </svg>
+    </div>
+    <dl class="spec">
+      <div><dt>Counts, not identities</dt><dd>No face recognition, no biometrics, no names.</dd></div>
+      <div><dt>Data in Kenya</dt><dd>Hosted with Triple Two Cloud in Nairobi, in line with the Data Protection Act.</dd></div>
+      <div><dt>Works through outages</dt><dd>Counts wait on site during power or internet cuts, then catch up. Nothing lost.</dd></div>
+      <div><dt>Your "Yes" first</dt><dd>Agents read freely; every change waits for an approval you control.</dd></div>
+      <div><dt>You own your data</dt><dd>And the business logic we build for you.</dd></div>
+      <div><dt>Pilot in 12 weeks</dt><dd>From signing to a validated pilot on your own cameras.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Lua partnership -->
+<section class="section partner" id="partner" aria-labelledby="partner-title">
+  <div class="wrap partner-grid">
+    <h2 class="title" id="partner-title">Lua AI's East Africa implementation partner.</h2>
+    <div class="partner-body">
+      <img src="/concepts/shared/logos/lua-white.png" alt="Lua AI" width="393" height="160">
+      <p>Lua AI builds the agent platform; Afrigentic designs, builds and runs agents on it for East African businesses.</p>
+      <p class="muted">Lua is backed by Y Combinator (F25).</p>
+      <a class="link" href="https://heylua.ai">Visit heylua.ai</a>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="section" id="about" aria-labelledby="team-title">
+  <div class="wrap team">
+    <div class="team-intro">
+      <h2 class="title" id="team-title">The people who build it.</h2>
+      <p class="lead">An engineering and product team in Nairobi, working with Lua AI's platform team.</p>
+    </div>
+    <div class="people">
+      <figure class="person">
+        <div class="portrait"><small>Photo to come</small><svg viewBox="0 0 200 220" fill="currentColor" aria-hidden="true"><circle cx="100" cy="78" r="44"/><path d="M14 220c6-56 42-86 86-86s80 30 86 86z"/></svg></div>
+        <h3>Diko Mohamed</h3>
+        <p>Co-founder</p>
+      </figure>
+      <figure class="person">
+        <div class="portrait"><small>Photo to come</small><svg viewBox="0 0 200 220" fill="currentColor" aria-hidden="true"><circle cx="100" cy="78" r="44"/><path d="M14 220c6-56 42-86 86-86s80 30 86 86z"/></svg></div>
+        <h3>Allan Erissat</h3>
+        <p>Co-founder</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="section" id="contact" aria-labelledby="cta-title" style="padding-top:0">
+  <div class="wrap cta-grid">
+    <div class="cta-copy">
+      <h2 class="title" id="cta-title">Tell us what you want counted, recorded or answered.</h2>
+      <p class="lead">30 minutes, no obligation. You leave with a clear yes or no on whether we can build it, and what it costs.</p>
+      <div class="cta-actions">
+        <a class="btn btn--signal" href="/book-call">Book a call</a>
+        <a class="btn btn--ghost" href="https://wa.me/254741470643">WhatsApp +254 741 470 643</a>
+      </div>
+    </div>
+    <div class="nosignal" aria-hidden="true">
+      <div class="osd-row"><span class="rec"><i></i>Standby</span><span>CAM 04</span><span>Your business</span></div>
+      <p class="center">No feed yet</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/brand/afrigentic-logo-web.png" alt="Afrigentic" width="590" height="100">
+        <p>AI that sees and runs African businesses. Built in Nairobi.</p>
+      </div>
+      <nav class="footer-col" aria-label="Products">
+        <h3>Products</h3>
+        <a href="#iris">I.R.I.S</a><a href="#agentx">AgentX</a><a href="#odoo">Odoo Agent</a>
+      </nav>
+      <nav class="footer-col" aria-label="Company">
+        <h3>Company</h3>
+        <a href="#clients">Work</a><a href="#about">About</a><a href="/policy">Privacy</a><a href="/terms-and-conditions">Terms</a>
+      </nav>
+      <div class="footer-col">
+        <h3>Talk to us</h3>
+        <a href="/book-call">Book a call</a><a href="mailto:afrigentic@gmail.com">afrigentic@gmail.com</a><a href="tel:+254741470643">+254 741 470 643</a>
+      </div>
+    </div>
+    <div class="footer-base">
+      <p>Road and city footage: Trip Is Life KE and DYAN KOLA (YouTube). Annotations, counts and blurring by Afrigentic I.R.I.S.</p>
+      <p>© 2026 Afrigentic</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/concepts/shared/office.js" defer></script>
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NF = new Intl.NumberFormat('en-KE');
+
+  // Header border on scroll, mobile menu
+  var header = document.querySelector('.site-header');
+  var onScroll = function(){ header.classList.toggle('is-scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  var menuBtn = document.querySelector('.menu-btn');
+  menuBtn.addEventListener('click', function(){
+    var open = header.classList.toggle('menu-open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.querySelector('span').textContent = open ? 'Close' : 'Menu';
+  });
+  document.querySelectorAll('.nav-links a').forEach(function(a){ a.addEventListener('click', function(){
+    header.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.querySelector('span').textContent='Menu';
+  });});
+
+  // Live EAT clock
+  var tf = new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Nairobi',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  var df = new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Nairobi',day:'2-digit',month:'2-digit',year:'numeric'});
+  function clock(){ var d=new Date();
+    document.querySelectorAll('[data-clock]').forEach(function(el){ el.textContent = tf.format(d) + ' EAT'; });
+    document.querySelectorAll('[data-date]').forEach(function(el){ el.textContent = df.format(d); });
+  }
+  clock(); setInterval(clock, 1000);
+
+  // Feeds on the wall
+  var FEEDS = {
+    city:  {src:'/media/iris-city.mp4', poster:'/media/iris-city.jpg', cam:'CAM 01', place:'Nairobi CBD', credit:'Footage: DYAN KOLA / YouTube', label:'Nairobi CBD',
+            w:{car:.18, matatu:.12, moto:.2, ped:.42, bus:.08}},
+    night: {src:'/media/iris-road-night.mp4', poster:'/media/iris-road-night.jpg', cam:'CAM 02', place:'Mombasa Road, rain', credit:'Footage: Trip Is Life KE / YouTube', label:'Mombasa Road',
+            w:{car:.55, matatu:.2, moto:.1, ped:.05, bus:.1}},
+    day:   {src:'/media/iris-road-day.mp4', poster:'/media/iris-road-day.jpg', cam:'CAM 03', place:'Expressway, Cabanas', credit:'Footage: Trip Is Life KE / YouTube', label:'the Expressway',
+            w:{car:.5, matatu:.15, moto:.15, ped:.1, bus:.1}}
+  };
+  var order = ['city','night','day'];
+  var KEYS = ['car','matatu','moto','ped','bus'];
+  var tally = {};
+  Object.keys(FEEDS).forEach(function(f){ tally[f] = {car:0,matatu:0,moto:0,ped:0,bus:0}; });
+  if (reduce) {
+    tally.city = {car:41,matatu:23,moto:52,ped:118,bus:9};
+    tally.night = {car:164,matatu:58,moto:27,ped:12,bus:21};
+    tally.day = {car:131,matatu:36,moto:40,ped:22,bus:19};
+    document.querySelector('[data-count-note]').textContent = 'Demo figures for this clip';
+  }
+
+  var mainVideo = document.getElementById('main-video');
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+
+  function setVideo(v, f){
+    if (v.dataset.feed === f) return;
+    v.dataset.feed = f;
+    v.poster = FEEDS[f].poster;
+    v.src = FEEDS[f].src;
+    if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  }
+  function renderCounts(flashKey){
+    var t = tally[order[0]], total = 0;
+    KEYS.forEach(function(k){
+      total += t[k];
+      var n = document.querySelector('.counter[data-k="'+k+'"] .n');
+      n.textContent = NF.format(t[k]);
+      if (k === flashKey) { n.classList.add('is-hit'); setTimeout(function(){ n.classList.remove('is-hit'); }, 60); }
+    });
+    document.querySelector('.counter[data-k="total"] .n').textContent = NF.format(total);
+  }
+  function renderWall(){
+    var m = FEEDS[order[0]];
+    setVideo(mainVideo, order[0]);
+    mainVideo.setAttribute('aria-label', 'I.R.I.S detecting and counting road users: ' + m.place);
+    document.querySelector('[data-osd="cam"]').textContent = m.cam;
+    document.querySelector('[data-osd="place"]').textContent = m.place;
+    document.querySelector('[data-osd="credit"]').textContent = m.credit;
+    tiles.forEach(function(tile, i){
+      var f = order[i + 1], d = FEEDS[f];
+      setVideo(tile.querySelector('video'), f);
+      tile.querySelector('[data-tile="cam"]').textContent = d.cam;
+      tile.querySelector('[data-tile="place"]').textContent = d.place;
+      tile.setAttribute('aria-label', 'Show ' + d.label + ' on the main feed');
+    });
+    renderCounts();
+  }
+  tiles.forEach(function(tile, i){
+    tile.addEventListener('click', function(){
+      var tmp = order[0]; order[0] = order[i + 1]; order[i + 1] = tmp;
+      renderWall();
+    });
+  });
+
+  // Counting: each feed keeps its own tally; the rail shows the main feed's
+  function pick(w){ var r = Math.random(), acc = 0; for (var i=0;i<KEYS.length;i++){ acc += w[KEYS[i]]; if (r <= acc) return KEYS[i]; } return KEYS[0]; }
+  function tick(){
+    Object.keys(FEEDS).forEach(function(f){
+      if (Math.random() < .72) {
+        var k = pick(FEEDS[f].w); tally[f][k] += 1;
+        if (f === order[0]) renderCounts(k);
+      }
+    });
+    setTimeout(tick, 320 + Math.random() * 900);
+  }
+
+  // Watch I.R.I.S count Nairobi: the city feed, full screen
+  document.getElementById('watch').addEventListener('click', function(){
+    if (order[0] !== 'city') { var i = order.indexOf('city'); order[i] = order[0]; order[0] = 'city'; renderWall(); }
+    var v = mainVideo;
+    if (v.requestFullscreen) { v.requestFullscreen().then(function(){ v.play(); }).catch(function(){ location.hash = '#iris'; }); }
+    else if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen(); v.play(); }
+    else { location.hash = '#iris'; }
+  });
+
+  // Hour-by-hour bars (illustrative branch-day, sums to 287, peak 34 at 18:00)
+  var hours = [6,12,17,21,22,20,16,11,12,18,27,34,29,20,14,8];
+  var g = document.getElementById('bars'), NS = 'http://www.w3.org/2000/svg';
+  var bw = 18, gap = (400 - 24 - hours.length * bw) / (hours.length - 1), base = 128, max = 36;
+  hours.forEach(function(v, i){
+    var x = 12 + i * (bw + gap), h = Math.round(v / max * 112);
+    var r = document.createElementNS(NS,'rect');
+    r.setAttribute('x', x.toFixed(1)); r.setAttribute('y', base - h); r.setAttribute('width', bw); r.setAttribute('height', h); r.setAttribute('rx', 2);
+    r.setAttribute('class', v === 34 ? 'bar bar--peak' : 'bar');
+    g.appendChild(r);
+    if ([0,3,6,15].indexOf(i) > -1 || v === 34) {
+      var t = document.createElementNS(NS,'text');
+      t.setAttribute('x', (x + bw / 2).toFixed(1)); t.setAttribute('y', 146); t.setAttribute('text-anchor','middle');
+      t.textContent = String(7 + i).padStart(2,'0') + ':00';
+      if (v === 34) t.setAttribute('style','fill:#E8722A');
+      g.appendChild(t);
+    }
+    if (v === 34) {
+      var lab = document.createElementNS(NS,'text');
+      lab.setAttribute('x', (x + bw / 2).toFixed(1)); lab.setAttribute('y', base - h - 6); lab.setAttribute('text-anchor','middle');
+      lab.setAttribute('style','fill:#F2EAE3'); lab.textContent = '34';
+      g.appendChild(lab);
+    }
+  });
+
+  // Videos: honour reduced motion, pause off-screen
+  var videos = Array.prototype.slice.call(document.querySelectorAll('video'));
+  if (reduce) {
+    videos.forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); });
+    document.querySelectorAll('.packets').forEach(function(p){ p.remove(); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); });
+    }, {threshold: 0.05});
+    videos.forEach(function(v){ io.observe(v); });
+    setTimeout(tick, 700);
+  }
+
+  renderWall();
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('is-booted'); }); });
+})();
+</script>
+</body>
+</html>
