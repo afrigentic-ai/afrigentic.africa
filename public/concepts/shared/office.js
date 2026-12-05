@@ -356,7 +356,7 @@
         '<rect x="' + f(p[0] - hw) + '" y="' + f(top[1] - 4) + '" width="' + f(hw * 2) + '" height="' + f(p[1] - top[1] + 10) +
         '" fill="none" stroke="' + th.visor + '" stroke-width="1.5" rx="2"/>' +
         '<rect x="' + f(p[0] - hw) + '" y="' + f(top[1] - 17) + '" width="70" height="13" fill="' + th.visor + '" rx="2"/>' +
-        '<text x="' + f(p[0] - hw + 4) + '" y="' + f(top[1] - 7.5) + '" fill="#0E0A08" font-size="9" font-family="var(--ao-mono, ui-monospace, monospace)" font-weight="600">person 0.94</text>';
+        '<text x="' + f(p[0] - hw + 4) + '" y="' + f(top[1] - 7.5) + '" fill="#0E0A08" font-size="9" font-family="var(--ao-mono, ui-monospace, monospace)" font-weight="600">person</text>';
       visitorG.setAttribute('opacity', alpha.toFixed(2));
     }
 

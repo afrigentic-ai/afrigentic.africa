@@ -36,6 +36,10 @@
   .notes h3 { margin:0; font-size:18px; }
   .notes ul { margin:0; padding-left:1.1em; color:var(--muted); font-size:15px; }
   .notes li + li { margin-top:6px; }
+  .feature { display:grid; grid-template-columns:1.3fr 1fr; margin-bottom:56px; }
+  .feature .thumb { aspect-ratio:auto; min-height:320px; border-bottom:0; border-right:1px solid var(--line); }
+  .sub { margin:0 0 20px; font-size:18px; color:var(--muted); font-weight:500; }
+  @media (max-width: 960px) { .feature { grid-template-columns:1fr; } .feature .thumb { min-height:220px; border-right:0; border-bottom:1px solid var(--line); } }
   @media (max-width: 960px) { .grid { grid-template-columns:1fr; } .notes { grid-template-columns:1fr; } }
 </style>
 </head>
@@ -45,8 +49,17 @@
     <img src="/brand/afrigentic-logo-web.png" alt="Afrigentic">
     <p>Phase 1 review · not the live site</p>
   </header>
-  <h1>Three directions for the new homepage.</h1>
-  <p class="lede">Same words, same footage, same clients on all three, so the choice is about look and feel. Open each on your laptop and your phone. Pick one, or name the parts you want mixed, and add notes.</p>
+  <h1>The merged homepage, round two.</h1>
+  <p class="lede">Ledger as the base, with the parts you picked from Control room and Signal, and every change from your notes. Open it on your laptop and your phone.</p>
+  <a class="card feature" href="/concepts/v2-home.html">
+    <div class="thumb" style="background-image:url(/concepts/thumbs/v2.jpg)"></div>
+    <div class="body">
+      <h2><span>v2</span>Merged homepage</h2>
+      <p>Light Ledger design. New: the carwash and market-stall animations, live pharmacy report, sample count beside the Nairobi footage, logo marquee, the how-it-works diagram, your WhatsApp recording and the interactive counting field at the bottom.</p>
+      <span class="open">Open the merged homepage</span>
+    </div>
+  </a>
+  <h3 class="sub">Round one, for reference</h3>
   <div class="grid">
     <a class="card" href="/concepts/a-control-room.html">
       <div class="thumb" style="background-image:url(/concepts/thumbs/a.jpg)"></div>
@@ -76,10 +89,10 @@
   <div class="notes">
     <h3>What's not final yet</h3>
     <ul>
-      <li>Team portraits are placeholders until the headshots arrive.</li>
-      <li>"Lyzline Imports" appears where you said "Liz Imports". Confirm it's the same business.</li>
+            <li>"Lyzline Imports" appears where you said "Liz Imports". Confirm it's the same business.</li>
       <li>GHR Garage has no logo online, so its name is set in type.</li>
       <li>The AgentX film from LinkedIn (12 Nov post) slots in once we have the file.</li>
+      <li>Triple Two Cloud and Devlo are set in type until their logo files arrive.</li>
       <li>Road and city footage is third-party (credited in each page's footer); the numbers shown are only ones we can stand behind.</li>
     </ul>
   </div>

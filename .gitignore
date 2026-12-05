@@ -83,3 +83,6 @@ $RECYCLE.BIN/
 ._*
 .vercel
 .claude/
+
+# Raw source files and private notes (not for the repo)
+/assets/
