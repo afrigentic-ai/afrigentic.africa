@@ -1,8 +1,8 @@
+import Home from './pages/Home';
 import { Component, lazy, Suspense, type ComponentType, type ReactNode } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 
-const Home = lazy(() => import('./pages/Home'));
 const Iris = lazy(() => import('./pages/Iris'));
 const AgentX = lazy(() => import('./pages/AgentX'));
 const Odoo = lazy(() => import('./pages/Odoo'));
