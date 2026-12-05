@@ -62,6 +62,30 @@ const ODOO: ClipItem[] = [
     line: 'The owner found more units in another box and asked to set the count to 25. The agent showed the change, waited for Yes, then updated the stock.',
     label: 'Odoo on WhatsApp, inventory: the owner checks stock, scraps damaged units, recounts a product and archives another. Nothing changes until the owner replies Yes.',
   },
+  {
+    src: '/media/in-use/odoo-expenses',
+    title: 'A receipt logged at the pump',
+    line: 'A driver sent a fuel receipt in one message. The agent drafted the expense, fixed a wrong amount when asked, and the report was approved from the road.',
+    label: 'Odoo on WhatsApp, expenses: a fuel receipt is logged in one message, a wrong amount is corrected, and an expense report is approved. Each change waits for Yes.',
+  },
+  {
+    src: '/media/in-use/odoo-expense-reports',
+    title: 'Expense reports, checked from the road',
+    line: "The owner asked whether a report was approved, whose reports were waiting and what was in one. Four answers, and nothing changed.",
+    label: "Odoo on WhatsApp, expense reports: a safari company's owner asks about approval status, reports by employee and the lines in a report. The agent only reads.",
+  },
+  {
+    src: '/media/in-use/odoo-crm-pipeline',
+    title: 'The sales pipeline, on WhatsApp',
+    line: 'The owner asked for deals by stage and the leads still to qualify. The agent read Odoo CRM and changed nothing.',
+    label: 'Odoo on WhatsApp, CRM: the owner asks for the pipeline by stage, a deal before a meeting and the leads still to qualify. The agent reads only and points changes back to Odoo.',
+  },
+  {
+    src: '/media/in-use/odoo-crm-changes',
+    title: 'A new lead, logged after the meeting',
+    line: 'Leaving a meeting, the owner sent the new contact and deal in one message. The agent saved both after Yes, and archived a lost lead instead of deleting it.',
+    label: 'Odoo on WhatsApp, CRM changes: a new contact and deal are recorded from the car park, details are updated, and a lost lead is archived. Each change waits for Yes.',
+  },
 ];
 
 function Group({ id, title, body, more, moreTo, items, shape, extra }: {
