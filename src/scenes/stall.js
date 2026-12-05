@@ -6,7 +6,7 @@
  * moves in on a worried face ("That was too fast to record!"), then AgentX answers on WhatsApp and the
  * face relaxes. Same isometric language and palette as shared/office.js.
  *
- * Usage: <div data-stall data-theme="light|dark"></div> + <script src="/concepts/shared/stall.js" defer>
+ * Mounted by src/components/Scene.tsx.
  *   The element is filled; give it a width (it defaults to aspect-ratio 4/5).
  * API: window.AfrigenticStall.mount(el, { theme, time }) -> { seek(t), play(), pause(), destroy() }
  *   ?stall-t=NN in the page URL freezes every stall at NN seconds (for screenshots).

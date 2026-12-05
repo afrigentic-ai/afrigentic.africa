@@ -1,3 +1,4 @@
+import { AGENTX_APP_URL } from '@/config/contacts';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '@/lib/usePageMeta';
@@ -29,7 +30,8 @@ export default function AgentX() {
             <h1 id="ax-h">The accountant inside your Till.</h1>
             <p className="lead">AgentX records every M-Pesa Till and Paybill payment the moment it lands, reads your statements and tracks who owes you. Ask "what did we make this week?" on WhatsApp, in English or Kiswahili.</p>
             <div className="hero__actions">
-              <Link className="btn btn--marker" to="/book-call">Book a call</Link>
+              <a className="btn btn--marker" href={AGENTX_APP_URL} target="_blank" rel="noopener">Get AgentX</a>
+              <Link className="btn btn--ink" to="/book-call">Book a call</Link>
               <a className="link" href="#how">See how it answers</a>
             </div>
           </div>
@@ -39,7 +41,7 @@ export default function AgentX() {
 
       <section className="section px-first" aria-labelledby="does-h">
         <div className="wrap">
-          <h2 className="px-head" id="does-h">Your books, kept while you serve.</h2>
+          <h2 className="px-head" id="does-h">Your books, kept while you work.</h2>
           <ul className="px-grid">
             {DOES.map(([t, d]) => (
               <li key={t}><h3>{t}</h3><p>{d}</p></li>

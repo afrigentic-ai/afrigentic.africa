@@ -1,3 +1,4 @@
+import { SITES } from '@/config/sites';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { lastMonthWashes } from '@/lib/washes';
@@ -125,14 +126,14 @@ export function OdooClients({ partner = true }: { partner?: boolean }) {
       {partner && (
         <>
           <li>With</li>
-          <li><img src="/brand/logos/blackpaw-ink.png" alt="" width="140" height="160" style={{ height: 30 }} loading="lazy" /><span className="name">Blackpaw<br />Innovations</span></li>
+          <li><a href={SITES.blackpaw} target="_blank" rel="noopener" aria-label="Blackpaw Innovations"><img src="/brand/logos/blackpaw-ink.png" alt="" width="140" height="160" style={{ height: 30 }} loading="lazy" /><span className="name">Blackpaw<br />Innovations</span></a></li>
           <li aria-hidden="true"><span className="sep" /></li>
         </>
       )}
       <li>{partner ? 'for' : 'Running for'}</li>
-      <li><img src="/brand/logos/mwihaki-ink.png" alt="Mwihaki's Intimates" width="215" height="160" style={{ height: 32 }} loading="lazy" /></li>
+      <li><a href={SITES.mwihaki} target="_blank" rel="noopener"><img src="/brand/logos/mwihaki-ink.png" alt="Mwihaki's Intimates" width="215" height="160" style={{ height: 32 }} loading="lazy" /></a></li>
       <li><img src="/brand/logos/seawell-ink.png" alt="Seawell Opticians" width="276" height="160" style={{ height: 32 }} loading="lazy" /></li>
-      <li><img src="/brand/logos/liz-ink.png" alt="Lyzline Imports" width="636" height="160" style={{ height: 20 }} loading="lazy" /></li>
+      <li><a href={SITES.liz} target="_blank" rel="noopener"><img src="/brand/logos/liz-ink.png" alt="Lyzline Imports" width="636" height="160" style={{ height: 20 }} loading="lazy" /></a></li>
     </ul>
   );
 }
@@ -183,7 +184,7 @@ export function AgentXAgent({ more }: { more?: string }) {
         <p className="agent__more">Debts tracked, "what did we make this week?" answered in seconds, and no more payments written in a book.</p>
         <ul className="with" aria-label="Keeping the books at Rafeek Smiles Dental">
           <li>Keeping the books at</li>
-          <li><img src="/brand/logos/rafeek-ink.png" alt="Rafeek Smiles Dental" width="256" height="160" style={{ height: 40 }} loading="lazy" /></li>
+          <li><a href={SITES.rafeek} target="_blank" rel="noopener"><img src="/brand/logos/rafeek-ink.png" alt="Rafeek Smiles Dental" width="256" height="160" style={{ height: 40 }} loading="lazy" /></a></li>
         </ul>
         <More to={more}>More on AgentX</More>
       </div>

@@ -19,7 +19,7 @@ export default function Privacy() {
           <section>
             <h2>1. Introduction</h2>
             <p>
-              Afrigentic Ltd ("Afrigentic", "we", "us", "our") builds custom AI agents and automation systems for
+              Digital Autonomous Teams and Employees, trading as Afrigentic ("Afrigentic", "we", "us", "our"), builds custom AI agents and automation systems for
               businesses. This Privacy Policy explains how we collect, use, disclose, and safeguard information when you
               visit our website or engage us for services (the "Service").
             </p>
@@ -154,7 +154,7 @@ export default function Privacy() {
             <h2>14. Contact</h2>
             <p>Questions or data-rights requests:</p>
             <p>Email: <a href={MAILTO}>{CONTACT_EMAIL}</a></p>
-            <p>Afrigentic Ltd<br />Nairobi, Kenya</p>
+            <p>Digital Autonomous Teams and Employees<br />trading as Afrigentic<br />Nairobi, Kenya</p>
           </section>
 
           <p className="legal__also">See also our <Link to="/terms-and-conditions">terms of service</Link>.</p>

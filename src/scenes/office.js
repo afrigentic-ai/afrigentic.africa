@@ -10,7 +10,7 @@
  * orange and their tag changes from "person" to "suspect". A packet runs to the manager, whose card shows
  * the alert; the view zooms out, the visitor leaves, and act 1 starts again.
  *
- * Usage: <div data-ai-office data-theme="dark|light"></div> + <script src="/concepts/shared/office.js" defer>
+ * Mounted by src/components/Scene.tsx.
  * Style hooks (CSS custom properties on the container or any ancestor):
  *   --ao-accent, --ao-font, --ao-mono, --ao-card-bg, --ao-card-fg, --ao-card-muted, --ao-card-border
  * No dependencies. Pauses off-screen; static (act 1) under prefers-reduced-motion.

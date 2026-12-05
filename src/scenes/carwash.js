@@ -12,7 +12,7 @@
  *   | car 2 in 16-18.6 | count 2 at 19.0 | lift up 19.5-21.6 | under wash 22.5-25.5, "Under wash" 23.2
  *   | lift down 26.5-28.4 | out 28.6-30.5 | reset 30.6.
  *
- * Usage: <div data-carwash data-theme="light|dark"></div> + <script src="/concepts/shared/carwash.js" defer>
+ * Mounted by src/components/Scene.tsx.
  *   The page should give the element its size (aspect-ratio 16/8 on desktop, 4/5 on phones); a fallback
  *   ratio is set with zero specificity. API: window.AfrigenticCarwash.mount(el, { theme, seek })
  *   - seek: freeze the scene at that second of the loop (screenshots). Also read from ?cwt=<seconds>.

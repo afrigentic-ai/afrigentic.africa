@@ -9,3 +9,6 @@ export const CONTACT_PHONE_DISPLAY = '+254 741 470 643';
 
 export const WHATSAPP_URL = `https://wa.me/${CONTACT_PHONE.replace('+', '')}`;
 export const MAILTO = `mailto:${CONTACT_EMAIL}`;
+
+/** AgentX sign-up and dashboard. */
+export const AGENTX_APP_URL = 'https://agentx.afrigentic.africa/';
