@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /concepts/
+
+Sitemap: https://afrigentic.africa/sitemap.xml

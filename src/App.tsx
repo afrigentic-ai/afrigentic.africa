@@ -1,53 +1,57 @@
-import React, { lazy, Suspense } from 'react';
-import { Routes, Route, Navigate} from 'react-router-dom';
-import RootLayout from './components/layouts/RootLayout';
-import ErrorBoundary from './components/layouts/state/ErrorBoundary';
-import { NavigationLoadingProvider } from './components/layouts/state/NavigationLoadingProvider';
-import ErrorFallback from './components/layouts/state/ErrorFallback';
-import LoadingFallback from './components/layouts/state/LoadingFallback';
+import { Component, lazy, Suspense, type ComponentType, type ReactNode } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout';
 
-const NotFoundPage = lazy(() => import('./pages/fallback/NotFoundPage'));
-const HomePage = lazy(() => import('./pages/main/HomePage'));
-const ServicesPage = lazy(() => import('./pages/main/services/Services'));
-const SolutionsPage = lazy(() => import('./pages/main/solutions/Solutions'));
-const BookCallPage = lazy(() => import('./pages/main/book-call/BookCall'));
-const CaseStudiesPage = lazy(() => import('./pages/main/case-studies/CaseStudies'));
-const AboutPage = lazy(() => import('./pages/main/About'));
-// Tools page is parked, not deleted. Restore this import, the route below,
-// the Header nav item, the Footer link and the homepage CalculatorTeaser together.
-// const ToolsPage = lazy(() => import('./pages/main/tools/Tools'));
-const PrivacyPolicyPage = lazy(() => import('./pages/policy/PrivacyPolicy'));
-const TermsAndConditionsPage = lazy(() => import('./pages/policy/TermsAndConditions'));
+const Home = lazy(() => import('./pages/Home'));
+const Iris = lazy(() => import('./pages/Iris'));
+const AgentX = lazy(() => import('./pages/AgentX'));
+const Odoo = lazy(() => import('./pages/Odoo'));
+const AgentsInUse = lazy(() => import('./pages/AgentsInUse'));
+const BookCall = lazy(() => import('./pages/BookCall'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const Terms = lazy(() => import('./pages/Terms'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
-const LazyComponentWrapper = ({ component: Component }: { component: React.ComponentType }) => (
-  <ErrorBoundary fallback={<ErrorFallback />}>
-    <Suspense fallback={<LoadingFallback />}>
-      <Component />
+class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <section className="section">
+        <div className="wrap page-msg">
+          <h1>Something went wrong.</h1>
+          <p className="lead">Please reload the page. If it keeps happening, email info@afrigentic.africa.</p>
+        </div>
+      </section>
+    );
+  }
+}
+
+const Page = ({ c: C }: { c: ComponentType }) => (
+  <ErrorBoundary>
+    <Suspense fallback={<div className="page-loading" aria-hidden="true" />}>
+      <C />
     </Suspense>
   </ErrorBoundary>
 );
 
-function App() {
+export default function App() {
   return (
-    <NavigationLoadingProvider>
-      <Routes>
-        <Route path="/" element={<RootLayout />}>
-          <Route index element={<LazyComponentWrapper component={HomePage} />} />
-          <Route path="services" element={<LazyComponentWrapper component={ServicesPage} />} />
-          {/* Renamed to /industries; /solutions kept so existing links and search results still resolve. */}
-          <Route path="industries" element={<LazyComponentWrapper component={SolutionsPage} />} />
-          <Route path="solutions" element={<Navigate to="/industries" replace />} />
-          <Route path="book-call" element={<LazyComponentWrapper component={BookCallPage} />} />
-          <Route path="about" element={<LazyComponentWrapper component={AboutPage} />} />
-          <Route path="case-studies" element={<LazyComponentWrapper component={CaseStudiesPage} />} />
-          {/* <Route path="tools" element={<LazyComponentWrapper component={ToolsPage} />} /> */}
-        </Route>
-        <Route path="policy" element={<LazyComponentWrapper component={PrivacyPolicyPage} />} />
-        <Route path="terms-and-conditions" element={<LazyComponentWrapper component={TermsAndConditionsPage} />} />
-        <Route path="*" element={<LazyComponentWrapper component={NotFoundPage} />} />
-      </Routes>
-    </NavigationLoadingProvider>
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Page c={Home} />} />
+        <Route path="iris" element={<Page c={Iris} />} />
+        <Route path="agentx" element={<Page c={AgentX} />} />
+        <Route path="odoo" element={<Page c={Odoo} />} />
+        <Route path="agents-in-use" element={<Page c={AgentsInUse} />} />
+        <Route path="book-call" element={<Page c={BookCall} />} />
+        <Route path="policy" element={<Page c={Privacy} />} />
+        <Route path="terms-and-conditions" element={<Page c={Terms} />} />
+        <Route path="*" element={<Page c={NotFound} />} />
+      </Route>
+    </Routes>
   );
 }
-
-export default App;
