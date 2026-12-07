@@ -8,10 +8,7 @@ const REASONS: [string, string][] = [
 ];
 
 export default function BookCall() {
-  usePageMeta(
-    'Book a call',
-    'Book a 30-minute call with Afrigentic. No obligation: you leave with a clear yes or no on whether we can build it, and what it costs.',
-  );
+  usePageMeta('/book-call');
   return (
     <>
       <section className="bk" aria-labelledby="bk-h">

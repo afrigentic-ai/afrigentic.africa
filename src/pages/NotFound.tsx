@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { usePageMeta } from '@/lib/usePageMeta';
 
 export default function NotFound() {
-  usePageMeta('Page not found', 'This page does not exist. Go to the Afrigentic home page, I.R.I.S, or book a call.');
+  usePageMeta('/404');
   return (
     <section className="section nf" aria-labelledby="nf-h">
       <div className="wrap nf__in">

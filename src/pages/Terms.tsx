@@ -3,10 +3,7 @@ import { usePageMeta } from '@/lib/usePageMeta';
 import { CONTACT_EMAIL, MAILTO } from '@/config/contacts';
 
 export default function Terms() {
-  usePageMeta(
-    'Terms of service',
-    'The terms that govern use of the Afrigentic website and engagements with Afrigentic, governed by the laws of Kenya.',
-  );
+  usePageMeta('/terms-and-conditions');
   return (
     <article className="legal" aria-labelledby="legal-h">
       <div className="wrap">

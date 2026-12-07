@@ -7,7 +7,7 @@ import { FinalCta, LuaBand, QuestionsTable, Schematic, TrustTerms } from '@/comp
 import { AgentXAgent, CarwashScene, FleetSection, IrisOutcomes, IrisWhatsAppAgent, OdooAgent } from '@/components/products';
 
 export default function Home() {
-  usePageMeta('', 'Afrigentic turns the CCTV you already have into the numbers you run on: cars washed, clients served, your busiest hour. Lua AI\'s East Africa implementation partner, in Nairobi.');
+  usePageMeta('/');
   return (
     <>
       <Hero />
@@ -20,7 +20,7 @@ export default function Home() {
 
       <section className="section" aria-labelledby="pillars-h">
         <div className="wrap">
-          <h2 className="pillars__head" id="pillars-h">Other than customized solutions, we've deployed at scale.</h2>
+          <h2 className="pillars__head" id="pillars-h">Are you interested in a custom solution or one that's already deployed across businesses?</h2>
           <div className="pillars__grid">
             <article className="pillar">
               <p className="pillar__kind">Vision <span>I.R.I.S</span></p>

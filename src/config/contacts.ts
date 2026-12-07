@@ -12,3 +12,6 @@ export const MAILTO = `mailto:${CONTACT_EMAIL}`;
 
 /** AgentX sign-up and dashboard. */
 export const AGENTX_APP_URL = 'https://agentx.afrigentic.africa/';
+
+/** WhatsApp chat with a ready message, for the hero's "Get your custom agent". */
+export const CUSTOM_AGENT_URL = `${WHATSAPP_URL}?text=${encodeURIComponent("Hi Afrigentic, I'd like a custom agent for my business.")}`;

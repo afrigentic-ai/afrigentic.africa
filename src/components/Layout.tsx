@@ -28,7 +28,7 @@ function Header() {
     <header className={`top${stuck ? ' is-stuck' : ''}`} id="top">
       <div className="wrap top__in">
         <Link className="brand" to="/" aria-label="Afrigentic, home">
-          <img src="/brand/afrigentic-logo-web-light.png" alt="Afrigentic" width="590" height="100" />
+          <img className="brand__mark" src="/brand/a-mark.svg" alt="Afrigentic" width="92" height="72" />
         </Link>
         <nav className={`nav${open ? ' is-open' : ''}`} id="nav" aria-label="Main">
           {NAV.map((n) => (

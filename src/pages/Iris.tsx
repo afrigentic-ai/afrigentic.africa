@@ -19,10 +19,7 @@ const STEPS: [string, string][] = [
 ];
 
 export default function Iris() {
-  usePageMeta(
-    'I.R.I.S',
-    'I.R.I.S turns the CCTV you already have into the numbers you run on: vehicles washed, clients served, your busiest hour. No new sensors, no faces, no names. Data stays in Kenya.',
-  );
+  usePageMeta('/iris');
   return (
     <>
       <section className="irisp-hero" aria-labelledby="irisp-h">

@@ -25,7 +25,7 @@ const STEPS: [string, string][] = [
 ];
 
 export default function Odoo() {
-  usePageMeta('Odoo on your WhatsApp', 'Ask about stock, sales, debtors, supplier orders and expenses on WhatsApp. The agent reads your Odoo freely and changes nothing until you reply Yes.');
+  usePageMeta('/odoo');
   return (
     <>
       <section className="hero" aria-labelledby="od-h">

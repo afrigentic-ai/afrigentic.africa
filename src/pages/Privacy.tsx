@@ -3,10 +3,7 @@ import { usePageMeta } from '@/lib/usePageMeta';
 import { CONTACT_EMAIL, MAILTO } from '@/config/contacts';
 
 export default function Privacy() {
-  usePageMeta(
-    'Privacy policy',
-    'How Afrigentic collects, uses, shares and protects personal information, in line with the Kenya Data Protection Act, 2019.',
-  );
+  usePageMeta('/policy');
   return (
     <article className="legal" aria-labelledby="legal-h">
       <div className="wrap">

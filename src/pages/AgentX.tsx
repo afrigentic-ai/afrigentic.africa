@@ -21,7 +21,7 @@ const HOW: [string, ReactNode][] = [
 ];
 
 export default function AgentX() {
-  usePageMeta('AgentX', 'AgentX records every M-Pesa Till and Paybill payment the moment it lands, reads statements, tracks who owes you, and answers on WhatsApp in English or Kiswahili.');
+  usePageMeta('/agentx');
   return (
     <>
       <section className="hero" aria-labelledby="ax-h">

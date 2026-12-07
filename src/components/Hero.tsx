@@ -1,3 +1,4 @@
+import { CUSTOM_AGENT_URL } from '@/config/contacts';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { NF, prefersReducedMotion } from '@/lib/motion';
@@ -99,11 +100,11 @@ export default function Hero() {
           <p className="lead">Afrigentic turns the CCTV you already have into the numbers you run on: cars washed, clients served, your busiest hour. Saving business owners time and peace of mind across Kenya today.</p>
           <div className="hero__actions">
             <Link className="btn btn--marker" to="/book-call">Book a 30-minute call</Link>
-            <a className="link" href="#film">Watch I.R.I.S count Nairobi</a>
+            <a className="link" href={CUSTOM_AGENT_URL} target="_blank" rel="noopener">Get your custom agent</a>
           </div>
           <p className="partner">
             <img src="/brand/logos/lua-color-ink.png" alt="Lua AI" width="700" height="267" />
-            <span><strong>East African Implementation partner, Lua AI</strong></span>
+            <span><strong>East Africa Implementation partner, Lua AI</strong></span>
           </p>
         </div>
 

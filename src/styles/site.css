@@ -100,7 +100,7 @@
   .boxed::before { content: ""; position: absolute; inset: .05em -.1em -.03em -.1em; border: 2.5px solid var(--marker); border-radius: 6px; pointer-events: none; }
   .rec-tag { position: absolute; left: -.1em; top: calc(100% + .03em); display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 5px 9px; border-radius: 0 0 5px 5px; background: var(--ink); color: var(--cream); font: 700 13px/1 var(--mono); letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .rec-tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--marker); flex: none; animation: rec 1.6s ease-in-out infinite; }
-  @keyframes rec { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(232,114,42,.65); } 55% { opacity: .55; box-shadow: 0 0 0 5px rgba(232,114,42,0); } }
+  @keyframes rec { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(232,114,42,.7); } 50% { opacity: .12; box-shadow: 0 0 0 7px rgba(232,114,42,0); } }
   .js-play .boxed::before { clip-path: inset(0 100% 100% 0); animation: boxin .75s var(--ease-out) 1s forwards; }
   .js-play .rec-tag { opacity: 0; animation: appear .35s ease-out 1.6s forwards; }
   @keyframes boxin { to { clip-path: inset(0 0 0 0); } }

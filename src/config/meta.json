@@ -1,0 +1,39 @@
+{
+  "/": {
+    "full": "Your cameras already see your business. We make them count.",
+    "title": "",
+    "description": "Afrigentic builds AI agents for East African businesses: CCTV that counts with I.R.I.S, and books kept on WhatsApp. Lua AI's East Africa implementation partner, in Nairobi."
+  },
+  "/iris": {
+    "title": "I.R.I.S, CCTV counting for your business",
+    "description": "I.R.I.S turns the CCTV you already have into the numbers you run on: vehicles washed, clients served, your busiest hour. No new sensors, no faces, no names. Data stays in Kenya."
+  },
+  "/agentx": {
+    "title": "AgentX, M-Pesa bookkeeping on WhatsApp",
+    "description": "AgentX records every M-Pesa Till and Paybill payment the moment it lands, reads statements, tracks who owes you, and answers on WhatsApp in English or Kiswahili."
+  },
+  "/odoo": {
+    "title": "Odoo on your WhatsApp",
+    "description": "Ask about stock, sales, debtors, supplier orders and expenses on WhatsApp. The agent reads your Odoo freely and changes nothing until you reply Yes."
+  },
+  "/agents-in-use": {
+    "title": "Our agents in use",
+    "description": "Short clips of Afrigentic's agents at work on WhatsApp: I.R.I.S counting a carwash bay and answering the owner, and Odoo answering and updating business records from a chat."
+  },
+  "/book-call": {
+    "title": "Book a call",
+    "description": "Book a 30-minute call with Afrigentic. No obligation: you leave with a clear yes or no on whether we can build it, and what it costs."
+  },
+  "/policy": {
+    "title": "Privacy policy",
+    "description": "How Afrigentic collects, uses, shares and protects personal information, in line with the Kenya Data Protection Act, 2019."
+  },
+  "/terms-and-conditions": {
+    "title": "Terms of service",
+    "description": "The terms that govern use of the Afrigentic website and engagements with Afrigentic, governed by the laws of Kenya."
+  },
+  "/404": {
+    "title": "Page not found",
+    "description": "This page does not exist. Go to the Afrigentic home page, I.R.I.S, or book a call."
+  }
+}

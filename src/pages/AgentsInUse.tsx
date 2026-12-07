@@ -122,10 +122,7 @@ function Group({ id, title, body, more, moreTo, items, shape, extra }: {
 }
 
 export default function AgentsInUse() {
-  usePageMeta(
-    'Our agents in use',
-    'Short clips of Afrigentic\'s agents at work on WhatsApp: I.R.I.S counting a carwash bay and answering the owner, and Odoo answering and updating business records from a chat.',
-  );
+  usePageMeta('/agents-in-use');
   return (
     <>
       <section className="iu-hero" aria-labelledby="iu-h">
